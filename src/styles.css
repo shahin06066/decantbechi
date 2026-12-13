@@ -145,6 +145,9 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .dropdown a { display: block; padding: 9px 20px; font-size: 12.5px; color: var(--muted); }
 .dropdown a:hover { color: var(--ivory); background: rgba(212, 175, 55, 0.06); }
 .header-tools { display: flex; align-items: center; gap: 10px; }
+.wa-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border: 1px solid var(--hair); border-radius: 19px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ivory); background: rgba(212, 175, 55, 0.06); transition: border-color 0.3s, background 0.3s; }
+.wa-btn svg { color: #25d366; flex: none; }
+.wa-btn:hover { border-color: var(--gold); background: rgba(212, 175, 55, 0.14); }
 .icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 50%; transition: border-color 0.3s, background 0.3s; }
 .icon-btn:hover { border-color: var(--hair); background: rgba(212, 175, 55, 0.08); }
 .bag-btn { position: relative; width: 40px; height: 40px; display: grid; place-items: center; }
@@ -616,6 +619,8 @@ body.is-3d .hero__stage canvas { opacity: 1; }
   .filters__close { display: grid; }
 }
 @media (max-width: 720px) {
+  .wa-btn { width: 38px; padding: 0; justify-content: center; }
+  .wa-btn span { display: none; }
   .hero__title { font-size: clamp(1.65rem, 7.6vw, 2.5rem); max-width: none; }
   .hero__trust { gap: 20px; }
   .hero__stage { min-height: 380px; height: 88vw; }
