@@ -37,11 +37,13 @@
           </ul>
         </div>
         <div class="hero__stage" data-hero-stage>
-          <canvas id="stage" aria-label="Interactive 3D perfume bottle — drag to rotate"></canvas>
-          <img class="hero__poster" data-hero-poster alt="" width="900" height="900" decoding="async" />
+          <div class="hero__photo">
+            <img class="hero__img is-on" data-hero-img alt="" width="900" height="900" fetchpriority="high" decoding="async" />
+            <img class="hero__img" data-hero-img2 alt="" width="900" height="900" decoding="async" />
+          </div>
           <div class="hero__caption" data-hero-caption></div>
           <div class="hero__switch" data-hero-switch></div>
-          <span class="hero__stage-hint">Drag to rotate · Pick a fragrance</span>
+          <span class="hero__stage-hint">Pick a fragrance</span>
         </div>
       </div>
     </section>

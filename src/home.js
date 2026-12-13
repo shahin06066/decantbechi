@@ -10,46 +10,29 @@ observeReveals();
 document.querySelectorAll('[data-count-products]').forEach((el) => (el.textContent = products.length));
 
 /* ------------------------------------------------------------------ */
-/*  Hero: short interactive 3D showcase with three presets             */
+/*  Hero: real product photographs, switchable                         */
 /* ------------------------------------------------------------------ */
-const PRESETS = [
-  { id: 'afnan-9pm', p: 0.13 },
-  { id: 'louis-vuitton-imagination', p: 0.45, variant: ['b', 'imagination'] },
-  { id: 'lattafa-khamrah', p: 0.45, variant: ['b', 'khamrah'] },
-  { id: 'carolina-herrera-212-men', p: 0.62, variant: ['c', '212'] },
-  { id: 'armaf-club-de-nuit-intense-man', p: 0.62, variant: ['c', 'cdnim'] },
-];
+const SHOWCASE = ['afnan-9pm', 'louis-vuitton-imagination', 'lattafa-khamrah', 'carolina-herrera-212-men', 'armaf-club-de-nuit-intense-man'];
 const stage = document.querySelector('[data-hero-stage]');
-const canvas = document.getElementById('stage');
-const poster = document.querySelector('[data-hero-poster]');
+const heroImgs = [document.querySelector('[data-hero-img]'), document.querySelector('[data-hero-img2]')];
 const caption = document.querySelector('[data-hero-caption]');
 const switchEl = document.querySelector('[data-hero-switch]');
-const webgl = (() => {
-  try {
-    const c = document.createElement('canvas');
-    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
-  } catch {
-    return false;
-  }
-})();
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-let cine = null;
-let active = 0;
-switchEl.innerHTML = PRESETS.map(({ id }, i) => {
+let flip = 0;
+switchEl.innerHTML = SHOWCASE.map((id, i) => {
   const pr = getProduct(id);
   return `<button type="button" class="hero__chip ${i === 0 ? 'is-on' : ''}" data-hero-i="${i}"><img src="${pr.image}" alt="" width="30" height="30" loading="lazy" decoding="async"><span>${pr.name}<br><small>from ${formatBDT(minPrice(pr))}</small></span></button>`;
 }).join('');
 
 function show(i) {
-  active = i;
-  const pr = getProduct(PRESETS[i].id);
+  const pr = getProduct(SHOWCASE[i]);
   switchEl.querySelectorAll('.hero__chip').forEach((b, k) => b.classList.toggle('is-on', k === i));
+  const showEl = heroImgs[(flip = (flip + 1) % 2)];
+  const hideEl = heroImgs[(flip + 1) % 2];
+  showEl.src = pr.image;
+  showEl.alt = pr.title;
+  showEl.classList.add('is-on');
+  hideEl.classList.remove('is-on');
   caption.innerHTML = `<b>${pr.brand} ${pr.name}</b><span>${pr.family} · ${pr.concentration}</span><a href="product.html?p=${pr.id}">Shop from ${formatBDT(minPrice(pr))} →</a>`;
-  poster.src = pr.image;
-  poster.alt = pr.title;
-  if (cine && PRESETS[i].variant) cine.setVariant(PRESETS[i].variant[0], PRESETS[i].variant[1]);
-  cine?.setPreset(PRESETS[i].p);
 }
 show(0);
 switchEl.addEventListener('click', (e) => {
@@ -57,43 +40,16 @@ switchEl.addEventListener('click', (e) => {
   if (b) show(+b.dataset.heroI);
 });
 
-/* drag to rotate the bottle */
-let dragging = false;
-let lastX = 0;
-stage.addEventListener('pointerdown', (e) => {
-  if (e.target !== canvas) return; /* let the chips and links receive their clicks */
-  dragging = true;
-  lastX = e.clientX;
-  stage.setPointerCapture(e.pointerId);
-});
+/* gentle parallax tilt that follows the pointer */
 stage.addEventListener('pointermove', (e) => {
-  if (!dragging || !cine) return;
-  cine.rotateBy((e.clientX - lastX) * 0.012);
-  lastX = e.clientX;
+  const r = stage.getBoundingClientRect();
+  stage.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+  stage.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
 });
-['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => stage.addEventListener(ev, () => (dragging = false)));
-
-if (webgl && !reduced) {
-  const labelFonts = Promise.all([
-    document.fonts.load('300 140px "Cormorant Garamond"'),
-    document.fonts.load('italic 500 96px "Cormorant Garamond"'),
-    document.fonts.load('500 22px Poppins'),
-  ]).catch(() => {});
-  labelFonts
-    .then(() => import('./home3d.js'))
-    .then(({ createCinematic }) => {
-      cine = createCinematic(canvas, { centered: true });
-      cine.setPreset(PRESETS[active].p);
-      return cine.ready;
-    })
-    .then(() => document.body.classList.add('is-3d'))
-    .catch((err) => {
-      console.error('3D showcase unavailable, showing the photograph instead.', err);
-      document.body.classList.add('no-webgl');
-    });
-} else {
-  document.body.classList.add('no-webgl');
-}
+stage.addEventListener('pointerleave', () => {
+  stage.style.setProperty('--mx', 0);
+  stage.style.setProperty('--my', 0);
+});
 
 /* ------------------------------------------------------------------ */
 /*  Best sellers                                                      */
