@@ -22,7 +22,7 @@ export function mountHeader() {
   mount.innerHTML = `
     <div class="announce">Free delivery over ${formatBDT(FREE_SHIPPING_THRESHOLD)} · Cash on delivery in all 64 districts · bKash &amp; Nagad accepted</div>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Decantbechi home">Decantbechi</a>
+      <a class="brand" href="index.html" aria-label="Decantbechi home"><img class="brand__mark" src="${import.meta.env.BASE_URL}images/brand/logo-mark.png" alt="" width="300" height="170" decoding="async" /><span>Decantbechi</span></a>
       <nav class="nav" aria-label="Primary">
         <div class="nav__item has-menu"><a${isActive(['shop.html', 'product.html'])} href="shop.html">Shop</a>
           <div class="dropdown">
