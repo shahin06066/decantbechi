@@ -341,14 +341,12 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .quotes footer span { color: var(--faint); }
 
 /* ---------- editorial banner ---------- */
-.banner { position: relative; min-height: 70vh; display: grid; place-items: center; text-align: center; overflow: hidden; padding: 100px var(--gutter); }
-.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
-.banner::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 50%, rgba(7, 7, 7, 0.15), rgba(7, 7, 7, 0.85)); }
-.banner__inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
-.banner__inner .eyebrow { justify-content: center; }
+.banner { position: relative; min-height: 70vh; display: grid; align-items: center; overflow: hidden; padding: 100px var(--gutter); }
+.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; opacity: 0.9; }
+.banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 7, 7, 0.88) 0%, rgba(7, 7, 7, 0.55) 38%, rgba(7, 7, 7, 0.05) 70%); }
+.banner__inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; max-width: 620px; }
 .banner__inner .display { max-width: none; }
-.banner__inner .lede { margin: 22px 0 30px; text-align: center; }
-.banner__inner .actions { justify-content: center; }
+.banner__inner .lede { margin: 22px 0 30px; }
 
 /* ---------- footer ---------- */
 .site-footer { border-top: 1px solid var(--hair); padding: clamp(50px, 6vw, 80px) var(--gutter) 28px; background: #060606; }
