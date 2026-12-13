@@ -59,12 +59,39 @@ const brandSlugs = { Afnan: 'afnan', Lattafa: 'lattafa', Armaf: 'armaf', Rasasi:
 const BASE = import.meta.env.BASE_URL;
 const byBrand = new Map();
 products.forEach((p) => byBrand.set(p.brand, (byBrand.get(p.brand) || 0) + 1));
-document.querySelector('[data-brandgrid]').innerHTML = [...byBrand]
+const brandGrid = document.querySelector('[data-brandgrid]');
+brandGrid.innerHTML = [...byBrand]
   .map(([brand, n], i) => {
     const slug = brandSlugs[brand] || brand.toLowerCase().replace(/[^a-z]+/g, '-');
     return `<a class="brandtile" href="shop.html?brand=${encodeURIComponent(brand)}" data-reveal style="--d:${(i % 5) * 0.05}s"><span class="brandtile__logo" style="--logo:url('${BASE}images/brands/${slug}.png')" aria-hidden="true"></span><span class="brandtile__name">${brand}</span><span class="brandtile__count">${n} fragrance${n === 1 ? '' : 's'}</span></a>`;
   })
   .join('');
+
+/* carousel: arrows, drag and a gentle auto-advance that pauses on hover */
+const carousel = document.querySelector('.brandcarousel');
+const step = () => Math.max(240, Math.floor(carousel.clientWidth * 0.8));
+document.querySelector('[data-carousel-prev]').addEventListener('click', () => brandGrid.scrollBy({ left: -step(), behavior: 'smooth' }));
+document.querySelector('[data-carousel-next]').addEventListener('click', () => brandGrid.scrollBy({ left: step(), behavior: 'smooth' }));
+let dragX = null;
+brandGrid.addEventListener('pointerdown', (e) => {
+  dragX = { x: e.clientX, left: brandGrid.scrollLeft };
+  brandGrid.setPointerCapture(e.pointerId);
+});
+brandGrid.addEventListener('pointermove', (e) => {
+  if (!dragX) return;
+  brandGrid.scrollLeft = dragX.left - (e.clientX - dragX.x);
+});
+['pointerup', 'pointercancel'].forEach((ev) => brandGrid.addEventListener(ev, () => (dragX = null)));
+let brandTimer = setInterval(() => {
+  if (document.body.classList.contains('is-locked') || carousel.matches(':hover') || dragX) return;
+  const max = brandGrid.scrollWidth - brandGrid.clientWidth;
+  if (brandGrid.scrollLeft >= max - 4) brandGrid.scrollTo({ left: 0, behavior: 'smooth' });
+  else brandGrid.scrollBy({ left: 180, behavior: 'smooth' });
+}, 3200);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) clearInterval(brandTimer);
+  else brandTimer = setInterval(() => brandGrid.scrollBy({ left: 180, behavior: 'smooth' }), 3200);
+});
 
 /* ------------------------------------------------------------------ */
 /*  Best sellers                                                      */
