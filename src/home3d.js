@@ -153,6 +153,31 @@ const labelCDNIM = () =>
     spaced(ctx, 'PARFUM · 150 ML', 256, 400, 8, `500 18px ${SANS}`, '#C5A572');
   });
 
+const labelLV = () =>
+  textTexture(512, 384, (ctx) => {
+    ctx.clearRect(0, 0, 512, 384);
+    ctx.fillStyle = '#f2f6f6';
+    ctx.font = `500 64px ${SANS}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('IMAGINATION', 256, 170);
+    spaced(ctx, 'LOUIS VUITTON', 256, 230, 7, `400 22px ${SANS}`, '#d6e2e2');
+  });
+
+const label212 = () =>
+  textTexture(512, 768, (ctx) => {
+    ctx.clearRect(0, 0, 512, 768);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `900 260px ${SANS}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('212', 256, 330);
+    spaced(ctx, 'MEN', 256, 500, 14, `600 40px ${SANS}`, '#ffffff');
+    spaced(ctx, 'NEW YORK', 256, 560, 8, `400 26px ${SANS}`, '#e6e6e6');
+    ctx.fillStyle = 'rgba(255,255,255,.9)';
+    ctx.fillRect(196, 440, 120, 2);
+  });
+
 const tagTexture = (text) =>
   textTexture(256, 96, (ctx) => {
     ctx.clearRect(0, 0, 256, 96);
@@ -291,6 +316,47 @@ function buildCDNIM() {
   const emblem = mesh(new THREE.PlaneGeometry(0.78, 0.78), new THREE.MeshBasicMaterial({ map: labelCDNIM(), transparent: true }), 0, 1.25, 0.412);
   const plate = mesh(new THREE.BoxGeometry(0.9, 0.9, 0.02), new THREE.MeshStandardMaterial({ color: 0x0e0e10, metalness: 0.6, roughness: 0.3 }), 0, 1.25, 0.395);
   g.add(body, neck, cap, capBand, capTop, plate, emblem);
+  return g;
+}
+
+function buildImagination() {
+  const g = new THREE.Group();
+  const glass = glassMat(0xf4ffff);
+  const body = mesh(new THREE.CylinderGeometry(0.46, 0.46, 1.95, 64), glass, 0, 1.1, 0);
+  body.castShadow = true;
+  const base = mesh(new THREE.CylinderGeometry(0.46, 0.44, 0.12, 64), glass, 0, 0.06, 0);
+  const juice = mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.7, 48), liquidMat(0x7fcdd2, 0x2f8c96), 0, 0.98, 0);
+  const shoulder = mesh(new THREE.SphereGeometry(0.46, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), glass, 0, 2.07, 0);
+  shoulder.scale.y = 0.35;
+  const neck = mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.18, 32), glass, 0, 2.3, 0);
+  const collar = mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.08, 32), darkMetal, 0, 2.4, 0);
+  const cap = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.42, 48), new THREE.MeshPhysicalMaterial({ color: 0x0e0e10, metalness: 0.6, roughness: 0.25, clearcoat: 1 }), 0, 2.64, 0);
+  cap.castShadow = true;
+  const capTop = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.02, 48), goldMat, 0, 2.86, 0);
+  const label = mesh(new THREE.PlaneGeometry(0.74, 0.56), new THREE.MeshBasicMaterial({ map: labelLV(), transparent: true }), 0, 1.15, 0.468);
+  g.add(base, body, juice, shoulder, neck, collar, cap, capTop, label);
+  return g;
+}
+
+function build212() {
+  const g = new THREE.Group();
+  const glass = glassMat(0xf6fbff);
+  const body = mesh(new THREE.CylinderGeometry(0.4, 0.4, 2.1, 64), glass, 0, 1.15, 0);
+  body.castShadow = true;
+  const base = mesh(new THREE.CylinderGeometry(0.4, 0.38, 0.1, 64), glass, 0, 0.05, 0);
+  const juice = mesh(new THREE.CylinderGeometry(0.36, 0.36, 1.9, 48), liquidMat(0x9fb8c8, 0x557389), 0, 1.1, 0);
+  const shoulder = mesh(new THREE.SphereGeometry(0.4, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), glass, 0, 2.2, 0);
+  shoulder.scale.y = 0.3;
+  const neck = mesh(new THREE.CylinderGeometry(0.17, 0.19, 0.16, 32), glass, 0, 2.42, 0);
+  const cap = mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.7, 64), silverMat, 0, 2.85, 0);
+  cap.castShadow = true;
+  const dome = mesh(new THREE.SphereGeometry(0.36, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), silverMat, 0, 3.2, 0);
+  dome.scale.y = 0.35;
+  const ring = mesh(new THREE.TorusGeometry(0.37, 0.012, 8, 64), darkMetal, 0, 2.5, 0);
+  ring.rotation.x = Math.PI / 2;
+  const label = mesh(new THREE.PlaneGeometry(0.56, 0.84), new THREE.MeshBasicMaterial({ map: label212(), transparent: true }), 0, 1.3, 0.405);
+  g.add(base, body, juice, shoulder, neck, cap, dome, ring, label);
+  g.scale.setScalar(0.92);
   return g;
 }
 
@@ -530,10 +596,26 @@ export function createCinematic(canvas, { centered = false } = {}) {
   const afnan = buildAfnan();
   const khamrah = buildKhamrah();
   const cdnim = buildCDNIM();
-  [afnan, khamrah, cdnim].forEach((b) => {
+  const imagination = buildImagination();
+  const nyc212 = build212();
+  /* slot B / slot C carry a second bottle each so the showcase can swap variants in the same lighting */
+  const slotB = new THREE.Group();
+  slotB.add(khamrah, imagination);
+  const slotC = new THREE.Group();
+  slotC.add(cdnim, nyc212);
+  [afnan, slotB, slotC].forEach((b) => {
     b.visible = false;
     scene.add(b);
   });
+  let variantB = 'khamrah';
+  let variantC = 'cdnim';
+  const applyVariants = () => {
+    khamrah.visible = variantB === 'khamrah';
+    imagination.visible = variantB === 'imagination';
+    cdnim.visible = variantC === 'cdnim';
+    nyc212.visible = variantC === '212';
+  };
+  applyVariants();
 
   /* ingredients */
   const defsA = [
@@ -938,10 +1020,10 @@ export function createCinematic(canvas, { centered = false } = {}) {
     /* Scene 03 — Khamrah */
     const kIn = easeOut(win(p, 0.3, 0.38));
     const kOut = ease(win(p, 0.5, 0.57));
-    khamrah.visible = p > 0.295 && p < 0.58;
-    khamrah.position.set(7.5 * kOut, -3.2 * (1 - kIn) + Math.sin(t * 0.8) * 0.025, 0);
-    khamrah.rotation.set(0, 0.5 + (p - 0.3) * 4 + t * 0.05 + userRot, 0.22 * kOut);
-    khamrah.scale.setScalar(0.86 + 0.14 * kIn);
+    slotB.visible = p > 0.295 && p < 0.58;
+    slotB.position.set(7.5 * kOut, -3.2 * (1 - kIn) + Math.sin(t * 0.8) * 0.025, 0);
+    slotB.rotation.set(0, 0.5 + (p - 0.3) * 4 + t * 0.05 + userRot, 0.22 * kOut);
+    slotB.scale.setScalar(0.86 + 0.14 * kIn);
     const b = win(p, 0.305, 0.41);
     burstGroup.visible = b > 0 && b < 1;
     burstRing.scale.setScalar(1 + 7 * easeOut(b));
@@ -950,14 +1032,15 @@ export function createCinematic(canvas, { centered = false } = {}) {
     burstDisc.material.opacity = (1 - b) * 0.5;
     burstPts.material.uniforms.uBurst.value = b;
     updateIngredients(ingK, p, 0.365, 0.5, t);
+    if (variantB !== 'khamrah') ingK.forEach((it) => (it.g.visible = false));
 
     /* Scene 04 — Club de Nuit */
     const cIn = easeOut(win(p, 0.52, 0.6));
     const cOut = ease(win(p, 0.68, 0.75));
-    cdnim.visible = p > 0.515 && p < 0.76;
-    cdnim.position.set(-7.5 * cOut, -3.2 * (1 - cIn) + Math.sin(t * 0.7) * 0.025, 0);
-    cdnim.rotation.set(0, -0.4 + (p - 0.52) * 3 + t * 0.04 + userRot, 0.12 * cOut);
-    cdnim.scale.setScalar(0.86 + 0.14 * cIn);
+    slotC.visible = p > 0.515 && p < 0.76;
+    slotC.position.set(-7.5 * cOut, -3.2 * (1 - cIn) + Math.sin(t * 0.7) * 0.025, 0);
+    slotC.rotation.set(0, -0.4 + (p - 0.52) * 3 + t * 0.04 + userRot, 0.12 * cOut);
+    slotC.scale.setScalar(0.86 + 0.14 * cIn);
     const sm = ease(win(p, 0.53, 0.61)) * (1 - ease(win(p, 0.68, 0.73)));
     smokeGroup.visible = sm > 0.001;
     smokes.forEach((s, i) => {
@@ -1011,8 +1094,8 @@ export function createCinematic(canvas, { centered = false } = {}) {
     let hx = 0;
     let hOn = 1;
     if (p < 0.34) hx = afnan.position.x;
-    else if (p < 0.54) hx = khamrah.position.x;
-    else if (p < 0.72) hx = cdnim.position.x;
+    else if (p < 0.54) hx = slotB.position.x;
+    else if (p < 0.72) hx = slotC.position.x;
     else if (p < 0.86) {
       hx = atom.position.x + rig.position.x;
       hOn = 0.6;
@@ -1092,6 +1175,11 @@ export function createCinematic(canvas, { centered = false } = {}) {
     },
     rotateBy(delta) {
       userRot += delta;
+    },
+    setVariant(slot, name) {
+      if (slot === 'b') variantB = name;
+      else variantC = name;
+      applyVariants();
     },
     getProgress: () => progress,
     onFrame(fn) {

@@ -6,14 +6,18 @@ import { products, SIZES, SIZE_META, formatBDT, getProduct, minPrice } from './d
 initChrome();
 initHeader();
 observeReveals();
+/* live counts so the hero never goes stale when the catalogue changes */
+document.querySelectorAll('[data-count-products]').forEach((el) => (el.textContent = products.length));
 
 /* ------------------------------------------------------------------ */
 /*  Hero: short interactive 3D showcase with three presets             */
 /* ------------------------------------------------------------------ */
 const PRESETS = [
   { id: 'afnan-9pm', p: 0.13 },
-  { id: 'lattafa-khamrah', p: 0.45 },
-  { id: 'armaf-club-de-nuit-intense-man', p: 0.62 },
+  { id: 'louis-vuitton-imagination', p: 0.45, variant: ['b', 'imagination'] },
+  { id: 'lattafa-khamrah', p: 0.45, variant: ['b', 'khamrah'] },
+  { id: 'carolina-herrera-212-men', p: 0.62, variant: ['c', '212'] },
+  { id: 'armaf-club-de-nuit-intense-man', p: 0.62, variant: ['c', 'cdnim'] },
 ];
 const stage = document.querySelector('[data-hero-stage]');
 const canvas = document.getElementById('stage');
@@ -44,6 +48,7 @@ function show(i) {
   caption.innerHTML = `<b>${pr.brand} ${pr.name}</b><span>${pr.family} · ${pr.concentration}</span><a href="product.html?p=${pr.id}">Shop from ${formatBDT(minPrice(pr))} →</a>`;
   poster.src = pr.image;
   poster.alt = pr.title;
+  if (cine && PRESETS[i].variant) cine.setVariant(PRESETS[i].variant[0], PRESETS[i].variant[1]);
   cine?.setPreset(PRESETS[i].p);
 }
 show(0);
