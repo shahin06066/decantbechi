@@ -2,7 +2,7 @@ import './styles.css';
 import { SCENE_STARTS } from './timeline.js';
 import { initHeader, initChrome, observeReveals } from './ui.js';
 import { mountGrid } from './components.js';
-import { featured, products, SIZES, SIZE_META, formatBDT } from './data.js';
+import { featured, products, SIZES, SIZE_META, formatBDT, getProduct, minPrice } from './data.js';
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const win = (p, a, b) => clamp01((p - a) / (b - a));
@@ -44,6 +44,59 @@ function renderSizes() {
 }
 sizeSelect.addEventListener('change', renderSizes);
 renderSizes();
+
+/* hero: real product photos, switchable, with a gentle auto-advance */
+const heroProducts = ['afnan-9pm', 'lattafa-khamrah', 'armaf-club-de-nuit-intense-man'].map(getProduct);
+const heroCard = document.querySelector('[data-hero-card]');
+const heroImgs = [document.querySelector('[data-hero-img]'), document.querySelector('[data-hero-img2]')];
+const heroThumbs = document.querySelector('[data-hero-thumbs]');
+let heroIdx = 0;
+let heroFlip = 0;
+heroThumbs.innerHTML = heroProducts
+  .map((p, i) => `<button type="button" class="hero__thumb ${i === 0 ? 'is-on' : ''}" data-hero-i="${i}" aria-label="Show ${p.title}"><img src="${p.image}" alt="" width="62" height="62" loading="lazy" decoding="async"></button>`)
+  .join('');
+function setHero(i) {
+  heroIdx = (i + heroProducts.length) % heroProducts.length;
+  const p = heroProducts[heroIdx];
+  const show = heroImgs[(heroFlip = (heroFlip + 1) % 2)];
+  const hide = heroImgs[(heroFlip + 1) % 2];
+  show.src = p.image;
+  show.alt = p.title;
+  show.classList.add('is-on');
+  hide.classList.remove('is-on');
+  document.querySelector('[data-hero-tag]').textContent = p.badge || p.family;
+  document.querySelector('[data-hero-brand]').textContent = p.brand;
+  const name = document.querySelector('[data-hero-name]');
+  name.textContent = p.name;
+  name.href = `product.html?p=${p.id}`;
+  document.querySelector('[data-hero-meta]').textContent = `${p.family} · ${p.concentration} · Decants from ${formatBDT(minPrice(p))}`;
+  const link = document.querySelector('[data-hero-link]');
+  link.href = `product.html?p=${p.id}`;
+  heroThumbs.querySelectorAll('.hero__thumb').forEach((b, k) => b.classList.toggle('is-on', k === heroIdx));
+}
+setHero(0);
+heroThumbs.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-hero-i]');
+  if (b) {
+    setHero(+b.dataset.heroI);
+    restartHeroTimer();
+  }
+});
+let heroTimer;
+function restartHeroTimer() {
+  clearInterval(heroTimer);
+  heroTimer = setInterval(() => document.body.classList.contains('is-3d') || document.body.classList.contains('no-webgl') ? setHero(heroIdx + 1) : null, 6500);
+}
+restartHeroTimer();
+heroCard.addEventListener('pointermove', (e) => {
+  const r = heroCard.getBoundingClientRect();
+  heroCard.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+  heroCard.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+});
+heroCard.addEventListener('pointerleave', () => {
+  heroCard.style.setProperty('--mx', 0);
+  heroCard.style.setProperty('--my', 0);
+});
 
 /* rail navigation */
 railBtns.forEach((btn, i) =>

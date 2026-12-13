@@ -922,11 +922,12 @@ export function createCinematic(canvas) {
     /* Scene 01 — beam + Afnan entrance */
     const beamA = ease(win(p, -0.02, 0.015)) * (1 - ease(win(p, 0.1, 0.17)));
     beam.visible = beamA > 0.001;
-    beam.material.uniforms.uOpacity.value = beamA * (0.3 + 0.05 * Math.sin(t * 2.3));
+    beam.material.uniforms.uOpacity.value = beamA * (0.3 + 0.05 * Math.sin(t * 2.3)) * (0.5 + 0.5 * ease(win(p, 0.09, 0.15)));
 
-    const aIn = easeOut(win(p, 0.0, 0.075));
+    /* the photo card owns scene 01; the 3D bottle takes over as the card fades */
+    const aIn = easeOut(win(p, 0.09, 0.15));
     const aOut = ease(win(p, 0.3, 0.37));
-    afnan.visible = p < 0.385;
+    afnan.visible = p > 0.085 && p < 0.385;
     afnan.position.set(-7.5 * aOut, -0.4 * (1 - aIn) + Math.sin(t * 0.9) * 0.025 * aIn, 0);
     afnan.rotation.set(0, -0.55 + p * 3.4 + t * 0.06, -0.14 * aOut);
     afnan.scale.setScalar((0.9 + 0.1 * aIn) * (1 - 0.12 * aOut));
