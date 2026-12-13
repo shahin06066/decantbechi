@@ -13,43 +13,33 @@ document.querySelectorAll('[data-count-products]').forEach((el) => (el.textConte
 /*  Hero: real product photographs, switchable                         */
 /* ------------------------------------------------------------------ */
 const SHOWCASE = ['afnan-9pm', 'louis-vuitton-imagination', 'lattafa-khamrah', 'carolina-herrera-212-men', 'armaf-club-de-nuit-intense-man'];
-const stage = document.querySelector('[data-hero-stage]');
 const heroImgs = [document.querySelector('[data-hero-img]'), document.querySelector('[data-hero-img2]')];
-const caption = document.querySelector('[data-hero-caption]');
-const switchEl = document.querySelector('[data-hero-switch]');
+const tablist = document.querySelector('[data-hero-switch]');
+const tabline = document.querySelector('[data-hero-caption]');
 let flip = 0;
-switchEl.innerHTML = SHOWCASE.map((id, i) => {
+tablist.innerHTML = SHOWCASE.map((id, i) => {
   const pr = getProduct(id);
-  return `<button type="button" class="hero__chip ${i === 0 ? 'is-on' : ''}" data-hero-i="${i}"><img src="${pr.image}" alt="" width="30" height="30" loading="lazy" decoding="async"><span>${pr.name}<br><small>from ${formatBDT(minPrice(pr))}</small></span></button>`;
+  return `<button type="button" class="hero__tab ${i === 0 ? 'is-on' : ''}" role="tab" aria-selected="${i === 0}" data-hero-i="${i}">${pr.brand} ${pr.name}</button>`;
 }).join('');
 
 function show(i) {
   const pr = getProduct(SHOWCASE[i]);
-  switchEl.querySelectorAll('.hero__chip').forEach((b, k) => b.classList.toggle('is-on', k === i));
+  tablist.querySelectorAll('.hero__tab').forEach((b, k) => {
+    b.classList.toggle('is-on', k === i);
+    b.setAttribute('aria-selected', k === i ? 'true' : 'false');
+  });
   const showEl = heroImgs[(flip = (flip + 1) % 2)];
-  const heroSrc = `${import.meta.env.BASE_URL}images/hero/${pr.id}.webp`;
   const hideEl = heroImgs[(flip + 1) % 2];
-  showEl.src = heroSrc;
+  showEl.src = `${import.meta.env.BASE_URL}images/hero/${pr.id}.webp`;
   showEl.alt = pr.title;
   showEl.classList.add('is-on');
   hideEl.classList.remove('is-on');
-  caption.innerHTML = `<b>${pr.brand} ${pr.name}</b><span>${pr.family} · ${pr.concentration}</span><a href="product.html?p=${pr.id}">Shop from ${formatBDT(minPrice(pr))} →</a>`;
+  tabline.innerHTML = `<span class="hero__tabline-name">${pr.title}</span><span class="hero__tabline-meta">${pr.family} · ${pr.concentration} · decants from <strong>${formatBDT(minPrice(pr))}</strong></span><a href="product.html?p=${pr.id}">View ${pr.name} <span class="arrow">→</span></a>`;
 }
 show(0);
-switchEl.addEventListener('click', (e) => {
+tablist.addEventListener('click', (e) => {
   const b = e.target.closest('[data-hero-i]');
   if (b) show(+b.dataset.heroI);
-});
-
-/* gentle parallax tilt that follows the pointer */
-stage.addEventListener('pointermove', (e) => {
-  const r = stage.getBoundingClientRect();
-  stage.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-  stage.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-});
-stage.addEventListener('pointerleave', () => {
-  stage.style.setProperty('--mx', 0);
-  stage.style.setProperty('--my', 0);
 });
 
 /* ------------------------------------------------------------------ */

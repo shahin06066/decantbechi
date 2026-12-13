@@ -18,34 +18,36 @@
 
   <main>
     <!-- ============================================================ -->
-    <!-- Hero — short interactive 3D showcase                         -->
+    <!-- Hero — standard split layout with fragrance tabs           -->
     <!-- ============================================================ -->
     <section class="hero" aria-label="Decantbechi — luxury decants">
       <div class="hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="eyebrow__line"></span>Decanted by hand in Dhaka · Pay when it arrives</p>
+          <p class="eyebrow"><span class="eyebrow__line"></span>Authentic fragrances, decanted by hand in Dhaka</p>
           <h1 class="display hero__title">Find your signature scent — <em>without paying for the bottle.</em></h1>
-          <p class="lede">Louis Vuitton Imagination, Carolina Herrera 212 NYC, Afnan 9 PM, Lattafa Khamrah — the real fragrances, decanted by hand in Dhaka into 5, 10, 15 or 30 ml atomizers. Delivered anywhere in Bangladesh in 2–4 days. Pay in cash when it arrives.</p>
+          <p class="lede">Louis Vuitton Imagination, Dior Sauvage, Carolina Herrera 212 NYC, Afnan 9 PM, Lattafa Khamrah — the real fragrances, decanted into 5, 10, 15 or 30 ml atomizers the day you order. Delivered anywhere in Bangladesh in 2–4 days.</p>
           <div class="actions">
-            <a class="btn btn--gold" href="#collection">Shop best sellers</a>
-            <a class="btn btn--text" href="#how">How decanting works <span class="arrow">→</span></a>
+            <a class="btn btn--gold" href="shop.html">Shop all fragrances</a>
+            <a class="btn btn--outline" href="#how">How it works</a>
           </div>
-          <ul class="hero__trust">
-            <li><strong>4.8</strong><span>average from 2,400+ reviews</span></li>
-            <li><strong data-count-products>14</strong><span>authentic fragrances in stock</span></li>
-            <li><strong>64</strong><span>districts, cash on delivery</span></li>
-          </ul>
+          <div class="hero__tabs" role="tablist" aria-label="Featured fragrances">
+            <div class="hero__tablist" data-hero-switch></div>
+            <div class="hero__tabline" data-hero-caption></div>
+          </div>
         </div>
-        <div class="hero__stage" data-hero-stage>
+        <div class="hero__media">
           <div class="hero__photo">
-            <img class="hero__img is-on" data-hero-img alt="" width="900" height="900" fetchpriority="high" decoding="async" />
-            <img class="hero__img" data-hero-img2 alt="" width="900" height="900" decoding="async" />
+            <img class="hero__img is-on" data-hero-img alt="" width="1024" height="1024" fetchpriority="high" decoding="async" />
+            <img class="hero__img" data-hero-img2 alt="" width="1024" height="1024" decoding="async" />
           </div>
-          <div class="hero__caption" data-hero-caption></div>
-          <div class="hero__switch" data-hero-switch></div>
-          <span class="hero__stage-hint">Pick a fragrance</span>
         </div>
       </div>
+      <ul class="benefits">
+        <li><span class="benefits__icon">✦</span><div><strong>100% authentic</strong><span>Batch-verified bottles, batch number on every label</span></div></li>
+        <li><span class="benefits__icon">✦</span><div><strong>Decanted the day you order</strong><span>Sterile glass atomizers, never pre-filled</span></div></li>
+        <li><span class="benefits__icon">✦</span><div><strong>Cash on delivery</strong><span>All 64 districts · bKash and Nagad accepted</span></div></li>
+        <li><span class="benefits__icon">✦</span><div><strong>Delivery in 2–4 days</strong><span>Free inside Dhaka on orders over ৳ 1,500</span></div></li>
+      </ul>
     </section>
 
     <!-- ============================================================ -->
