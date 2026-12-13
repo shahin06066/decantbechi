@@ -53,6 +53,20 @@ stage.addEventListener('pointerleave', () => {
 });
 
 /* ------------------------------------------------------------------ */
+/*  Shop by brand: brand logos                                        */
+/* ------------------------------------------------------------------ */
+const brandSlugs = { Afnan: 'afnan', Lattafa: 'lattafa', Armaf: 'armaf', Rasasi: 'rasasi', Davidoff: 'davidoff', 'Calvin Klein': 'calvin-klein', Nautica: 'nautica', 'Louis Vuitton': 'louis-vuitton', 'Carolina Herrera': 'carolina-herrera', Dior: 'dior' };
+const BASE = import.meta.env.BASE_URL;
+const byBrand = new Map();
+products.forEach((p) => byBrand.set(p.brand, (byBrand.get(p.brand) || 0) + 1));
+document.querySelector('[data-brandgrid]').innerHTML = [...byBrand]
+  .map(([brand, n], i) => {
+    const slug = brandSlugs[brand] || brand.toLowerCase().replace(/[^a-z]+/g, '-');
+    return `<a class="brandtile" href="shop.html?brand=${encodeURIComponent(brand)}" data-reveal style="--d:${(i % 5) * 0.05}s"><span class="brandtile__logo" style="--logo:url('${BASE}images/brands/${slug}.png')" aria-hidden="true"></span><span class="brandtile__name">${brand}</span><span class="brandtile__count">${n} fragrance${n === 1 ? '' : 's'}</span></a>`;
+  })
+  .join('');
+
+/* ------------------------------------------------------------------ */
 /*  Best sellers                                                      */
 /* ------------------------------------------------------------------ */
 const best = [...products].sort((a, b) => b.reviews - a.reviews).slice(0, 8);
