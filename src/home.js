@@ -92,7 +92,14 @@ fontsReady.then(() => preloader.finish()).then(() => document.body.classList.rem
 
 if (webgl && !reduced) {
   /* the 3D engine ships as its own chunk and never blocks first paint */
-  import('./home3d.js')
+  /* the 3D bottle labels use the serif + Poppins; make sure both are in memory before the canvas draws them */
+  const labelFonts = Promise.all([
+    document.fonts.load('300 140px "Cormorant Garamond"'),
+    document.fonts.load('italic 500 96px "Cormorant Garamond"'),
+    document.fonts.load('500 22px Poppins'),
+  ]).catch(() => {});
+  labelFonts
+    .then(() => import('./home3d.js'))
     .then(({ createCinematic }) => {
       const cine = createCinematic(canvas);
       cine.onFrame(updateScenes);

@@ -113,7 +113,7 @@ function spaced(ctx, text, cx, y, spacing, font, color) {
 }
 
 const SERIF = '"Cormorant Garamond", Georgia, serif';
-const SANS = 'Manrope, system-ui, sans-serif';
+const SANS = 'Poppins, system-ui, sans-serif';
 
 const label9PM = () =>
   textTexture(512, 256, (ctx) => {

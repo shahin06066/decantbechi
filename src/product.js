@@ -10,8 +10,8 @@ const id = new URLSearchParams(location.search).get('p');
 const p = getProduct(id) || products[0];
 const $ = (s) => document.querySelector(s);
 
-document.title = `${p.brand} ${p.name} — Decantbechi`;
-document.querySelector('meta[name="description"]').content = p.desc;
+document.title = `${p.brand} ${p.name} ${p.concentration} Decant · 5 / 10 / 15 / 30 ml | Decantbechi`;
+document.querySelector('meta[name="description"]').content = `${p.tagline} ${p.family} fragrance by ${p.brand}, decanted by hand in Dhaka from ৳ ${Math.min(...SIZES.map((x) => p.prices[x])).toLocaleString('en-IN')}. Cash on delivery across Bangladesh.`;
 
 $('[data-crumb-brand]').textContent = p.brand;
 $('[data-crumb-name]').textContent = p.name;
@@ -21,7 +21,23 @@ $('[data-bottle]').innerHTML = productVisual(p, { eager: true });
 $('[data-brand]').textContent = p.brand;
 $('[data-name]').textContent = p.title;
 $('[data-sub]').innerHTML = `<span>${p.gender}</span><span>${p.family}</span><span>Launched ${p.launched}</span><span>${stars(p.rating)}</span>`;
+$('[data-tagline]').textContent = p.tagline;
 $('[data-desc]').textContent = p.desc;
+const HOURS = { 3: '4–6 hours', 4: '6–8 hours', 5: '8+ hours' };
+const REACH = { 2: 'Close to the skin', 3: 'Arm’s reach', 4: 'Fills the room', 5: 'Commands the room' };
+const meter = (n) => `<i class="meter">${[1, 2, 3, 4, 5].map((i) => `<b class="${i <= n ? 'on' : ''}"></b>`).join('')}</i>`;
+$('[data-wears]').innerHTML = `
+  <h3 class="wears__title">How it wears</h3>
+  <p class="wears__story">${p.story}</p>
+  <div class="wears__meters">
+    <div><span>Longevity</span>${meter(p.longevity)}<em>${HOURS[p.longevity]}</em></div>
+    <div><span>Projection</span>${meter(p.sillage)}<em>${REACH[p.sillage]}</em></div>
+  </div>
+  <div class="wears__grid">
+    <div><h4>When to wear it</h4><p>${p.when}</p></div>
+    <div><h4>Who it's for</h4><p>${p.who}</p></div>
+  </div>
+  <ul class="wears__vibes">${p.vibes.map((v) => `<li>${v}</li>`).join('')}</ul>`;
 $('[data-from]').textContent = formatBDT(minPrice(p));
 $('[data-full]').textContent = `Full bottle ${p.bottle.ml} ml · ${formatBDT(p.bottle.price)}`;
 
@@ -34,7 +50,7 @@ pyramid.innerHTML = [
   .map(([label, notes]) => `<div><h4><i></i>${label}</h4><ul>${notes.map((n) => `<li>${n}</li>`).join('')}</ul></div>`)
   .join('');
 
-$('[data-acc-desc]').innerHTML = `<p>${p.desc}</p><p>Main accords: ${p.accords}. Best worn ${p.seasons.toLowerCase()}. Our decants are drawn from the current batch stocked in our Dhaka atelier; the batch number appears on your label.</p>`;
+$('[data-acc-desc]').innerHTML = `<p>${p.desc}</p><p>${p.story}</p><p>Main accords: ${p.accords}. Best worn ${p.seasons.toLowerCase()}. Our decants are drawn from the current batch stocked in our Dhaka atelier; the batch number appears on your label.</p>`;
 $('[data-acc-notes]').innerHTML = `<p><strong style="color:var(--ivory);font-weight:500">Top.</strong> ${p.notes.top.join(', ')}<br/><strong style="color:var(--ivory);font-weight:500">Middle.</strong> ${p.notes.middle.join(', ')}<br/><strong style="color:var(--ivory);font-weight:500">Base.</strong> ${p.notes.base.join(', ')}</p><p>Alcohol denat., parfum, aqua — exactly as in the original flacon. Decantbechi never dilutes, rebottles or alters a fragrance.</p>`;
 
 /* sizes */
