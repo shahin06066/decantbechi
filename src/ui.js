@@ -104,6 +104,7 @@ export function mountCart() {
   const shipEl = $('[data-ship]');
 
   const open = () => {
+    document.querySelector('.toast')?.classList.remove('is-on');
     root.classList.add('is-open');
     root.setAttribute('aria-hidden', 'false');
     lock(true);
@@ -189,6 +190,7 @@ export function mountCart() {
 let drawer;
 export function openCheckout() {
   mountCheckout();
+  document.querySelector('.toast')?.classList.remove('is-on');
   const modal = document.getElementById('checkout');
   modal.classList.add('is-open');
   modal.setAttribute('aria-hidden', 'false');
@@ -333,9 +335,7 @@ export function initAddToCart() {
     const size = +(btn.dataset.size || 10);
     const qty = +(btn.dataset.qty || 1);
     cart.add(id, size, qty);
-    const p = getProduct(id);
-    toast(`<span class="toast__eyebrow">Added to bag</span><strong>${p.brand} ${p.name}</strong> · ${size} ml decant`);
-    drawer?.open();
+    drawer?.open(); /* the bag opening is the confirmation */
   });
 }
 

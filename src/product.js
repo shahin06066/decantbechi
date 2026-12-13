@@ -70,7 +70,7 @@ function renderSizes() {
       <span class="size-opt__tag">${SIZE_META[s].label}</span>
     </label>`,
   ).join('');
-  $('[data-wears]').textContent = `${WEARS[size]} · ${formatBDT(p.prices[size] / size)} per ml`;
+  $('[data-sprays]').textContent = `${WEARS[size]} · ${formatBDT(p.prices[size] / size)} per ml`;
   addBtn.dataset.size = size;
   addBtn.dataset.qty = qty;
   $('[data-add-price]').textContent = formatBDT(p.prices[size] * qty);
