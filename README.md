@@ -19,37 +19,27 @@ npm run preview    # serve the production build
 ## Structure
 
 ```
-index.html            Cinematic homepage (preloader → 6-scene scroll film → shop sections)
+index.html            Homepage: 3D hero showcase, category tiles, best sellers, how it works, sizes, reviews
 shop.html             Catalogue with category / gender / brand / sort filters (URL-driven)
 product.html?p=<id>   Product page: notes pyramid, size picker, accordions, related
 about.html            Story, process, guarantee, delivery, FAQ
-public/preloader.js   Classic script: golden droplet loader, starts before the app bundle
 src/home3d.js         The WebGL sequence: procedural bottles, ingredients, decanting rig, timeline
-src/home.js           Scroll → progress, overlay choreography, size guide, fallbacks
-src/ui.js             Header, cart drawer, checkout modal, toasts, reveals
+src/home.js           Hero presets, drag-rotate, best sellers, size guide, fallbacks
+src/ui.js             Shared header (nav dropdowns, search overlay), cart drawer, checkout modal, toasts
 src/cart.js           localStorage cart
 src/data.js           Catalogue, prices (BDT), sizes, shipping rules
 src/components.js     SVG bottle illustrations + product cards
 src/styles.css        Design system (Obsidian / Midnight / Champagne Gold / Ivory / Amber / Silver)
 ```
 
-## The scroll film
+## The 3D showcase
 
-One pinned canvas, one normalised progress value (`0 → 1` over 760vh), smoothed each frame so every
-animation reverses cleanly on upward scroll. Scene boundaries are shared with the DOM overlays:
-
-| # | Scene | Progress | Environment |
-|---|-------|----------|-------------|
-| 01 | The Grand Entrance — 9PM in a beam of light | 0.00 – 0.15 | Obsidian, champagne key |
-| 02 | Inside the Fragrance — ingredient explosion | 0.15 – 0.34 | Midnight blue |
-| 03 | The Warmth of Winter — Khamrah through a golden burst | 0.34 – 0.54 | Amber |
-| 04 | The Bold Statement — Club de Nuit, low angle, smoke | 0.54 – 0.72 | Black & silver |
-| 05 | The Art of Decanting — pour, rising liquid level | 0.72 – 0.88 | Warm macro |
-| 06 | Choose Your Experience — 5 / 10 / 15 / 30 ml | 0.88 – 1.00 | Ivory key |
-
-Glass uses `transmission`; the juice inside is deliberately opaque so the glass refraction pass
-"sees" it. Quality adapts automatically on devices that cannot hold ~30 fps, and a static poster
-with the same overlays is shown when WebGL or reduced-motion is requested.
+The homepage keeps a short interactive 3D moment instead of a scroll film: a hero stage with a live
+bottle that you can drag to rotate, and three presets (Afnan 9 PM, Lattafa Khamrah, Club de Nuit
+Intense Man). Switching glides the camera and lighting through the cinematic transitions defined in
+`src/home3d.js`; the bottle geometry, materials and environment are shared with the earlier film.
+Rendering pauses when the stage leaves the viewport, and a photograph is shown when WebGL is
+unavailable. Quality adapts automatically on devices that cannot hold ~30 fps.
 
 ## Commerce
 

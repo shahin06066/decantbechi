@@ -176,7 +176,7 @@ export function productCard(p, { quickSize = 10, index = 0 } = {}) {
       ${stars(p.rating)}
     </div>
     <h3 class="pcard__name"><a href="product.html?p=${p.id}">${p.name}</a></h3>
-    <p class="pcard__family">${p.family} · ${p.concentration} · ${p.bottle.ml} ml</p>
+    <p class="pcard__family">${p.family} · ${p.concentration}</p>
     <p class="pcard__notes">${p.scentLine}</p>
     <div class="pcard__row">
       <span class="pcard__price">From <strong>${formatBDT(minPrice(p))}</strong></span>

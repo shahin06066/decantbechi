@@ -458,7 +458,7 @@ function ingredientResin() {
 /* ------------------------------------------------------------------ */
 /*  Main                                                               */
 /* ------------------------------------------------------------------ */
-export function createCinematic(canvas) {
+export function createCinematic(canvas, { centered = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -833,8 +833,8 @@ export function createCinematic(canvas) {
   /* ------------------------------------------------------------------ */
   let narrow = false;
   function resize() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const w = canvas.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || window.innerHeight;
     narrow = w / h < 0.9;
     renderer.setSize(w, h, false);
     composer.setSize(w, h);
@@ -855,6 +855,8 @@ export function createCinematic(canvas) {
   /* ------------------------------------------------------------------ */
   let target = 0;
   let progress = 0;
+  let rate = 7.5;
+  let userRot = 0;
   let visible = true;
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
   window.addEventListener('pointermove', (e) => {
@@ -891,8 +893,8 @@ export function createCinematic(canvas) {
   function update(p, t) {
     /* camera */
     const cam = sampleCam(p);
-    const shift = narrow ? 0.3 : 1;
-    const zMul = narrow ? 1.28 : 1;
+    const shift = centered ? 0 : narrow ? 0.3 : 1;
+    const zMul = (narrow ? 1.28 : 1) * (centered ? 1.4 : 1);
     camera.position.set(cam.pos.x + mouse.sx * 0.18, cam.pos.y - mouse.sy * 0.12, cam.pos.z * zMul);
     lookAt.set(cam.tgt.x * shift + mouse.sx * 0.2, cam.tgt.y - mouse.sy * 0.1, cam.tgt.z);
     camera.lookAt(lookAt);
@@ -929,7 +931,7 @@ export function createCinematic(canvas) {
     const aOut = ease(win(p, 0.3, 0.37));
     afnan.visible = p > 0.085 && p < 0.385;
     afnan.position.set(-7.5 * aOut, -0.4 * (1 - aIn) + Math.sin(t * 0.9) * 0.025 * aIn, 0);
-    afnan.rotation.set(0, -0.55 + p * 3.4 + t * 0.06, -0.14 * aOut);
+    afnan.rotation.set(0, -0.55 + p * 3.4 + t * 0.06 + userRot, -0.14 * aOut);
     afnan.scale.setScalar((0.9 + 0.1 * aIn) * (1 - 0.12 * aOut));
     updateIngredients(ingA, p, 0.155, 0.31, t);
 
@@ -938,7 +940,7 @@ export function createCinematic(canvas) {
     const kOut = ease(win(p, 0.5, 0.57));
     khamrah.visible = p > 0.295 && p < 0.58;
     khamrah.position.set(7.5 * kOut, -3.2 * (1 - kIn) + Math.sin(t * 0.8) * 0.025, 0);
-    khamrah.rotation.set(0, 0.5 + (p - 0.3) * 4 + t * 0.05, 0.22 * kOut);
+    khamrah.rotation.set(0, 0.5 + (p - 0.3) * 4 + t * 0.05 + userRot, 0.22 * kOut);
     khamrah.scale.setScalar(0.86 + 0.14 * kIn);
     const b = win(p, 0.305, 0.41);
     burstGroup.visible = b > 0 && b < 1;
@@ -954,7 +956,7 @@ export function createCinematic(canvas) {
     const cOut = ease(win(p, 0.68, 0.75));
     cdnim.visible = p > 0.515 && p < 0.76;
     cdnim.position.set(-7.5 * cOut, -3.2 * (1 - cIn) + Math.sin(t * 0.7) * 0.025, 0);
-    cdnim.rotation.set(0, -0.4 + (p - 0.52) * 3 + t * 0.04, 0.12 * cOut);
+    cdnim.rotation.set(0, -0.4 + (p - 0.52) * 3 + t * 0.04 + userRot, 0.12 * cOut);
     cdnim.scale.setScalar(0.86 + 0.14 * cIn);
     const sm = ease(win(p, 0.53, 0.61)) * (1 - ease(win(p, 0.68, 0.73)));
     smokeGroup.visible = sm > 0.001;
@@ -1054,7 +1056,7 @@ export function createCinematic(canvas) {
     last = now;
     mouse.sx += (mouse.x - mouse.sx) * 0.05;
     mouse.sy += (mouse.y - mouse.sy) * 0.05;
-    progress += (target - progress) * (1 - Math.exp(-dt * 7.5));
+    progress += (target - progress) * (1 - Math.exp(-dt * rate));
     if (Math.abs(target - progress) < 0.00005) progress = target;
     if (!visible && !first) return;
     update(progress, now / 1000);
@@ -1080,8 +1082,16 @@ export function createCinematic(canvas) {
 
   return {
     ready,
-    setProgress(p) {
+    setProgress(p, smoothing = 7.5) {
       target = clamp(p, 0, 1);
+      rate = smoothing;
+    },
+    /* showcase mode: glide to a preset (0.13 = 9 PM, 0.45 = Khamrah, 0.62 = Club de Nuit) */
+    setPreset(p) {
+      this.setProgress(p, 2.2);
+    },
+    rotateBy(delta) {
+      userRot += delta;
     },
     getProgress: () => progress,
     onFrame(fn) {

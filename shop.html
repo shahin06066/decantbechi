@@ -5,85 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Shop Perfume Decants — Afnan, Lattafa, Armaf, Rasasi, Davidoff | Decantbechi</title>
   <meta name="description" content="Twelve authentic fragrances decanted by hand in Dhaka. Choose 5, 10, 15 or 30 ml of Afnan 9PM, Lattafa Khamrah, Club de Nuit Intense Man, Yara, Hawas, Cool Water and more. COD nationwide." />
-  <meta name="theme-color" content="#080808" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c4 6 8 10 8 16a8 8 0 0 1-16 0c0-6 4-10 8-16z' fill='%23C5A572'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#070707" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c4 6 8 10 8 16a8 8 0 0 1-16 0c0-6 4-10 8-16z' fill='%23D4AF37'/%3E%3C/svg%3E" />
   <link rel="preload" href="/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/poppins-300-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
   <script type="module" src="/src/shop.js"></script>
 </head>
 <body class="shop">
 
-  <header class="site-header is-solid">
-    <a class="brand" href="index.html" aria-label="Decantbechi home">Decantbechi</a>
-    <nav class="nav" aria-label="Primary">
-      <a href="shop.html" class="is-active">Shop</a>
-      <a href="index.html#collection">Winter Edit</a>
-      <a href="index.html#craft">The Craft</a>
-      <a href="about.html">Our Story</a>
-    </nav>
-    <div class="header-tools">
-      <button class="cart-btn" type="button" data-cart-open>Bag <span class="cart-count" data-cart-count>0</span></button>
-      <button class="menu-btn" type="button" aria-label="Open menu"><span></span><span></span></button>
-    </div>
-  </header>
-
-  <div class="mobile-menu" aria-hidden="true">
-    <nav>
-      <a href="shop.html"><em>01</em>Shop</a>
-      <a href="index.html#collection"><em>02</em>Winter Edit</a>
-      <a href="index.html#craft"><em>03</em>The Craft</a>
-      <a href="about.html"><em>04</em>Our Story</a>
-    </nav>
-    <p class="mobile-menu__foot">Dhaka, Bangladesh · Cash on delivery nationwide</p>
-  </div>
+  <div id="site-header"></div>
 
   <main>
-    <section class="page-hero">
-      <div class="page-hero__grid">
+    <section class="page-head">
+      <div class="page-head__inner">
         <div data-reveal>
-          <p class="eyebrow"><span class="eyebrow__line"></span>The Collection</p>
+          <p class="eyebrow"><span class="eyebrow__line"></span>The collection</p>
           <h1 class="display">Twelve fragrances.<br /><em>Four sizes.</em></h1>
         </div>
-        <div class="page-hero__meta" data-reveal style="--d:.1s">
-          <p>Every decant is drawn from a batch-verified bottle on the day you order, into sterile glass. Pay in cash when it arrives.</p>
-          <span data-result-count>12 fragrances</span>
-        </div>
+        <p data-reveal style="--d:.1s">Every decant is drawn from a batch-verified bottle on the day you order, into sterile glass. Pay in cash when it arrives, anywhere in Bangladesh.</p>
       </div>
     </section>
 
-    <div class="toolbar">
-      <div class="toolbar__inner">
-        <div class="filters" data-filters>
-          <div class="filters" data-categories></div>
-          <span class="filters__sep"></span>
-          <div class="filters" data-genders></div>
+    <div class="shop-layout">
+      <aside class="filters" data-filters aria-label="Filters">
+        <div class="filters__head"><h3>Filters</h3><button type="button" class="filters__reset" data-filter-reset>Reset all</button><button type="button" class="icon-btn filters__close" data-filter-close aria-label="Close filters">✕</button></div>
+        <div class="filters__group"><h4>Family</h4><div data-f-categories></div></div>
+        <div class="filters__group"><h4>Gender</h4><div data-f-genders></div></div>
+        <div class="filters__group"><h4>Brand</h4><div data-f-brands></div></div>
+        <div class="filters__group"><h4>Decant price (5 ml)</h4><div data-f-price></div></div>
+      </aside>
+
+      <div>
+        <div class="toolbar">
+          <span class="result-count" data-result-count></span>
+          <div class="toolbar__right">
+            <button type="button" class="btn btn--ghost btn--sm filter-btn" data-filter-open>Filters</button>
+            <label class="select">Sort
+              <select data-sort>
+                <option value="featured">Featured</option>
+                <option value="popular">Most reviewed</option>
+                <option value="price-asc">Price · low to high</option>
+                <option value="price-desc">Price · high to low</option>
+                <option value="name">Name</option>
+              </select>
+            </label>
+          </div>
         </div>
-        <div class="toolbar__right">
-          <label class="select">Brand <select data-brand></select></label>
-          <label class="select">Sort
-            <select data-sort>
-              <option value="featured">Featured</option>
-              <option value="price-asc">Price · low to high</option>
-              <option value="price-desc">Price · high to low</option>
-              <option value="rating">Top rated</option>
-              <option value="name">Name</option>
-            </select>
-          </label>
-        </div>
+        <div class="grid grid--4" data-grid></div>
       </div>
     </div>
 
-    <section class="shop-grid">
-      <div class="grid grid--4" data-grid></div>
-    </section>
-
-    <section class="section" style="padding-top:0">
+    <section class="section section--surface">
       <div class="wrap" data-reveal>
         <p class="eyebrow"><span class="eyebrow__line"></span>Not sure where to start?</p>
         <h2 class="display display--sm">Begin with a <em>5 ml.</em></h2>
-        <p class="lede" style="margin-top:20px">Sixty sprays is enough to know whether a fragrance belongs to you. If it does, your next decant is the size you actually want — and we will still be cheaper than the bottle.</p>
-        <div class="scene__actions"><a class="btn btn--gold" href="index.html#sizes">Compare sizes</a><a class="btn btn--text" href="about.html">How decanting works <span class="arrow">→</span></a></div>
+        <p class="lede" style="margin-top:16px">Sixty sprays is enough to know whether a fragrance belongs to you. If it does, your next decant is the size you actually want — and we will still be cheaper than the bottle.</p>
+        <div class="actions" style="margin-top:24px"><a class="btn btn--gold" href="index.html#sizes">Compare sizes</a><a class="btn btn--text" href="about.html">How decanting works <span class="arrow">→</span></a></div>
       </div>
     </section>
   </main>
@@ -110,7 +87,7 @@
         <h4>House</h4>
         <ul>
           <li><a href="about.html">Our story</a></li>
-          <li><a href="index.html#craft">How decanting works</a></li>
+          <li><a href="index.html#how">How decanting works</a></li>
           <li><a href="about.html#delivery">Shipping &amp; delivery</a></li>
           <li><a href="about.html#guarantee">Authenticity guarantee</a></li>
           <li><a href="https://wa.me/8801700000000" target="_blank" rel="noopener">WhatsApp us</a></li>
@@ -128,7 +105,7 @@
     </div>
     <div class="wrap site-footer__bottom">
       <span>© 2026 Decantbechi · Dhaka, Bangladesh</span>
-      <span>Winter Has a Signature Scent.</span>
+      <span>Discover Luxury, One Drop at a Time.</span>
     </div>
   </footer>
 

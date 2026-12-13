@@ -1,27 +1,112 @@
 import { cart } from './cart.js';
-import { getProduct, formatBDT, FREE_SHIPPING_THRESHOLD, SHIPPING } from './data.js';
+import { getProduct, formatBDT, FREE_SHIPPING_THRESHOLD, SHIPPING, products, categories, brands, minPrice } from './data.js';
 import { productVisual } from './components.js';
 
 /* ------------------------------------------------------------------ */
-/*  Header                                                             */
+/*  Header, navigation and search                                      */
 /* ------------------------------------------------------------------ */
-export function initHeader({ solidAfter = () => 40 } = {}) {
-  const header = document.querySelector('.site-header');
-  if (!header) return;
-  let lastY = 0;
-  const onScroll = () => {
-    const y = window.scrollY;
-    header.classList.toggle('is-solid', y > solidAfter());
-    const menuOpen = document.body.classList.contains('menu-open');
-    header.classList.toggle('is-hidden', !menuOpen && y > 720 && y > lastY + 6);
-    lastY = y;
+const ICON = {
+  search: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  bag: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>',
+  user: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>',
+};
+
+export function mountHeader() {
+  const mount = document.getElementById('site-header');
+  if (!mount) return;
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const isActive = (names) => (names.includes(page) ? ' class="is-active"' : '');
+  const cats = categories.filter((c) => c !== 'All');
+  const brandList = brands.filter((b) => b !== 'All brands');
+  const link = (base, key, value) => `${base}?${key}=${encodeURIComponent(value)}`;
+  mount.innerHTML = `
+    <div class="announce">Free delivery over ${formatBDT(FREE_SHIPPING_THRESHOLD)} · Cash on delivery in all 64 districts · bKash &amp; Nagad accepted</div>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Decantbechi home">Decantbechi</a>
+      <nav class="nav" aria-label="Primary">
+        <div class="nav__item has-menu"><a${isActive(['shop.html', 'product.html'])} href="shop.html">Shop</a>
+          <div class="dropdown">
+            <a href="shop.html">All fragrances</a>
+            ${cats.map((c) => `<a href="${link('shop.html', 'category', c)}">${c}</a>`).join('')}
+          </div>
+        </div>
+        <div class="nav__item has-menu"><a href="${link('shop.html', 'brand', brandList[0])}">Brands</a>
+          <div class="dropdown dropdown--wide">
+            ${brandList.map((b) => `<a href="${link('shop.html', 'brand', b)}">${b}</a>`).join('')}
+          </div>
+        </div>
+        <a href="${link('shop.html', 'gender', 'Men')}">Men</a>
+        <a href="${link('shop.html', 'gender', 'Women')}">Women</a>
+        <a href="${link('shop.html', 'gender', 'Unisex')}">Unisex</a>
+        <a href="index.html#how">How it works</a>
+        <a${isActive(['about.html'])} href="about.html">Our Story</a>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-btn" type="button" data-search-open aria-label="Search">${ICON.search}</button>
+        <button class="bag-btn" type="button" data-cart-open aria-label="Open bag">${ICON.bag}<span class="bag-count" data-cart-count>0</span></button>
+        <button class="menu-btn" type="button" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </header>
+    <div class="mobile-menu" aria-hidden="true">
+      <nav>
+        <a href="shop.html"><em>01</em>Shop</a>
+        <a href="${link('shop.html', 'gender', 'Men')}"><em>02</em>Men</a>
+        <a href="${link('shop.html', 'gender', 'Women')}"><em>03</em>Women</a>
+        <a href="${link('shop.html', 'gender', 'Unisex')}"><em>04</em>Unisex</a>
+        <a href="index.html#how"><em>05</em>How it works</a>
+        <a href="about.html"><em>06</em>Our Story</a>
+      </nav>
+      <div class="mobile-menu__brands">${brandList.map((b) => `<a href="${link('shop.html', 'brand', b)}">${b}</a>`).join('')}</div>
+      <p class="mobile-menu__foot">Dhaka, Bangladesh · Cash on delivery nationwide</p>
+    </div>
+    <div class="search" id="search" aria-hidden="true">
+      <div class="search__panel">
+        <div class="search__bar">${ICON.search}<input type="search" placeholder="Search fragrances, brands or notes — Khamrah, vanilla, Armaf…" aria-label="Search fragrances" data-search-input /><button type="button" class="icon-btn" data-search-close aria-label="Close search">✕</button></div>
+        <div class="search__results" data-search-results></div>
+      </div>
+    </div>`;
+
+  const search = document.getElementById('search');
+  const input = search.querySelector('[data-search-input]');
+  const results = search.querySelector('[data-search-results]');
+  const openSearch = () => {
+    search.classList.add('is-open');
+    search.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-locked');
+    renderSearch('');
+    setTimeout(() => input.focus(), 60);
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  header.querySelector('.menu-btn')?.addEventListener('click', () => document.body.classList.toggle('menu-open'));
-  document.querySelectorAll('.mobile-menu a, .mobile-menu button').forEach((a) =>
-    a.addEventListener('click', () => document.body.classList.remove('menu-open')),
-  );
+  const closeSearch = () => {
+    search.classList.remove('is-open');
+    search.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('is-locked');
+  };
+  const row = (p) => `<a class="sresult" href="product.html?p=${p.id}">
+      <span class="sresult__thumb"><img src="${p.image}" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+      <span class="sresult__body"><span class="sresult__brand">${p.brand}</span><span class="sresult__name">${p.name}</span><span class="sresult__meta">${p.family} · ${p.concentration}</span></span>
+      <span class="sresult__price">from ${formatBDT(minPrice(p))}</span></a>`;
+  function renderSearch(q) {
+    const query = q.trim().toLowerCase();
+    const list = query
+      ? products.filter((p) => [p.title, p.brand, p.family, p.scentLine, p.category, ...p.notes.top, ...p.notes.middle, ...p.notes.base].join(' ').toLowerCase().includes(query))
+      : products.filter((p) => p.featured).concat(products.filter((p) => !p.featured));
+    results.innerHTML = list.length
+      ? `<p class="search__label">${query ? `${list.length} result${list.length === 1 ? '' : 's'} for “${q.trim()}”` : 'Popular right now'}</p>` + list.slice(0, 8).map(row).join('')
+      : `<div class="search__empty">Nothing matches “${q.trim()}”. Try a brand like Afnan, or a note like vanilla.</div>`;
+  }
+  input.addEventListener('input', () => renderSearch(input.value));
+  document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', openSearch));
+  search.addEventListener('click', (e) => {
+    if (e.target.closest('[data-search-close]') || e.target === search) closeSearch();
+  });
+  window.addEventListener('keydown', (e) => e.key === 'Escape' && closeSearch());
+
+  mount.querySelector('.menu-btn').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+  mount.querySelectorAll('.mobile-menu a').forEach((a) => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+}
+
+export function initHeader() {
+  mountHeader();
 }
 
 /* ------------------------------------------------------------------ */
