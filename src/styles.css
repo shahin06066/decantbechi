@@ -267,25 +267,19 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .cat::after { content: '→'; position: absolute; right: 18px; top: 20px; z-index: 2; color: var(--gold); font-size: 16px; transition: transform 0.4s var(--ease); }
 .cat:hover::after { transform: translateX(4px); }
 
-/* ---------- brand tiles ---------- */
-.brandcarousel { position: relative; }
-.brandcarousel::before, .brandcarousel::after { content: ''; position: absolute; top: 0; bottom: 0; width: 60px; z-index: 2; pointer-events: none; }
+/* ---------- brand logo carousel ---------- */
+.brandcarousel { position: relative; overflow: hidden; }
+.brandcarousel::before, .brandcarousel::after { content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none; }
 .brandcarousel::before { left: 0; background: linear-gradient(90deg, var(--obsidian), transparent); }
 .brandcarousel::after { right: 0; background: linear-gradient(270deg, var(--obsidian), transparent); }
-.brandgrid { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; cursor: grab; padding: 4px 2px 10px; }
-.brandgrid::-webkit-scrollbar { display: none; }
-.brandgrid:active { cursor: grabbing; }
-.carousel-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hair); background: rgba(7, 7, 7, 0.85); color: var(--ivory); font-size: 16px; display: grid; place-items: center; transition: background 0.3s, border-color 0.3s, opacity 0.3s; opacity: 0; }
-.brandcarousel:hover .carousel-arrow { opacity: 1; }
-.carousel-arrow:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
-.carousel-arrow--prev { left: 10px; }
-.carousel-arrow--next { right: 10px; }
-.brandtile { flex: 0 0 224px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 180px; padding: 24px 18px; border: 1px solid var(--hair-ivory); background: linear-gradient(135deg, #121212, #0a0a0a); transition: border-color 0.4s, transform 0.4s var(--ease), box-shadow 0.4s; }
-.brandtile:hover { border-color: var(--hair); transform: translateY(-3px); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45); }
-.brandtile__logo { width: min(72%, 200px); aspect-ratio: 11 / 4.5; background: var(--ivory); opacity: 0.88; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; transition: background 0.35s, opacity 0.35s; }
+.brandgrid { display: flex; gap: 14px; width: max-content; animation: brandScroll 38s linear infinite; }
+.brandcarousel:hover .brandgrid { animation-play-state: paused; }
+@keyframes brandScroll { to { transform: translateX(calc(-50% - 7px)); } }
+.brandtile { flex: 0 0 200px; height: 112px; display: grid; place-items: center; padding: 20px 24px; border: 1px solid var(--hair-ivory); background: linear-gradient(135deg, #121212, #0a0a0a); transition: border-color 0.4s, background 0.4s; }
+.brandtile:hover { border-color: var(--hair); background: #17130a; }
+.brandtile__logo { width: 100%; height: 100%; background: var(--ivory); opacity: 0.85; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; transition: background 0.35s, opacity 0.35s; }
 .brandtile:hover .brandtile__logo { background: var(--gold-bright); opacity: 1; }
-.brandtile__name { font-family: var(--display); font-weight: 900; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ivory); text-align: center; }
-.brandtile__count { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .brandgrid { animation: none; } }
 
 /* ---------- product cards ---------- */
 .grid { display: grid; gap: 20px; }
@@ -670,9 +664,7 @@ main > .banner { margin-bottom: clamp(48px, 6vw, 90px); }
   .pcard__notes { font-size: 11.5px; }
   .pcard__gender { display: none; }
   .pcard__meta { padding: 12px; }
-  .brandtile { flex-basis: 170px; min-height: 140px; padding: 16px 12px; }
-  .brandtile__logo { width: 80%; }
-  .carousel-arrow { opacity: 1; width: 38px; height: 38px; }
+  .brandtile { flex-basis: 150px; height: 90px; padding: 14px 16px; }
   .cat { min-height: 180px; }
   .sizes, .quotes, .guarantees, .compare { grid-template-columns: 1fr; }
   .site-footer__grid { grid-template-columns: 1fr; gap: 32px; }
