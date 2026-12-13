@@ -7,9 +7,9 @@
   <meta name="description" content="Authentic designer and Middle-Eastern fragrances, hand-decanted in Dhaka into 5, 10, 15 and 30 ml atomizers. Cash on delivery across Bangladesh." />
   <meta name="theme-color" content="#080808" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c4 6 8 10 8 16a8 8 0 0 1-16 0c0-6 4-10 8-16z' fill='%23C5A572'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Serif+Bengali:wght@400&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/cormorant-garamond-300-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/manrope-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/cormorant-garamond-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
   <script type="module" src="/src/home.js"></script>
 </head>
 <body class="home">
@@ -55,7 +55,7 @@
     <section id="story" aria-label="Decantbechi — a cinematic introduction">
       <div class="story-stage">
         <canvas id="stage" aria-hidden="true"></canvas>
-        <img class="story-poster" src="/images/winter-hero.jpg" alt="" aria-hidden="true" />
+        <img class="story-poster" src="/images/winter-hero.webp" alt="" aria-hidden="true" />
 
         <div class="story-ui">
           <!-- Scene 01 -->
@@ -93,11 +93,11 @@
 
           <!-- Scene 04 -->
           <div class="scene scene-4" data-in="0.555" data-out="0.685">
-            <p class="eyebrow"><span class="eyebrow__line"></span>Armaf Club de Nuit Intense Man · Limited Edition</p>
+            <p class="eyebrow"><span class="eyebrow__line"></span>Armaf Club de Nuit Intense Man Parfum · 150 ml</p>
             <h2 class="display">Leave an<br /><em>impression.</em></h2>
             <p class="lede">Smoked birch, bright citrus and a silhouette that enters the room before you do.</p>
             <div class="scene__actions">
-              <a class="btn btn--outline" href="product.html?p=armaf-club-de-nuit-intense-man-le">Shop Club de Nuit</a>
+              <a class="btn btn--outline" href="product.html?p=armaf-club-de-nuit-intense-man">Shop Club de Nuit</a>
             </div>
           </div>
 
@@ -180,7 +180,7 @@
     <section class="section craft" id="craft">
       <div class="wrap craft__grid">
         <figure class="craft__figure" data-reveal>
-          <img src="/images/editorial-decant.jpg" alt="Golden perfume poured into a glass atomizer on dark stone" loading="lazy" />
+          <img src="/images/editorial-decant.webp" alt="Golden perfume poured into a glass atomizer on dark stone" loading="lazy" decoding="async" />
           <figcaption>Hand-decanted in our Dhaka atelier · Batch № 0214 — Khamrah</figcaption>
         </figure>
         <div class="craft__body">
@@ -254,7 +254,7 @@
     <!-- Editorial CTA                                                 -->
     <!-- ============================================================ -->
     <section class="editorial-cta" data-reveal>
-      <img src="/images/winter-hero.jpg" alt="" loading="lazy" aria-hidden="true" />
+      <img src="/images/winter-hero.webp" alt="" loading="lazy" decoding="async" aria-hidden="true" />
       <div class="editorial-cta__inner">
         <p class="eyebrow">The Winter Edit · MMXXVI</p>
         <h2 class="display">Winter has a<br /><em>signature scent.</em></h2>

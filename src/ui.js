@@ -1,6 +1,6 @@
 import { cart } from './cart.js';
 import { getProduct, formatBDT, FREE_SHIPPING_THRESHOLD, SHIPPING } from './data.js';
-import { bottleSVG } from './components.js';
+import { productVisual } from './components.js';
 
 /* ------------------------------------------------------------------ */
 /*  Header                                                             */
@@ -126,7 +126,7 @@ export function mountCart() {
       .map((it) => {
         const p = getProduct(it.id);
         return `<li class="citem" data-id="${p.id}" data-size="${it.size}">
-          <a class="citem__thumb" href="product.html?p=${p.id}" style="--stage:${p.accent}">${bottleSVG(p, { label: false })}</a>
+          <a class="citem__thumb" href="product.html?p=${p.id}">${productVisual(p)}</a>
           <div class="citem__body">
             <span class="citem__brand">${p.brand}</span>
             <a class="citem__name" href="product.html?p=${p.id}">${p.name}</a>

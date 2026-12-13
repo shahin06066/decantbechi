@@ -9,6 +9,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { SCENE_STARTS } from './timeline.js';
 
 const { clamp, lerp } = THREE.MathUtils;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -18,8 +19,7 @@ const ease = (t) => t * t * (3 - 2 * t);
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const UP = V(0, 1, 0);
 
-/* Scene boundaries (share with DOM overlays) */
-export const SCENE_STARTS = [0, 0.15, 0.34, 0.54, 0.72, 0.88];
+export { SCENE_STARTS };
 
 /* ------------------------------------------------------------------ */
 /*  Procedural textures                                                */
@@ -150,7 +150,7 @@ const labelCDNIM = () =>
     ctx.fillText('MAN', 256, 312);
     ctx.fillStyle = '#C5A572';
     ctx.fillRect(206, 360, 100, 2);
-    spaced(ctx, 'LIMITED EDITION', 256, 400, 8, `500 18px ${SANS}`, '#C5A572');
+    spaced(ctx, 'PARFUM · 150 ML', 256, 400, 8, `500 18px ${SANS}`, '#C5A572');
   });
 
 const tagTexture = (text) =>
@@ -460,7 +460,7 @@ function ingredientResin() {
 /* ------------------------------------------------------------------ */
 export function createCinematic(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
@@ -1030,13 +1030,17 @@ export function createCinematic(canvas) {
   let resolveReady;
   const ready = new Promise((r) => (resolveReady = r));
   let first = true;
+  let compiled = false;
+  /* warm every shader (including hidden objects) off the main thread so scrolling never hitches */
+  const compilePromise = renderer.compileAsync ? renderer.compileAsync(scene, camera) : Promise.resolve();
+  compilePromise.then(() => (compiled = true), () => (compiled = true));
 
   /* adaptive quality: step down if the device cannot hold ~30fps */
   let quality = 2;
   let acc = 0;
   let frames = 0;
   function applyQuality() {
-    const pr = quality === 2 ? Math.min(window.devicePixelRatio || 1, 1.75) : quality === 1 ? Math.min(window.devicePixelRatio || 1, 1) : 0.6;
+    const pr = quality === 2 ? Math.min(window.devicePixelRatio || 1, 1.5) : quality === 1 ? Math.min(window.devicePixelRatio || 1, 1) : 0.6;
     renderer.setPixelRatio(pr);
     composer.setPixelRatio(pr);
     bloom.enabled = quality > 0;
@@ -1053,6 +1057,7 @@ export function createCinematic(canvas) {
     if (Math.abs(target - progress) < 0.00005) progress = target;
     if (!visible && !first) return;
     update(progress, now / 1000);
+    if (!compiled) return;
     composer.render();
     listeners.forEach((fn) => fn(progress));
     if (first) {

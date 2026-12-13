@@ -1,5 +1,5 @@
 import './styles.css';
-import { createCinematic, SCENE_STARTS } from './home3d.js';
+import { SCENE_STARTS } from './timeline.js';
 import { initHeader, initChrome, observeReveals } from './ui.js';
 import { mountGrid } from './components.js';
 import { featured, products, SIZES, SIZE_META, formatBDT } from './data.js';
@@ -85,18 +85,29 @@ const preloaderEl = document.getElementById('preloader');
 const preloader = preloaderEl.__pre || { finish: () => Promise.resolve() }; /* started by /preloader.js before this bundle loaded */
 document.body.classList.add('is-locked');
 
+/* the hero text is live immediately; the poster carries the frame until WebGL is ready */
+updateScenes(0);
+const fontsReady = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
+fontsReady.then(() => preloader.finish()).then(() => document.body.classList.remove('is-locked'));
+
 if (webgl && !reduced) {
-  const fontsReady = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]);
-  fontsReady.then(() => {
-    const cine = createCinematic(canvas);
-    cine.onFrame(updateScenes);
-    const onScroll = () => cine.setProgress(clamp01((window.scrollY - story.offsetTop) / storyEnd()));
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-    return Promise.race([cine.ready, new Promise((r) => setTimeout(r, 4000))]);
-  }).then(() => preloader.finish()).then(() => document.body.classList.remove('is-locked'));
+  /* the 3D engine ships as its own chunk and never blocks first paint */
+  import('./home3d.js')
+    .then(({ createCinematic }) => {
+      const cine = createCinematic(canvas);
+      cine.onFrame(updateScenes);
+      const onScroll = () => cine.setProgress(clamp01((window.scrollY - story.offsetTop) / storyEnd()));
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+      return cine.ready;
+    })
+    .then(() => document.body.classList.add('is-3d'))
+    .catch((err) => {
+      console.error('Cinematic scene unavailable, showing the static edit.', err);
+      document.body.classList.add('no-webgl');
+    });
 } else {
   document.body.classList.add('no-webgl');
-  window.setTimeout(() => preloader.finish().then(() => document.body.classList.remove('is-locked')), reduced ? 200 : 1400);
+  window.setTimeout(() => preloader.finish(), reduced ? 200 : 1100);
 }

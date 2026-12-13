@@ -21,7 +21,7 @@
   const cy = S / 2;
   const top = 110;
   const IMPACT = 0.95;
-  const MIN_TIME = 1.7;
+  const MIN_TIME = 1.1;
   const start = performance.now();
   let running = true;
   let impacted = false;
@@ -130,7 +130,7 @@
             running = false;
             el.remove();
             resolve();
-          }, 1000);
+          }, 700);
         };
         if (reduced) return go();
         const wait = () => {

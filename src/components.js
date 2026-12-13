@@ -1,5 +1,13 @@
 import { SIZES, formatBDT, minPrice } from './data.js';
 
+/* Packshot with the illustrated bottle as a fallback if the photo cannot load */
+export function productImage(p, { eager = false, className = '' } = {}) {
+  return `<img class="packshot ${className}" src="${p.image}" alt="${p.title}" width="900" height="900" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="this.hidden=true;this.nextElementSibling&&(this.nextElementSibling.hidden=false)">`;
+}
+export function productVisual(p, { eager = false, className = '' } = {}) {
+  return `${productImage(p, { eager, className })}${bottleSVG(p, { className: 'bottle-fallback' }).replace('<svg ', '<svg hidden ')}`;
+}
+
 /* ---------- colour helpers ---------- */
 const shade = (hex, amt) => {
   const n = parseInt(hex.slice(1), 16);
@@ -60,7 +68,7 @@ export function bottleSVG(p, { label = true, className = '' } = {}) {
   const [c0, c1, c2] = CAPS[p.cap] || CAPS.gold;
   const dark = ['#2B2F36', '#3A2418', '#2A2E33', '#3B1A14'].includes(p.liquid);
   const text = dark ? '#D9DDE3' : '#F5F0E8';
-  const liq = p.liquid;
+  const liq = p.liquid || '#8C512D';
   const words = p.name.split(' ');
   let lines = [p.name];
   if (p.name.length > 12 && words.length > 1) {
@@ -157,7 +165,7 @@ export function productCard(p, { quickSize = 10, index = 0 } = {}) {
   return `
 <article class="pcard" data-reveal style="--d:${(index % 4) * 0.08}s">
   <a class="pcard__stage" href="product.html?p=${p.id}" style="--stage:${p.accent}" aria-label="${p.fullName}">
-    ${bottleSVG(p)}
+    ${productVisual(p)}
     ${p.badge ? `<span class="pcard__badge">${p.badge}</span>` : ''}
     <span class="pcard__gender">${p.gender}</span>
     <button class="pcard__quick" type="button" data-add="${p.id}" data-size="${quickSize}">Quick add · ${quickSize} ml · ${formatBDT(p.prices[quickSize])}</button>
@@ -168,6 +176,7 @@ export function productCard(p, { quickSize = 10, index = 0 } = {}) {
       ${stars(p.rating)}
     </div>
     <h3 class="pcard__name"><a href="product.html?p=${p.id}">${p.name}</a></h3>
+    <p class="pcard__family">${p.family} · ${p.concentration} · ${p.bottle.ml} ml</p>
     <p class="pcard__notes">${p.scentLine}</p>
     <div class="pcard__row">
       <span class="pcard__price">From <strong>${formatBDT(minPrice(p))}</strong></span>
