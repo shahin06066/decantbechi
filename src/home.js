@@ -27,8 +27,9 @@ function show(i) {
   const pr = getProduct(SHOWCASE[i]);
   switchEl.querySelectorAll('.hero__chip').forEach((b, k) => b.classList.toggle('is-on', k === i));
   const showEl = heroImgs[(flip = (flip + 1) % 2)];
+  const heroSrc = `${import.meta.env.BASE_URL}images/hero/${pr.id}.webp`;
   const hideEl = heroImgs[(flip + 1) % 2];
-  showEl.src = pr.image;
+  showEl.src = heroSrc;
   showEl.alt = pr.title;
   showEl.classList.add('is-on');
   hideEl.classList.remove('is-on');
