@@ -118,8 +118,8 @@ const SANS = 'Manrope, system-ui, sans-serif';
 const label9PM = () =>
   textTexture(512, 256, (ctx) => {
     ctx.clearRect(0, 0, 512, 256);
-    spaced(ctx, 'AFNAN', 256, 44, 12, `500 24px ${SANS}`, '#C5A572');
-    ctx.fillStyle = '#F5F0E8';
+    spaced(ctx, 'AFNAN', 256, 44, 12, `500 24px ${SANS}`, '#D4AF37');
+    ctx.fillStyle = '#F7F2E9';
     ctx.font = `300 140px ${SERIF}`;
     ctx.fillText('9PM', 256, 140);
     ctx.fillStyle = '#C5A572';
@@ -129,7 +129,7 @@ const label9PM = () =>
 const labelKhamrah = () =>
   textTexture(512, 256, (ctx) => {
     ctx.clearRect(0, 0, 512, 256);
-    spaced(ctx, 'LATTAFA', 256, 40, 12, `500 22px ${SANS}`, '#C5A572');
+    spaced(ctx, 'LATTAFA', 256, 40, 12, `500 22px ${SANS}`, '#D4AF37');
     ctx.fillStyle = '#F5F0E8';
     ctx.font = `italic 500 96px ${SERIF}`;
     ctx.fillText('Khamrah', 256, 130);
@@ -215,7 +215,7 @@ const liquidMat = (color, glow = color) =>
     emissive: C(glow).multiplyScalar(0.14),
   });
 
-const goldMat = new THREE.MeshStandardMaterial({ color: 0xD9B87C, metalness: 1, roughness: 0.24, envMapIntensity: 1.2 });
+const goldMat = new THREE.MeshStandardMaterial({ color: 0xE0B94A, metalness: 1, roughness: 0.24, envMapIntensity: 1.2 });
 const silverMat = new THREE.MeshStandardMaterial({ color: 0xC9CDD2, metalness: 1, roughness: 0.2, envMapIntensity: 1.2 });
 const darkMetal = new THREE.MeshStandardMaterial({ color: 0x1a1a1c, metalness: 0.9, roughness: 0.35 });
 const blackGlass = new THREE.MeshPhysicalMaterial({ color: 0x0b0b0d, metalness: 0.5, roughness: 0.17, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.3 });
@@ -467,8 +467,8 @@ export function createCinematic(canvas) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.background = C(0x03040a);
-  scene.fog = new THREE.FogExp2(0x03040a, 0.055);
+  scene.background = C(0x020203);
+  scene.fog = new THREE.FogExp2(0x020203, 0.055);
   scene.environment = studioEnvironment(renderer);
 
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
@@ -507,7 +507,7 @@ export function createCinematic(canvas) {
   const beam = new THREE.Mesh(
     new THREE.CylinderGeometry(0.2, 1.4, 9, 40, 1, true),
     new THREE.ShaderMaterial({
-      uniforms: { uColor: { value: C(0xF2D9A8) }, uOpacity: { value: 0 } },
+      uniforms: { uColor: { value: C(0xF6DF9E) }, uOpacity: { value: 0 } },
       vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV;
         void main(){ vUv = uv; vec4 wp = modelMatrix * vec4(position, 1.0); vN = normalize(mat3(modelMatrix) * normal); vV = normalize(cameraPosition - wp.xyz); gl_Position = projectionMatrix * viewMatrix * wp; }`,
       fragmentShader: `uniform vec3 uColor; uniform float uOpacity; varying vec2 vUv; varying vec3 vN; varying vec3 vV;
@@ -747,17 +747,17 @@ export function createCinematic(canvas) {
   ];
 
   const ENV = [
-    { p: 0.0, bg: C(0x03040a), key: C(0xC5A572), keyI: 6, rim: C(0x9FB4D8), rimI: 1.8, amb: 0.07, fog: 0.055, part: C(0xC5A572), keyPos: V(3.5, 7, 4.5), glow: 0.2, fillI: 1, fillPos: V(-3.5, 3.2, 2.5) },
-    { p: 0.065, bg: C(0x05060c), key: C(0xC5A572), keyI: 11, rim: C(0x9FB4D8), rimI: 1.4, amb: 0.08, fog: 0.05, part: C(0xC5A572), keyPos: V(3.5, 7, 4.5), glow: 0.4, fillI: 1.5, fillPos: V(-3.5, 3.2, 2.5) },
-    { p: 0.15, bg: C(0x0A1222), key: C(0xD9B87C), keyI: 12, rim: C(0xC9CDD2), rimI: 1.8, amb: 0.12, fog: 0.045, part: C(0xE8D9BE), keyPos: V(3.5, 7, 4.5), glow: 0.45, fillI: 2, fillPos: V(-3.5, 3.2, 2.5) },
-    { p: 0.3, bg: C(0x0A1222), key: C(0xD9B87C), keyI: 12, rim: C(0xC9CDD2), rimI: 1.8, amb: 0.12, fog: 0.045, part: C(0xE8D9BE), keyPos: V(3.5, 7, 4.5), glow: 0.45, fillI: 2, fillPos: V(-3.5, 3.2, 2.5) },
-    { p: 0.4, bg: C(0x1C0D04), key: C(0xFFB070), keyI: 15, rim: C(0xFFD9A0), rimI: 1.6, amb: 0.16, fog: 0.06, part: C(0xFFC080), keyPos: V(4, 5.5, 3), glow: 0.75, fillI: 3, fillPos: V(3.5, 3, 2.5) },
-    { p: 0.5, bg: C(0x1C0D04), key: C(0xFFB070), keyI: 15, rim: C(0xFFD9A0), rimI: 1.6, amb: 0.16, fog: 0.06, part: C(0xFFC080), keyPos: V(4, 5.5, 3), glow: 0.75, fillI: 3, fillPos: V(3.5, 3, 2.5) },
-    { p: 0.58, bg: C(0x06070A), key: C(0xF2F4F7), keyI: 13, rim: C(0x8FB0FF), rimI: 2.4, amb: 0.07, fog: 0.075, part: C(0xC9CDD2), keyPos: V(-5, 3.5, 1.5), glow: 0.25, fillI: 0.8, fillPos: V(-3.5, 3.2, 2.5) },
-    { p: 0.68, bg: C(0x06070A), key: C(0xF2F4F7), keyI: 13, rim: C(0x8FB0FF), rimI: 2.4, amb: 0.07, fog: 0.075, part: C(0xC9CDD2), keyPos: V(-5, 3.5, 1.5), glow: 0.25, fillI: 0.8, fillPos: V(-3.5, 3.2, 2.5) },
-    { p: 0.76, bg: C(0x140B05), key: C(0xFFC27A), keyI: 15, rim: C(0xC5A572), rimI: 1.2, amb: 0.14, fog: 0.05, part: C(0xFFD090), keyPos: V(2, 5, 3), glow: 0.6, fillI: 2.5, fillPos: V(1.8, 2.6, 2.4) },
-    { p: 0.86, bg: C(0x0B0D12), key: C(0xE9DCC3), keyI: 12, rim: C(0xC9CDD2), rimI: 1.6, amb: 0.14, fog: 0.045, part: C(0xE8D9BE), keyPos: V(2, 6, 5), glow: 0.5, fillI: 2, fillPos: V(2.5, 3, 3) },
-    { p: 1.0, bg: C(0x0B0D12), key: C(0xE9DCC3), keyI: 12, rim: C(0xC9CDD2), rimI: 1.6, amb: 0.14, fog: 0.045, part: C(0xE8D9BE), keyPos: V(2, 6, 5), glow: 0.5, fillI: 2, fillPos: V(2.5, 3, 3) },
+    { p: 0.0, bg: C(0x020203), key: C(0xE8C56A), keyI: 6, rim: C(0x9FB4D8), rimI: 1.8, amb: 0.07, fog: 0.055, part: C(0xE8C56A), keyPos: V(3.5, 7, 4.5), glow: 0.2, fillI: 1, fillPos: V(-3.5, 3.2, 2.5) },
+    { p: 0.065, bg: C(0x040406), key: C(0xE8C56A), keyI: 11, rim: C(0x9FB4D8), rimI: 1.4, amb: 0.08, fog: 0.05, part: C(0xC5A572), keyPos: V(3.5, 7, 4.5), glow: 0.4, fillI: 1.5, fillPos: V(-3.5, 3.2, 2.5) },
+    { p: 0.15, bg: C(0x070A12), key: C(0xE8C56A), keyI: 12, rim: C(0xC9CDD2), rimI: 1.8, amb: 0.12, fog: 0.045, part: C(0xF0D58A), keyPos: V(3.5, 7, 4.5), glow: 0.45, fillI: 2, fillPos: V(-3.5, 3.2, 2.5) },
+    { p: 0.3, bg: C(0x070A12), key: C(0xE8C56A), keyI: 12, rim: C(0xC9CDD2), rimI: 1.8, amb: 0.12, fog: 0.045, part: C(0xF0D58A), keyPos: V(3.5, 7, 4.5), glow: 0.45, fillI: 2, fillPos: V(-3.5, 3.2, 2.5) },
+    { p: 0.4, bg: C(0x170902), key: C(0xFFB870), keyI: 15, rim: C(0xFFD9A0), rimI: 1.6, amb: 0.16, fog: 0.06, part: C(0xFFC080), keyPos: V(4, 5.5, 3), glow: 0.75, fillI: 3, fillPos: V(3.5, 3, 2.5) },
+    { p: 0.5, bg: C(0x170902), key: C(0xFFB870), keyI: 15, rim: C(0xFFD9A0), rimI: 1.6, amb: 0.16, fog: 0.06, part: C(0xFFC080), keyPos: V(4, 5.5, 3), glow: 0.75, fillI: 3, fillPos: V(3.5, 3, 2.5) },
+    { p: 0.58, bg: C(0x040507), key: C(0xF2F4F7), keyI: 13, rim: C(0x8FB0FF), rimI: 2.4, amb: 0.07, fog: 0.075, part: C(0xC9CDD2), keyPos: V(-5, 3.5, 1.5), glow: 0.25, fillI: 0.8, fillPos: V(-3.5, 3.2, 2.5) },
+    { p: 0.68, bg: C(0x040507), key: C(0xF2F4F7), keyI: 13, rim: C(0x8FB0FF), rimI: 2.4, amb: 0.07, fog: 0.075, part: C(0xC9CDD2), keyPos: V(-5, 3.5, 1.5), glow: 0.25, fillI: 0.8, fillPos: V(-3.5, 3.2, 2.5) },
+    { p: 0.76, bg: C(0x110803), key: C(0xFFC98A), keyI: 15, rim: C(0xC5A572), rimI: 1.2, amb: 0.14, fog: 0.05, part: C(0xFFD090), keyPos: V(2, 5, 3), glow: 0.6, fillI: 2.5, fillPos: V(1.8, 2.6, 2.4) },
+    { p: 0.86, bg: C(0x08090C), key: C(0xEEDFB8), keyI: 12, rim: C(0xC9CDD2), rimI: 1.6, amb: 0.14, fog: 0.045, part: C(0xE8D9BE), keyPos: V(2, 6, 5), glow: 0.5, fillI: 2, fillPos: V(2.5, 3, 3) },
+    { p: 1.0, bg: C(0x08090C), key: C(0xEEDFB8), keyI: 12, rim: C(0xC9CDD2), rimI: 1.6, amb: 0.14, fog: 0.045, part: C(0xE8D9BE), keyPos: V(2, 6, 5), glow: 0.5, fillI: 2, fillPos: V(2.5, 3, 3) },
   ];
 
   const catmull = (p0, p1, p2, p3, t, out) => {
