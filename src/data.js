@@ -609,7 +609,7 @@ export const products = [
     desc: "Eros by Versace is an Aromatic Fougere fragrance for men, launched in 2012. The nose behind this fragrance is Aurelien Guichard. Top notes are Mint, Green Apple and Lemon; middle notes are Tonka Bean, Ambroxan and Geranium Flower; base notes are Madagascar Vanilla, Vetiver, Oak Moss and Cedarwood.", tagline: "Mint, apple and vanilla — the scent of a packed dance floor.", story: "Eros is loud in the best way: an icy mint and green-apple opening over a sweet vanilla-tonka base that lasts all night. The teal Medusa bottle is one of the most recognisable in any collection. Two sprays, never more.", when: "Nights out, parties, evenings", who: "For men who want a bold, sweet, attention-grabbing going-out scent.", seasons: "All year · Night",
     longevity: 5, sillage: 4, vibes: "['Bold','Sweet','Magnetic']",
     bottle: { ml: 100, price: 9500 }, prices: { 5: 1100, 10: 1800, 15: 2500, 30: 4200 },
-    rating: 4.7, reviews: 196, badge: "Hot", image: img('versace-eros'), featured: false, winter: false,
+    rating: 4.7, reviews: 196, badge: "Hot", image: img('versace-eros-edp'), featured: false, winter: false,
   },
   {
     id: 'dior-sauvage-edp', brand: "Dior", name: "Sauvage EDP", title: "CHRISTIAN DIOR SAUVAGE EAU DE PARFUM 100ML", concentration: "EDP", gender: "Men", family: "Aromatic Fougere", category: "Aromatic", launched: 2017,
@@ -618,7 +618,7 @@ export const products = [
     desc: "Sauvage Eau de Parfum by Dior is an Aromatic Fougere fragrance for men, launched in 2017. The nose behind this fragrance is François Demachy. Top notes are Calabrian Bergamot and Pepper; middle notes are Sichuan Pepper, Lavender, Pink Pepper, Vetiver, Patchouli, Geranium and Elemi; base notes are Vanilla, Ambroxan, Sandalwood, Cedar, Labdanum and Tonka Bean.", tagline: "Sauvage, warmed up — the EDP wraps the bergamot in vanilla and amber.", story: "The Eau de Parfum is the rounder Sauvage: the same sparkling bergamot-pepper opening, but the smoky edge is replaced by vanilla and ambroxan. It lasts longer than the EDT and sits a little closer to the skin — the better choice for evenings and cooler weather.", when: "Evenings, autumn and winter, dinners", who: "For anyone who finds the EDT too sharp and wants the smoother version.", seasons: "Fall, Winter · Evening",
     longevity: 5, sillage: 4, vibes: "['Smooth','Warm','Iconic']",
     bottle: { ml: 100, price: 19500 }, prices: { 5: 2100, 10: 3700, 15: 5100, 30: 8600 },
-    rating: 4.8, reviews: 224, badge: "Icon", image: img('dior-sauvage'), featured: false, winter: true,
+    rating: 4.8, reviews: 224, badge: "Icon", image: img('dior-sauvage-edp'), featured: false, winter: true,
   },
   {
     id: 'gucci-flora-gorgeous-gardenia', brand: "Gucci", name: "Flora Gorgeous Gardenia", title: "GUCCI FLORA GORGEOUS GARDENIA EAU DE PARFUM 100ML", concentration: "EDP", gender: "Women", family: "Floral", category: "Floral", launched: 2022,
