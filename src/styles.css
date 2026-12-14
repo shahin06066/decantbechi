@@ -416,9 +416,14 @@ fieldset { border: 0; padding: 0; margin: 0; }
 @media (max-width: 720px) { .tcarousel { padding: 6px 44px; } .tslide { flex-basis: 100%; } }
 
 /* ---------- editorial banner ---------- */
-.banner { position: relative; min-height: 64vh; display: grid; align-items: center; overflow: hidden; max-width: var(--max); margin: 0 auto; border: 1px solid var(--hair-ivory); color: #fff; }
+.banner { position: relative; min-height: 64vh; display: grid; align-items: center; overflow: hidden; max-width: var(--max); margin: 0 auto; padding: 90px var(--gutter); border: 1px solid var(--hair-ivory); color: #fff; }
 .banner .eyebrow { color: #eed48a; }
+.banner .display em { color: #eed48a; }
 .banner .lede { color: rgba(255,255,255,.85); }
+.banner__inner { max-width: 560px; }
+.banner .btn--text { color: #fff; }
+.banner .btn--text::after { background: rgba(255, 255, 255, 0.5); }
+.banner .btn--text .arrow { color: #eed48a; }
 main > .banner { margin-bottom: clamp(48px, 6vw, 90px); }
 .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; opacity: 0.9; }
 .banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 7, 7, 0.88) 0%, rgba(7, 7, 7, 0.55) 38%, rgba(7, 7, 7, 0.05) 70%); }
