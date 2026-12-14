@@ -7,12 +7,12 @@
   <meta name="description" content="Authentic fragrances decanted by hand in Dhaka into 5, 10, 15 and 30 ml atomizers. Batch-verified, sterile, cash on delivery." />
   <meta name="theme-color" content="#080808" />
   <link rel="icon" type="image/png" href="/decantbechi/images/brand/logo-mark.png" />
-  <link rel="preload" href="/decantbechi/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/decantbechi/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/decantbechi/fonts/poppins-300-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <script type="module" crossorigin src="/decantbechi/assets/product-BJhTDbiK.js"></script>
-  <link rel="modulepreload" crossorigin href="/decantbechi/assets/ui-DtJDYq7y.js">
-  <link rel="stylesheet" crossorigin href="/decantbechi/assets/ui-keKkPh60.css">
+  <link rel="preload" href="/decantbechi/fonts/manrope-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/poppins-300-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="module" crossorigin src="/decantbechi/assets/product-Cwrhv0cL.js"></script>
+  <link rel="modulepreload" crossorigin href="/decantbechi/assets/ui-DIYzJKg9.js">
+  <link rel="modulepreload" crossorigin href="/decantbechi/assets/components-BxiEh5RM.js">
+  <link rel="stylesheet" crossorigin href="/decantbechi/assets/ui-BOwtqTGj.css">
 </head>
 <body class="product">
 
@@ -24,67 +24,74 @@
     </nav>
 
     <article class="pd">
-      <div class="pd__stage" data-stage data-reveal>
-        <span class="pd__stage-tag" data-badge></span>
-        <span class="pd__bottle" data-bottle></span>
-        <span class="pd__stage-note">Decanted in Dhaka · Batch verified</span>
+      <div class="pd__gallery">
+        <div class="pd__reference">
+          <span class="pd__reference-tag" data-badge></span>
+          <span data-bottle></span>
+        </div>
+        <p class="pd__reference-cap">Original bottle shown for reference. You receive a labelled glass atomizer.</p>
       </div>
 
       <div class="pd__info">
         <p class="pd__brand" data-brand></p>
-        <h1 class="pd__title" data-name></h1>
+        <h1 class="pd__title"><span data-name></span><em>Decant</em></h1>
         <div class="pd__sub" data-sub></div>
-        <p class="pd__tagline" data-tagline></p>
-        <p class="pd__desc" data-desc></p>
-        <div class="pd__price"><span>Decants from</span><strong data-from></strong><del data-full></del></div>
+        <p class="pd__scent" data-tagline></p>
 
-        <div class="pyramid" data-pyramid></div>
-
-        <div class="wears" data-wears></div>
-
-        <div class="size-picker">
-          <div class="size-picker__head"><h4>Choose your size</h4><span data-sprays></span></div>
+        <div class="pd__sizes">
+          <h4>Choose your size</h4>
           <div class="size-options" data-sizes></div>
         </div>
 
-        <div class="buy-row">
+        <div class="pd__selected" data-selected>
+          <img src="/decantbechi/images/atomizer-clean.webp" alt="Decantbechi labelled glass atomizer" width="72" height="92" />
+          <div>
+            <strong data-sel-title></strong>
+            <span data-sel-meta></span>
+            <em data-sel-unit></em>
+          </div>
+        </div>
+
+        <div class="pd__buy">
           <div class="qty"><button type="button" data-qty="-1" aria-label="Decrease">−</button><span data-qty-value>1</span><button type="button" data-qty="1" aria-label="Increase">+</button></div>
-          <button class="btn btn--gold" type="button" data-add data-size="10">Add to bag · <span data-add-price></span></button>
+          <button class="btn btn--gold" type="button" data-add>Add <span data-add-label>5 ml</span> to bag · <span data-add-price></span></button>
         </div>
-        <p class="pd__compare" data-compare></p>
+        <div class="pd__trust"><span>Batch-verified bottle</span><span>Decanted to order</span><span>Cash on delivery</span></div>
 
-        <div class="trust">
-          <div><span>✦</span>100% authentic, batch number on every label</div>
-          <div><span>✦</span>Decanted the day you order, in sterile glass</div>
-          <div><span>✦</span>Cash on delivery · bKash · Nagad</div>
-        </div>
-
-        <div class="accordion">
+        <div class="pd__details">
           <details class="acc" open>
-            <summary>The fragrance</summary>
-            <div class="acc__body" data-acc-desc></div>
-          </details>
-          <details class="acc">
-            <summary>Notes &amp; composition</summary>
-            <div class="acc__body" data-acc-notes></div>
+            <summary>Notes &amp; how it wears</summary>
+            <div class="acc__body">
+              <p data-desc></p>
+              <div class="pyramid" data-pyramid style="margin-top:16px"></div>
+              <p class="wears__story" data-story style="margin-top:16px"></p>
+              <div class="wears__meters" data-meters></div>
+              <div class="wears__grid" data-wears-grid></div>
+              <p style="margin-top:12px;font-size:11.5px;color:var(--faint)">Longevity and projection are estimates and vary with skin and weather.</p>
+            </div>
           </details>
           <details class="acc">
             <summary>How we decant</summary>
             <div class="acc__body">
-              <p>Each decant is drawn by hand from a batch-verified bottle using a sterile glass pipette, then sealed in a new 5, 10, 15 or 30 ml glass atomizer with a fine-mist silver sprayer. Nothing is added, nothing is diluted — you receive the exact juice from the original flacon.</p>
-              <p>Your label carries the house, the fragrance, the size, the batch number and the fill date, so you always know what you are wearing.</p>
+              <p>Each decant is drawn by hand from a batch-verified bottle using a sterile glass pipette, then sealed in a new 5, 10, 15 or 30 ml glass atomizer with a fine-mist sprayer. Nothing is added and nothing is diluted — you receive the exact juice from the original flacon.</p>
+              <p>Your label carries the house, the fragrance, the size, the batch number and the fill date. A 5 ml atomizer holds roughly 60 sprays; 10 ml about 120, 15 ml about 180 and 30 ml about 360 (estimates).</p>
             </div>
           </details>
           <details class="acc">
-            <summary>Shipping &amp; returns</summary>
+            <summary>Delivery &amp; returns</summary>
             <div class="acc__body">
               <p>Orders are decanted within 24 hours and delivered by courier in 1–2 days inside Dhaka and 2–4 days elsewhere in Bangladesh. Delivery is ৳ 60 inside Dhaka and ৳ 120 outside, free on orders over ৳ 1,500. Pay in cash on delivery, or by bKash and Nagad.</p>
-              <p>If an atomizer arrives damaged or leaking, send us a photo within 48 hours and we replace it free of charge. Because decants are hygiene products, opened bottles cannot be returned — which is exactly why we recommend starting with 5 ml.</p>
+              <p>If an atomizer arrives damaged or leaking, send us a photo within 48 hours and we replace it free of charge. Because decants are hygiene products, opened bottles cannot be returned.</p>
             </div>
           </details>
         </div>
       </div>
     </article>
+
+    <div class="pd__sticky" data-sticky>
+      <div><strong data-sticky-title></strong><span data-sticky-meta></span></div>
+      <button class="btn btn--gold btn--sm" type="button" data-add data-add-sticky>Add to bag · <span data-add-price2></span></button>
+    </div>
 
     <section class="related">
       <div class="section-head">
