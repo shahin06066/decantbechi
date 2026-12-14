@@ -202,7 +202,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 /* ================================================================== */
 /* ---------- hero: standard split layout ---------- */
 .hero { padding: 28px var(--gutter) 0; border-bottom: 1px solid var(--hair-ivory); background: radial-gradient(60% 80% at 78% 45%, #17120a 0%, #070707 65%); }
-.hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 64px); max-width: var(--max); margin: 0 auto; padding: 36px 0 44px; }
+.hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 72px); width: 100%; max-width: 1720px; margin: 0 auto; padding: 36px 0 44px; }
 .hero__copy { display: flex; flex-direction: column; align-items: flex-start; }
 .hero__title { font-size: clamp(1.9rem, 3.6vw, 3.7rem); line-height: 1; max-width: 16ch; }
 .hero__title em { font-size: 0.92em; }
@@ -232,7 +232,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .hero__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(247, 242, 233, 0.35); border: 0; padding: 0; transition: background 0.3s, width 0.3s; }
 .hero__dot.is-on { width: 20px; border-radius: 4px; }
 .hero__dot.is-on { background: var(--gold); }
-.benefits { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 22px 0 26px; border-top: 1px solid var(--hair-ivory); }
+.benefits { width: 100%; max-width: 1720px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 22px 0 26px; border-top: 1px solid var(--hair-ivory); }
 .benefits li { display: flex; gap: 12px; align-items: flex-start; }
 .benefits__icon { color: var(--gold); font-size: 12px; margin-top: 4px; }
 .benefits li div { display: flex; flex-direction: column; gap: 2px; }
