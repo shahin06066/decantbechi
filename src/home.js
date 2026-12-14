@@ -40,7 +40,7 @@ banner.addEventListener('pointerleave', bRestart);
 /* ------------------------------------------------------------------ */
 /*  Shop by brand: brand logos                                        */
 /* ------------------------------------------------------------------ */
-const brandSlugs = { Afnan: 'afnan', Lattafa: 'lattafa', Armaf: 'armaf', Rasasi: 'rasasi', Davidoff: 'davidoff', 'Calvin Klein': 'calvin-klein', Nautica: 'nautica', 'Louis Vuitton': 'louis-vuitton', 'Carolina Herrera': 'carolina-herrera', Dior: 'dior' };
+const brandSlugs = { Afnan: 'afnan', Lattafa: 'lattafa', Armaf: 'armaf', Rasasi: 'rasasi', Davidoff: 'davidoff', 'Calvin Klein': 'calvin-klein', Nautica: 'nautica', 'Louis Vuitton': 'louis-vuitton', 'Carolina Herrera': 'carolina-herrera', Dior: 'dior', 'Tom Ford': 'tom-ford', 'Parfums de Marly': 'parfums-de-marly', Creed: 'creed', Chanel: 'chanel', Diptyque: 'diptyque', 'Yves Saint Laurent': 'yves-saint-laurent', Versace: 'versace', Gucci: 'gucci', 'Jean Paul Gaultier': 'jean-paul-gaultier' };
 const BASE = import.meta.env.BASE_URL;
 const byBrand = new Map();
 products.forEach((p) => byBrand.set(p.brand, (byBrand.get(p.brand) || 0) + 1));
