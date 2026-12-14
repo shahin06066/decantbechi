@@ -10,61 +10,32 @@ observeReveals();
 document.querySelectorAll('[data-count-products]').forEach((el) => (el.textContent = products.length));
 
 /* ------------------------------------------------------------------ */
-/*  Hero: real product photographs, switchable                         */
+/*  Hero: full-width banner slider                                    */
 /* ------------------------------------------------------------------ */
-const SHOWCASE = ['afnan-9pm', 'louis-vuitton-imagination', 'lattafa-khamrah', 'carolina-herrera-212-men', 'armaf-club-de-nuit-intense-man'];
-const heroImgs = [document.querySelector('[data-hero-img]'), document.querySelector('[data-hero-img2]')];
-let flip = 0;
-
-const dots = document.querySelector('[data-hero-dots]');
-dots.innerHTML = SHOWCASE.map((id, i) => `<button type="button" class="hero__dot ${i === 0 ? 'is-on' : ''}" data-hero-i="${i}" aria-label="Show ${getProduct(id).name}"></button>`).join('');
-dots.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-hero-i]');
-  if (b) {
-    show(+b.dataset.heroI);
-    restart();
-  }
-});
-document.querySelector('[data-hero-prev]').addEventListener('click', () => { show((current - 1 + SHOWCASE.length) % SHOWCASE.length); restart(); });
-document.querySelector('[data-hero-next]').addEventListener('click', () => { show((current + 1) % SHOWCASE.length); restart(); });
-
-/* the image slides automatically every few seconds; hovering or dragging pauses it */
-let current = 0;
-let slideTimer = setInterval(() => show((current + 1) % SHOWCASE.length), 4500);
-function restart() {
-  clearInterval(slideTimer);
-  slideTimer = setInterval(() => show((current + 1) % SHOWCASE.length), 4500);
+const banner = document.querySelector('[data-banner]');
+const btrack = document.querySelector('[data-banner-track]');
+const bdots = document.querySelector('[data-banner-dots]');
+const slides = btrack.children.length;
+bdots.innerHTML = Array.from({ length: slides }, (_, i) => `<button type="button" class="bs-dot ${i === 0 ? 'is-on' : ''}" data-bi="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
+let bi = 0;
+function bShow(i) {
+  bi = ((i % slides) + slides) % slides;
+  btrack.style.transform = `translateX(-${bi * 100}%)`;
+  bdots.querySelectorAll('.bs-dot').forEach((d, k) => d.classList.toggle('is-on', k === bi));
 }
-const media = document.querySelector('[data-hero-media]');
-media.addEventListener('pointerenter', () => clearInterval(slideTimer));
-media.addEventListener('pointerleave', restart);
-
-/* mouse-move parallax: the photo drifts and tilts slightly toward the cursor */
-const photo = document.querySelector('[data-hero-photo]');
-media.addEventListener('pointermove', (e) => {
-  const r = media.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width - 0.5;
-  const y = (e.clientY - r.top) / r.height - 0.5;
-  photo.style.setProperty('--mx', x.toFixed(3));
-  photo.style.setProperty('--my', y.toFixed(3));
+let bTimer = setInterval(() => bShow(bi + 1), 5500);
+const bRestart = () => {
+  clearInterval(bTimer);
+  bTimer = setInterval(() => bShow(bi + 1), 5500);
+};
+document.querySelector('[data-banner-prev]').addEventListener('click', () => { bShow(bi - 1); bRestart(); });
+document.querySelector('[data-banner-next]').addEventListener('click', () => { bShow(bi + 1); bRestart(); });
+bdots.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-bi]');
+  if (d) { bShow(+d.dataset.bi); bRestart(); }
 });
-media.addEventListener('pointerleave', () => {
-  photo.style.setProperty('--mx', 0);
-  photo.style.setProperty('--my', 0);
-});
-
-function show(i) {
-  current = i;
-  const pr = getProduct(SHOWCASE[i]);
-  dots.querySelectorAll('.hero__dot').forEach((d, k) => d.classList.toggle('is-on', k === i));
-  const showEl = heroImgs[(flip = (flip + 1) % 2)];
-  const hideEl = heroImgs[(flip + 1) % 2];
-  showEl.src = `${import.meta.env.BASE_URL}images/hero/${pr.id}.webp`;
-  showEl.alt = pr.title;
-  showEl.classList.add('is-on');
-  hideEl.classList.remove('is-on');
-}
-show(0);
+banner.addEventListener('pointerenter', () => clearInterval(bTimer));
+banner.addEventListener('pointerleave', bRestart);
 
 /* ------------------------------------------------------------------ */
 /*  Shop by brand: brand logos                                        */

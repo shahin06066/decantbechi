@@ -18,34 +18,62 @@
 
   <main>
     <!-- ============================================================ -->
-    <!-- Hero — standard split layout with fragrance tabs           -->
+    <!-- Hero: full-width promotional banner slider                   -->
     <!-- ============================================================ -->
-    <section class="hero" aria-label="Decantbechi — luxury decants">
-      <div class="hero__inner">
-        <div class="hero__copy">
-          <p class="eyebrow"><span class="eyebrow__line"></span>Authentic fragrances, decanted by hand in Dhaka</p>
-          <h1 class="display hero__title">Find your signature scent — <em>without paying for the bottle.</em></h1>
-          <p class="lede">The real fragrances, decanted by hand in Dhaka into 5, 10, 15 or 30 ml atomizers. Delivered anywhere in Bangladesh in 2–4 days.</p>
-          <div class="actions">
-            <a class="btn btn--gold" href="shop.html">Shop all fragrances</a>
+    <section class="bannerslider" data-banner aria-label="Highlights">
+      <div class="bannerslider__track" data-banner-track>
+        <div class="bslide">
+          <img src="/images/banner-9pm.webp" alt="" loading="eager" fetchpriority="high" decoding="async" />
+          <div class="bslide__copy">
+            <p class="eyebrow"><span class="eyebrow__line"></span>Authentic fragrances, decanted by hand in Dhaka</p>
+            <h1 class="display bslide__title">Find your signature scent — <em>without paying for the bottle.</em></h1>
+            <p class="lede">The real fragrances in 5, 10, 15 or 30 ml atomizers. Delivered anywhere in Bangladesh in 2–4 days.</p>
+            <div class="actions"><a class="btn btn--gold" href="shop.html">Shop all fragrances</a></div>
           </div>
         </div>
-        <div class="hero__media" data-hero-media>
-          <div class="hero__photo" data-hero-photo>
-            <img class="hero__img is-on" data-hero-img alt="" width="1024" height="1024" fetchpriority="high" decoding="async" />
-            <img class="hero__img" data-hero-img2 alt="" width="1024" height="1024" decoding="async" />
+        <div class="bslide">
+          <img src="/images/banner-sauvage.webp" alt="" loading="lazy" decoding="async" />
+          <div class="bslide__copy">
+            <p class="eyebrow"><span class="eyebrow__line"></span>Dior Sauvage · from ৳ 600</p>
+            <h2 class="display bslide__title">Smell it first. <em>Then decide.</em></h2>
+            <p class="lede">Start with a 5 ml decant of the world's best-selling men's fragrance. Pay in cash when it arrives.</p>
+            <div class="actions"><a class="btn btn--gold" href="product.html?p=dior-sauvage">Shop Dior Sauvage</a></div>
           </div>
-          <button type="button" class="hero__arrow hero__arrow--prev" data-hero-prev aria-label="Previous fragrance">←</button>
-          <button type="button" class="hero__arrow hero__arrow--next" data-hero-next aria-label="Next fragrance">→</button>
-          <div class="hero__dots" data-hero-dots></div>
+        </div>
+        <div class="bslide">
+          <img src="/images/banner-khamrah.webp" alt="" loading="lazy" decoding="async" />
+          <div class="bslide__copy">
+            <p class="eyebrow"><span class="eyebrow__line"></span>The Winter Edit · Lattafa Khamrah</p>
+            <h2 class="display bslide__title">Warmth, <em>bottled.</em></h2>
+            <p class="lede">Cinnamon, dates and praline folded into amber and vanilla. Decants from ৳ 420.</p>
+            <div class="actions"><a class="btn btn--gold" href="product.html?p=lattafa-khamrah">Shop Khamrah</a></div>
+          </div>
         </div>
       </div>
-      <ul class="benefits">
-        <li><span class="benefits__icon">✦</span><div><strong>100% authentic</strong><span>Batch-verified bottles, batch number on every label</span></div></li>
-        <li><span class="benefits__icon">✦</span><div><strong>Decanted the day you order</strong><span>Sterile glass atomizers, never pre-filled</span></div></li>
-        <li><span class="benefits__icon">✦</span><div><strong>Cash on delivery</strong><span>All 64 districts · bKash and Nagad accepted</span></div></li>
-        <li><span class="benefits__icon">✦</span><div><strong>Delivery in 2–4 days</strong><span>Free inside Dhaka on orders over ৳ 1,500</span></div></li>
-      </ul>
+      <button type="button" class="bs-arrow bs-arrow--prev" data-banner-prev aria-label="Previous slide">←</button>
+      <button type="button" class="bs-arrow bs-arrow--next" data-banner-next aria-label="Next slide">→</button>
+      <div class="bs-dots" data-banner-dots></div>
+    </section>
+    <ul class="benefits">
+      <li><span class="benefits__icon">✦</span><div><strong>100% authentic</strong><span>Batch-verified bottles, batch number on every label</span></div></li>
+      <li><span class="benefits__icon">✦</span><div><strong>Decanted the day you order</strong><span>Sterile glass atomizers, never pre-filled</span></div></li>
+      <li><span class="benefits__icon">✦</span><div><strong>Cash on delivery</strong><span>All 64 districts · bKash and Nagad accepted</span></div></li>
+      <li><span class="benefits__icon">✦</span><div><strong>Delivery in 2–4 days</strong><span>Free inside Dhaka on orders over ৳ 1,500</span></div></li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- Shop by category                                              -->
+    <!-- ============================================================ -->
+    <section class="section section--tight" id="categories">
+      <div class="wrap">
+        <h2 class="display display--sm section-title" data-reveal>Shop by <em>category</em></h2>
+        <div class="catbanners">
+          <a class="catbanner" href="shop.html?gender=Men" data-reveal><img src="/images/hero/armaf-club-de-nuit-intense-man.webp" alt="" loading="lazy" decoding="async" /><span class="catbanner__label"><strong>Men</strong><span>Fresh, woody and bold</span></span></a>
+          <a class="catbanner" href="shop.html?gender=Women" data-reveal style="--d:.08s"><img src="/images/hero/lattafa-yara.webp" alt="" loading="lazy" decoding="async" /><span class="catbanner__label"><strong>Women</strong><span>Floral, sweet and radiant</span></span></a>
+          <a class="catbanner" href="shop.html?gender=Unisex" data-reveal style="--d:.16s"><img src="/images/hero/louis-vuitton-imagination.webp" alt="" loading="lazy" decoding="async" /><span class="catbanner__label"><strong>Unisex</strong><span>For everyone, every day</span></span></a>
+          <a class="catbanner" href="shop.html" data-reveal style="--d:.24s"><img src="/images/hero/lattafa-khamrah.webp" alt="" loading="lazy" decoding="async" /><span class="catbanner__label"><strong>Shop by family</strong><span>Amber, woody, fresh, floral</span></span></a>
+        </div>
+      </div>
     </section>
 
     <!-- ============================================================ -->
