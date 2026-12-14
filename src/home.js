@@ -89,6 +89,45 @@ mountGrid(document.querySelector('[data-best-sellers]'), best);
 observeReveals();
 
 /* ------------------------------------------------------------------ */
+/*  Testimonial carousel                                              */
+/* ------------------------------------------------------------------ */
+const REVIEWS = [
+  { stars: 5, text: '“Ordered the 10 ml Khamrah on a Wednesday, it was in Uttara by Friday. The atomizer feels expensive — not like a sample.”', name: 'Nusrat Jahan', city: 'Dhaka' },
+  { stars: 5, text: '“I\u2019ve stopped buying full bottles. Three decants a month and my collection finally fits in one drawer.”', name: 'Rafiul Islam', city: 'Chattogram' },
+  { stars: 4, text: '“COD, real batch codes, and the 9PM lasts a full evening on my skin. This is how perfume should be sold here.”', name: 'Tanvir Ahmed', city: 'Sylhet' },
+  { stars: 5, text: '“The 5 ml of Sauvage arrived in two days with the batch code on the label. Smells exactly like my friend\u2019s full bottle.”', name: 'Mehedi Hasan', city: 'Chattogram' },
+  { stars: 5, text: '“Four decants so far and every single one was filled the same day I ordered. That kind of care is rare in Bangladesh.”', name: 'Sadia Akter', city: 'Dhaka' },
+  { stars: 5, text: '“Yara Moi lasted through an entire wedding night. I\u2019ve already ordered the 30 ml.”', name: 'Farhana Rahman', city: 'Khulna' },
+];
+const ttrack = document.querySelector('[data-ttrack]');
+const tdots = document.querySelector('[data-tdots]');
+ttrack.innerHTML = REVIEWS.map(
+  (r) => `<figure class="tslide"><div class="stars">${[1, 2, 3, 4, 5].map((i) => `<span class="star ${i <= r.stars ? 'is-on' : ''}">★</span>`).join('')}</div><blockquote>${r.text}</blockquote><figcaption><strong>${r.name}</strong><span>${r.city}</span></figcaption></figure>`,
+).join('');
+tdots.innerHTML = REVIEWS.map((_, i) => `<button type="button" class="tdot ${i === 0 ? 'is-on' : ''}" data-ti="${i}" aria-label="Review ${i + 1}"></button>`).join('');
+let ti = 0;
+function tShow(i) {
+  ti = (i + REVIEWS.length) % REVIEWS.length;
+  ttrack.style.transform = `translateX(-${ti * 100}%)`;
+  tdots.querySelectorAll('.tdot').forEach((d, k) => d.classList.toggle('is-on', k === ti));
+}
+let tTimer = setInterval(() => tShow(ti + 1), 6000);
+const tRestart = () => {
+  clearInterval(tTimer);
+  tTimer = setInterval(() => tShow(ti + 1), 6000);
+};
+document.querySelector('[data-tprev]').addEventListener('click', () => { tShow(ti - 1); tRestart(); });
+document.querySelector('[data-tnext]').addEventListener('click', () => { tShow(ti + 1); tRestart(); });
+tdots.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-ti]');
+  if (d) { tShow(+d.dataset.ti); tRestart(); }
+});
+const tcar = document.querySelector('[data-tcarousel]');
+tcar.addEventListener('pointerenter', () => clearInterval(tTimer));
+tcar.addEventListener('pointerleave', tRestart);
+tShow(0);
+
+/* ------------------------------------------------------------------ */
 /*  Size guide                                                        */
 /* ------------------------------------------------------------------ */
 const sizeSelect = document.querySelector('[data-size-select]');
