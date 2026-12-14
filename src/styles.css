@@ -369,9 +369,13 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .select-label option, .select option { background: #0e0e0f; color: var(--ivory); }
 
 /* ---------- testimonial carousel ---------- */
-.tcarousel { position: relative; max-width: 860px; margin: 0 auto; overflow: hidden; }
-.ttrack { display: flex; transition: transform 0.7s var(--ease); }
-.tslide { flex: 0 0 100%; margin: 0; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tcarousel { position: relative; max-width: 860px; margin: 0 auto; overflow: hidden; perspective: 1000px; }
+.tcarousel::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; background: radial-gradient(320px circle at var(--px, 50%) var(--py, 50%), rgba(212, 175, 55, 0.14), transparent 65%); }
+.tcarousel.is-hover::before { opacity: 1; }
+.ttrack { position: relative; z-index: 1; display: flex; transition: transform 0.7s var(--ease); transform-style: preserve-3d; }
+.is-hover .ttrack { transition: transform 0.25s ease-out; }
+.tslide { transform: rotateY(calc(var(--tx, 0) * 4deg)) rotateX(calc(var(--ty, 0) * -3deg)) translate(calc(var(--tx, 0) * 8px), calc(var(--ty, 0) * 6px)); transition: transform 0.5s var(--ease); }
+.tslide { flex: 0 0 100%; margin: 0; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; text-align: center; will-change: transform; }
 .tslide .stars { font-size: 13px; gap: 4px; }
 .tslide blockquote { font-family: var(--editorial); font-weight: 300; font-style: italic; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.5; margin: 22px 0 26px; color: var(--ivory); }
 .tslide figcaption { display: flex; gap: 14px; align-items: baseline; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }

@@ -125,6 +125,22 @@ tdots.addEventListener('click', (e) => {
 const tcar = document.querySelector('[data-tcarousel]');
 tcar.addEventListener('pointerenter', () => clearInterval(tTimer));
 tcar.addEventListener('pointerleave', tRestart);
+/* mouse-follow spotlight and a gentle tilt of the quote toward the cursor */
+tcar.addEventListener('pointermove', (e) => {
+  const r = tcar.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  const y = (e.clientY - r.top) / r.height - 0.5;
+  tcar.style.setProperty('--px', `${((x + 0.5) * 100).toFixed(1)}%`);
+  tcar.style.setProperty('--py', `${((y + 0.5) * 100).toFixed(1)}%`);
+  tcar.style.setProperty('--tx', x.toFixed(3));
+  tcar.style.setProperty('--ty', y.toFixed(3));
+  tcar.classList.add('is-hover');
+});
+tcar.addEventListener('pointerleave', () => {
+  tcar.classList.remove('is-hover');
+  tcar.style.setProperty('--tx', 0);
+  tcar.style.setProperty('--ty', 0);
+});
 tShow(0);
 
 /* ------------------------------------------------------------------ */
