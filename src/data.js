@@ -545,7 +545,7 @@ export const products = [
     notes: { top: "['Black Cherry','Cherry Liqueur','Sour Cherry','Bitter Almond']", middle: "['Plum','Turkish Rose','Jasmine Sambac']", base: "['Tonka Bean','Vanilla','Cinnamon','Peru Balsam','Benzoin','Sandalwood']" },
     desc: "Lost Cherry by Tom Ford is an Amber Vanilla fragrance for women and men, launched in 2018. Top notes are Black Cherry, Cherry Liqueur, Sour Cherry and Bitter Almond; middle notes are Plum, Turkish Rose and Jasmine Sambac; base notes are Tonka Bean, Vanilla, Cinnamon, Peru Balsam, Benzoin, Sandalwood, Vetiver and Cedar.", tagline: "Black cherry and bitter almond — the gourmand that made cherries luxurious.", story: "Lost Cherry opens like a cherry liqueur poured over roasted almonds, sweet and a little boozy, then settles into a rose-tinted vanilla that lasts a full evening. It projects strongly for the first few hours, so two sprays are plenty. At ৳ 48,000 a bottle, it is the textbook argument for decants.", when: "Evenings, winter, dinners and special occasions", who: "For anyone who loves sweet, boozy gourmands and wants to wear one without the price tag.", seasons: "Fall, Winter · Night",
     longevity: 5, sillage: 4, vibes: "['Boozy','Sweet','Luxurious']",
-    bottle: { ml: 50, price: 48000 }, prices: '{ 5: 5300, 10: 9100, 15: 12500, 30: 21100 }',
+    bottle: { ml: 50, price: 48000 }, prices: { 5: 5300, 10: 9100, 15: 12500, 30: 21100 },
     rating: 4.8, reviews: 156, badge: "Niche", image: img('tom-ford-lost-cherry'), featured: false, winter: true,
   },
   {
@@ -554,7 +554,7 @@ export const products = [
     notes: { top: "['Apple','Lavender','Bergamot','Mandarin Orange']", middle: "['Geranium','Violet','Jasmine']", base: "['Vanilla','Cardamom','Sandalwood','Pepper','Wood','Guaiac Wood']" },
     desc: "Layton by Parfums de Marly is an Amber Woody fragrance for men, launched in 2016. Top notes are Apple, Lavender, Bergamot and Mandarin Orange; middle notes are Geranium, Violet and Jasmine; base notes are Vanilla, Cardamom, Sandalwood, Pepper, Wood and Guaiac Wood.", tagline: "Crisp apple over a warm vanilla-wood base — the compliment machine.", story: "Layton is the Parfums de Marly everyone gets complimented on. The apple-lavender opening is bright and clean; within the hour it turns into a cozy vanilla and sandalwood with a whisper of pepper. It lasts all day at work and still reads at dinner.", when: "Day and night, autumn and winter, the office and beyond", who: "For men who want one refined, universally liked signature.", seasons: "Fall, Winter · Day and night",
     longevity: 5, sillage: 4, vibes: "['Refined','Warm','Complimented']",
-    bottle: { ml: 125, price: 28900 }, prices: '{ 5: 3200, 10: 5500, 15: 7500, 30: 12700 }',
+    bottle: { ml: 125, price: 28900 }, prices: { 5: 3200, 10: 5500, 15: 7500, 30: 12700 },
     rating: 4.9, reviews: 203, badge: "Niche", image: img('parfums-de-marly-layton'), featured: false, winter: true,
   },
   {
@@ -563,7 +563,7 @@ export const products = [
     notes: { top: "['Pineapple','Bergamot','Black Currant','Apple']", middle: "['Birch','Patchouli','Moroccan Jasmine','Rose']", base: "['Musk','Oak Moss','Ambergris','Vanilla']" },
     desc: "Aventus by Creed is a Chypre Fruity fragrance for men, launched in 2010. The nose behind this fragrance is Olivier Creed. Top notes are Pineapple, Bergamot, Black Currant and Apple; middle notes are Birch, Patchouli, Moroccan Jasmine and Rose; base notes are Musk, Oak Moss, Ambergris and Vanilla.", tagline: "The most imitated men’s fragrance of the century — pineapple, smoke and ambergris.", story: "Aventus opens with a juicy pineapple and bergamot burst, dries down to smoky birch over a musky ambergris base, and radiates for hours. Batch variation is part of its legend; ours come from recent, batch-verified bottles. A ৳ 47,000 bottle makes a 5 ml decant the smartest first step.", when: "All year, day and night, any occasion", who: "For anyone who has wanted Aventus and hesitated at the price.", seasons: "Spring, Summer, Fall · Day and night",
     longevity: 5, sillage: 4, vibes: "['Iconic','Smoky','Confident']",
-    bottle: { ml: 100, price: 47000 }, prices: '{ 5: 5200, 10: 8900, 15: 12200, 30: 20700 }',
+    bottle: { ml: 100, price: 47000 }, prices: { 5: 5200, 10: 8900, 15: 12200, 30: 20700 },
     rating: 4.9, reviews: 318, badge: "Icon", image: img('creed-aventus'), featured: false, winter: true,
   },
   {
@@ -572,7 +572,7 @@ export const products = [
     notes: { top: "['Aldehydes','Ylang-Ylang','Neroli','Bergamot','Lemon']", middle: "['Iris','Jasmine','Rose','Lily-of-the-Valley','Orris Root']", base: "['Civet','Amber','Sandalwood','Musk','Vanilla','Moss','Vetiver','Patchouli']" },
     desc: "N°5 by Chanel is a Floral Aldehyde fragrance for women. N°5 was launched in 1921. The nose behind this fragrance is Ernest Beaux. Top notes are Aldehydes, Ylang-Ylang, Neroli, Bergamot and Lemon; middle notes are Iris, Jasmine, Rose, Lily-of-the-Valley and Orris Root; base notes are Civet, Amber, Sandalwood, Musk, Vanilla, Moss, Vetiver and Patchouli.", tagline: "The most famous perfume in the world — a century old and still unmistakable.", story: "N°5 smells like champagne and polished velvet: sparkling aldehydes, a powdery iris-jasmine heart and a warm, musky base that lasts through the day. The Eau de Parfum is rounder and softer than the vintage extrait, and far easier to wear.", when: "Daytime, evenings, formal occasions — a lifetime signature", who: "For anyone who wants a piece of perfume history on their dressing table.", seasons: "All year · Day and evening",
     longevity: 5, sillage: 3, vibes: "['Timeless','Powdery','Elegant']",
-    bottle: { ml: 100, price: 25000 }, prices: '{ 5: 2800, 10: 4800, 15: 6500, 30: 11000 }',
+    bottle: { ml: 100, price: 25000 }, prices: { 5: 2800, 10: 4800, 15: 6500, 30: 11000 },
     rating: 4.8, reviews: 134, badge: "Icon", image: img('chanel-no-5'), featured: true, winter: false,
   },
   {
@@ -581,7 +581,7 @@ export const products = [
     notes: { top: "['Rosewood','Cypress','Myrtle']", middle: "['Sandalwood','Cedar']", base: "['Musk','Amber','White Musk','Spices']" },
     desc: "Tam Dao Eau de Parfum by Diptyque is a Woody fragrance for women and men, launched in 2013. The nose behind this fragrance is Daniel Moliere. Top notes are Rosewood, Cypress and Myrtle; middle notes are Sandalwood and Cedar; base notes are Musk, Amber, White Musk and Spices.", tagline: "Creamy sandalwood in a Parisian oval — quiet luxury in a bottle.", story: "Tam Dao is the smell of a sandalwood jewellery box: creamy, slightly smoky, with a soft musk that makes it sit close to the skin. It lasts six to eight hours and never announces itself. Perfect for people who want to smell expensive rather than loud.", when: "Day and night, all year, the office", who: "For lovers of minimal, creamy woods — and of quiet signatures.", seasons: "All year · Day and night",
     longevity: 4, sillage: 2, vibes: "['Creamy','Minimal','Unisex']",
-    bottle: { ml: 100, price: 27500 }, prices: '{ 5: 3000, 10: 5200, 15: 7200, 30: 12100 }',
+    bottle: { ml: 100, price: 27500 }, prices: { 5: 3000, 10: 5200, 15: 7200, 30: 12100 },
     rating: 4.7, reviews: 88, badge: "Niche", image: img('diptyque-tam-dao'), featured: false, winter: false,
   },
   {
@@ -590,8 +590,8 @@ export const products = [
     notes: { top: "['Bergamot','Orange','Pink Pepper']", middle: "['Lavender','Clary Sage','Iris']", base: "['Vanilla','Amber','Tonka Bean','Woods']" },
     desc: "MYSLF L’Absolu by Yves Saint Laurent is an Amber Fougere fragrance for men, launched in 2025. Top notes are Bergamot, Orange and Pink Pepper; middle notes are Lavender, Clary Sage and Iris; base notes are Vanilla, Amber, Tonka Bean and Woods.", tagline: "The darker, richer MYSLF — lavender and vanilla for the evening.", story: "L’Absolu takes the fresh fougère of MYSLF and gives it an evening coat: more iris, more vanilla, a smoother amber base. It is modern and clean with a warm glow, projecting for a full working day.", when: "Evenings, autumn and winter, dinners", who: "For men who liked MYSLF but wanted more depth.", seasons: "Fall, Winter · Evening",
     longevity: 5, sillage: 3, vibes: "['Modern','Warm','Polished']",
-    bottle: { ml: 100, price: 20500 }, prices: '{ 5: 2300, 10: 3900, 15: 5300, 30: 9000 }',
-    rating: 4.7, reviews: 62, badge: "New", image: img('ysl-myslf'), featured: false, winter: false,
+    bottle: { ml: 100, price: 20500 }, prices: { 5: 2300, 10: 3900, 15: 5300, 30: 9000 },
+    rating: 4.7, reviews: 62, badge: "New", image: img('ysl-myslf-labsolu'), featured: false, winter: false,
   },
   {
     id: 'carolina-herrera-very-good-girl', brand: "Carolina Herrera", name: "Very Good Girl", title: "CAROLINA HERRERA VERY GOOD GIRL EAU DE PARFUM 80ML", concentration: "EDP", gender: "Women", family: "Amber Floral", category: "Floral", launched: 2021,
@@ -599,7 +599,7 @@ export const products = [
     notes: { top: "['Litchi','Red Currant']", middle: "['Rose','Jasmine']", base: "['Vanilla','Tonka Bean','Vetiver','Musk','Cocoa']" },
     desc: "Very Good Girl by Carolina Herrera is an Amber Floral fragrance for women, launched in 2021. The nose behind this fragrance is Quentin Bisch. Top notes are Litchi and Red Currant; middle notes are Rose and Jasmine; base notes are Vanilla, Tonka Bean, Vetiver, Musk and Cocoa.", tagline: "A red stiletto full of litchi, rose and vanilla — playful and addictive.", story: "Very Good Girl is a sweet, juicy floral: litchi and red currant on top, a bright rose heart and a vanilla-cocoa base that lingers on clothing. It lasts a full evening and draws compliments wherever it goes.", when: "Evenings, parties, date nights", who: "For anyone who loves a sweet, playful, decidedly feminine fragrance.", seasons: "Fall, Winter, Spring · Evening",
     longevity: 5, sillage: 3, vibes: "['Playful','Sweet','Feminine']",
-    bottle: { ml: 80, price: 13500 }, prices: '{ 5: 1500, 10: 2600, 15: 3500, 30: 5900 }',
+    bottle: { ml: 80, price: 13500 }, prices: { 5: 1500, 10: 2600, 15: 3500, 30: 5900 },
     rating: 4.7, reviews: 141, badge: "Hot", image: img('carolina-herrera-very-good-girl'), featured: false, winter: false,
   },
   {
@@ -608,7 +608,7 @@ export const products = [
     notes: { top: "['Mint','Green Apple','Lemon']", middle: "['Tonka Bean','Ambroxan','Geranium Flower']", base: "['Madagascar Vanilla','Vetiver','Oak Moss','Cedarwood']" },
     desc: "Eros by Versace is an Aromatic Fougere fragrance for men, launched in 2012. The nose behind this fragrance is Aurelien Guichard. Top notes are Mint, Green Apple and Lemon; middle notes are Tonka Bean, Ambroxan and Geranium Flower; base notes are Madagascar Vanilla, Vetiver, Oak Moss and Cedarwood.", tagline: "Mint, apple and vanilla — the scent of a packed dance floor.", story: "Eros is loud in the best way: an icy mint and green-apple opening over a sweet vanilla-tonka base that lasts all night. The teal Medusa bottle is one of the most recognisable in any collection. Two sprays, never more.", when: "Nights out, parties, evenings", who: "For men who want a bold, sweet, attention-grabbing going-out scent.", seasons: "All year · Night",
     longevity: 5, sillage: 4, vibes: "['Bold','Sweet','Magnetic']",
-    bottle: { ml: 100, price: 9500 }, prices: '{ 5: 1100, 10: 1800, 15: 2500, 30: 4200 }',
+    bottle: { ml: 100, price: 9500 }, prices: { 5: 1100, 10: 1800, 15: 2500, 30: 4200 },
     rating: 4.7, reviews: 196, badge: "Hot", image: img('versace-eros'), featured: false, winter: false,
   },
   {
@@ -617,7 +617,7 @@ export const products = [
     notes: { top: "['Calabrian Bergamot','Pepper']", middle: "['Sichuan Pepper','Lavender','Pink Pepper','Vetiver','Patchouli','Geranium','Elemi']", base: "['Vanilla','Ambroxan','Sandalwood','Cedar','Labdanum','Tonka Bean']" },
     desc: "Sauvage Eau de Parfum by Dior is an Aromatic Fougere fragrance for men, launched in 2017. The nose behind this fragrance is François Demachy. Top notes are Calabrian Bergamot and Pepper; middle notes are Sichuan Pepper, Lavender, Pink Pepper, Vetiver, Patchouli, Geranium and Elemi; base notes are Vanilla, Ambroxan, Sandalwood, Cedar, Labdanum and Tonka Bean.", tagline: "Sauvage, warmed up — the EDP wraps the bergamot in vanilla and amber.", story: "The Eau de Parfum is the rounder Sauvage: the same sparkling bergamot-pepper opening, but the smoky edge is replaced by vanilla and ambroxan. It lasts longer than the EDT and sits a little closer to the skin — the better choice for evenings and cooler weather.", when: "Evenings, autumn and winter, dinners", who: "For anyone who finds the EDT too sharp and wants the smoother version.", seasons: "Fall, Winter · Evening",
     longevity: 5, sillage: 4, vibes: "['Smooth','Warm','Iconic']",
-    bottle: { ml: 100, price: 19500 }, prices: '{ 5: 2100, 10: 3700, 15: 5100, 30: 8600 }',
+    bottle: { ml: 100, price: 19500 }, prices: { 5: 2100, 10: 3700, 15: 5100, 30: 8600 },
     rating: 4.8, reviews: 224, badge: "Icon", image: img('dior-sauvage'), featured: false, winter: true,
   },
   {
@@ -626,7 +626,7 @@ export const products = [
     notes: { top: "['Pear Blossom','Red Berries','Italian Lemon']", middle: "['Gardenia','Frangipani','Jasmine Sambac']", base: "['Vanilla','Patchouli','Brown Sugar','Musk']" },
     desc: "Flora Gorgeous Gardenia by Gucci is a Floral fragrance for women, launched in 2022. The nose behind this fragrance is Aurélien Guichard. Top notes are Pear Blossom, Red Berries and Italian Lemon; middle notes are Gardenia, Frangipani and Jasmine Sambac; base notes are Vanilla, Patchouli, Brown Sugar and Musk.", tagline: "Gardenia and brown sugar — a sunny, sweet white floral.", story: "Gorgeous Gardenia is a bright, happy floral: pear and red berries over a creamy gardenia-frangipani heart, with a brown-sugar vanilla base that lasts through the day. Sweet without being heavy, it is the most complimented Gucci for warm weather.", when: "Daytime, spring and summer, casual and work", who: "For anyone who loves gardenia but wants it modern and easy to wear.", seasons: "Spring, Summer · Day",
     longevity: 4, sillage: 3, vibes: "['Sunny','Sweet','Floral']",
-    bottle: { ml: 100, price: 14500 }, prices: '{ 5: 1600, 10: 2800, 15: 3800, 30: 6400 }',
+    bottle: { ml: 100, price: 14500 }, prices: { 5: 1600, 10: 2800, 15: 3800, 30: 6400 },
     rating: 4.6, reviews: 117, badge: "Hot", image: img('gucci-flora-gorgeous-gardenia'), featured: false, winter: false,
   },
   {
@@ -635,7 +635,7 @@ export const products = [
     notes: { top: "['Lavender','Mint','Bergamot']", middle: "['Cinnamon','Orange Blossom','Jasmine']", base: "['Vanilla','Tonka Bean','Benzoin','Sandalwood']" },
     desc: "Le Male Elixir by Jean Paul Gaultier is an Amber Fougere fragrance for men, launched in 2023. Top notes are Lavender, Mint and Bergamot; middle notes are Cinnamon, Orange Blossom and Jasmine; base notes are Vanilla, Tonka Bean, Benzoin and Sandalwood.", tagline: "Lavender and benzoin in a gold torso — the sweetest Le Male.", story: "Le Male Elixir is a warm, honeyed lavender: the classic Le Male freshness wrapped in cinnamon, orange blossom and a thick vanilla-benzoin base. It projects strongly for hours and lasts into the next morning on clothing — a true winter gourmand.", when: "Evenings, winter, nights out", who: "For men who love sweet, warm fragrances with serious staying power.", seasons: "Fall, Winter · Night",
     longevity: 5, sillage: 4, vibes: "['Sweet','Warm','Bold']",
-    bottle: { ml: 125, price: 14500 }, prices: '{ 5: 1600, 10: 2800, 15: 3800, 30: 6400 }',
+    bottle: { ml: 125, price: 14500 }, prices: { 5: 1600, 10: 2800, 15: 3800, 30: 6400 },
     rating: 4.8, reviews: 189, badge: "Hot", image: img('jean-paul-gaultier-le-male-elixir'), featured: false, winter: true,
   },
 ];
