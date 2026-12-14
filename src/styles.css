@@ -228,9 +228,10 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .hero__arrow:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
 .hero__arrow--prev { left: 12px; }
 .hero__arrow--next { right: 12px; }
-.hero__dots { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; display: flex; gap: 8px; }
-.hero__dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(247, 242, 233, 0.35); border: 0; padding: 0; transition: background 0.3s, transform 0.3s; }
-.hero__dot.is-on { background: var(--gold); transform: scale(1.25); }
+.hero__dots { position: absolute; right: 14px; bottom: 12px; z-index: 3; display: flex; gap: 6px; padding: 8px 10px; border-radius: 999px; background: rgba(7, 7, 7, 0.55); backdrop-filter: blur(6px); }
+.hero__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(247, 242, 233, 0.35); border: 0; padding: 0; transition: background 0.3s, width 0.3s; }
+.hero__dot.is-on { width: 20px; border-radius: 4px; }
+.hero__dot.is-on { background: var(--gold); }
 .benefits { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 22px 0 26px; border-top: 1px solid var(--hair-ivory); }
 .benefits li { display: flex; gap: 12px; align-items: flex-start; }
 .benefits__icon { color: var(--gold); font-size: 12px; margin-top: 4px; }
