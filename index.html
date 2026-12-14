@@ -5,11 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Decantbechi — Luxury Perfume Decants in Bangladesh | Afnan 9PM, Lattafa Khamrah, Armaf Club de Nuit</title>
   <meta name="description" content="Authentic Afnan, Lattafa, Armaf, Rasasi and designer fragrances, hand-decanted in Dhaka into 5, 10, 15 and 30 ml atomizers from ৳ 340. Cash on delivery, bKash and Nagad across Bangladesh." />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#071E19" />
   <link rel="icon" type="image/png" href="/images/brand/logo-mark.png" />
-  <link rel="preload" href="/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/poppins-300-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/manrope-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/cormorant-garamond-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <script type="module" src="/src/home.js"></script>
 </head>
 <body class="home">
@@ -17,163 +16,77 @@
   <div id="site-header"></div>
 
   <main>
-    <!-- ============================================================ -->
-    <!-- Hero: full-width promotional banner slider                   -->
-    <!-- ============================================================ -->
-    <section class="bannerslider" data-banner aria-label="Highlights">
-      <div class="bannerslider__track" data-banner-track>
-        <div class="bslide">
-          <img src="/images/banner-9pm.webp" alt="" loading="eager" fetchpriority="high" decoding="async" />
-          <div class="bslide__copy">
-            <p class="eyebrow"><span class="eyebrow__line"></span>Authentic fragrances, decanted by hand in Dhaka</p>
-            <h1 class="display bslide__title">Find your signature scent — <em>without paying for the bottle.</em></h1>
-            <p class="lede">The real fragrances in 5, 10, 15 or 30 ml atomizers. Delivered anywhere in Bangladesh in 2–4 days.</p>
-            <div class="actions"><a class="btn btn--gold" href="shop.html">Shop all fragrances</a></div>
+    <!-- Opening scene: the decant in front, the original bottle behind -->
+    <section class="hero" aria-label="Decantbechi — decants of authentic fragrances">
+      <div class="hero__inner">
+        <img class="hero__img" src="/images/hero-decant.webp" alt="A labelled Decantbechi 10 ml atomizer in front of the original Dior Sauvage bottle" fetchpriority="high" decoding="async" />
+        <span class="hero__sweep" aria-hidden="true"></span>
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__line"></span>Designer and Middle Eastern fragrances</p>
+          <h1 class="display hero__title">Find your scent, <em>one decant at a time.</em></h1>
+          <p class="lede">Hand-decanted in Dhaka. Choose 5, 10, 15 or 30 ml of any fragrance and pay in cash when it arrives.</p>
+          <div class="actions">
+            <a class="btn btn--gold" href="shop.html">Shop decants</a>
+            <a class="btn btn--text" href="#decant">How it works <span class="arrow">→</span></a>
           </div>
-        </div>
-        <div class="bslide">
-          <img src="/images/banner-sauvage.webp" alt="" loading="lazy" decoding="async" />
-          <div class="bslide__copy">
-            <p class="eyebrow"><span class="eyebrow__line"></span>Dior Sauvage · from ৳ 600</p>
-            <h2 class="display bslide__title">Smell it first. <em>Then decide.</em></h2>
-            <p class="lede">Start with a 5 ml decant of the world's best-selling men's fragrance. Pay in cash when it arrives.</p>
-            <div class="actions"><a class="btn btn--gold" href="product.html?p=dior-sauvage">Shop Dior Sauvage</a></div>
-          </div>
-        </div>
-        <div class="bslide">
-          <img src="/images/banner-khamrah.webp" alt="" loading="lazy" decoding="async" />
-          <div class="bslide__copy">
-            <p class="eyebrow"><span class="eyebrow__line"></span>The Winter Edit · Lattafa Khamrah</p>
-            <h2 class="display bslide__title">Warmth, <em>bottled.</em></h2>
-            <p class="lede">Cinnamon, dates and praline folded into amber and vanilla. Decants from ৳ 420.</p>
-            <div class="actions"><a class="btn btn--gold" href="product.html?p=lattafa-khamrah">Shop Khamrah</a></div>
-          </div>
-        </div>
-      </div>
-      <button type="button" class="bs-arrow bs-arrow--prev" data-banner-prev aria-label="Previous slide">←</button>
-      <button type="button" class="bs-arrow bs-arrow--next" data-banner-next aria-label="Next slide">→</button>
-      <div class="bs-dots" data-banner-dots></div>
-    </section>
-    <ul class="benefits">
-      <li><span class="benefits__icon">✦</span><div><strong>100% authentic</strong><span>Batch-verified bottles, batch number on every label</span></div></li>
-      <li><span class="benefits__icon">✦</span><div><strong>Decanted the day you order</strong><span>Sterile glass atomizers, never pre-filled</span></div></li>
-      <li><span class="benefits__icon">✦</span><div><strong>Cash on delivery</strong><span>All 64 districts · bKash and Nagad accepted</span></div></li>
-      <li><span class="benefits__icon">✦</span><div><strong>Delivery in 2–4 days</strong><span>Free inside Dhaka on orders over ৳ 1,500</span></div></li>
-    </ul>
-
-    <!-- ============================================================ -->
-    <!-- Shop by category                                              -->
-    <!-- ============================================================ -->
-    <section class="section section--tight" id="categories">
-      <div class="wrap">
-        <h2 class="display display--sm section-title" data-reveal>Shop by <em>category</em></h2>
-        <div class="catbanners">
-          <a class="catbanner" href="shop.html?gender=Men" data-reveal><img src="/images/hero/armaf-club-de-nuit-intense-man.webp" alt="" loading="lazy" decoding="async" /><span class="catbanner__label"><strong>Men</strong><span>Fresh, woody and bold</span></span></a>
-          <a class="catbanner" href="shop.html?gender=Women" data-reveal style="--d:.08s"><img src="/images/hero/lattafa-yara.webp" alt="" loading="lazy" decoding="async" /><span class="catbanner__label"><strong>Women</strong><span>Floral, sweet and radiant</span></span></a>
-          <a class="catbanner" href="shop.html?gender=Unisex" data-reveal style="--d:.16s"><img src="/images/hero/louis-vuitton-imagination.webp" alt="" loading="lazy" decoding="async" /><span class="catbanner__label"><strong>Unisex</strong><span>For everyone, every day</span></span></a>
-          <a class="catbanner" href="shop.html" data-reveal style="--d:.24s"><img src="/images/hero/lattafa-khamrah.webp" alt="" loading="lazy" decoding="async" /><span class="catbanner__label"><strong>Shop by family</strong><span>Amber, woody, fresh, floral</span></span></a>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================ -->
-    <!-- Best sellers                                                  -->
-    <!-- ============================================================ -->
-    <section class="section section--surface" id="collection">
+    <!-- What Dhaka is wearing -->
+    <section class="section" id="collection">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow"><span class="eyebrow__line"></span>Best sellers</p>
             <h2 class="display display--sm">What Dhaka <em>is wearing.</em></h2>
           </div>
-          <p class="section-head__text">The eight decants our customers reorder most — ranked by reviews. Every one is drawn from a batch-verified bottle on the day you order.</p>
+          <a class="link-arrow" href="shop.html">View all <span data-count-products>26</span> fragrances <span>→</span></a>
         </div>
-        <div class="grid grid--4" data-best-sellers></div>
-        <div class="section-foot" data-reveal style="display:flex;justify-content:center;margin-top:44px">
-          <a class="btn btn--outline" href="shop.html">View all 26 fragrances</a>
-        </div>
+        <div class="grid grid--4" data-featured></div>
       </div>
     </section>
 
-    <!-- ============================================================ -->
-    <!-- Shop by brand                                                -->
-    <!-- ============================================================ -->
-    <section class="section" id="brands">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow"><span class="eyebrow__line"></span>Shop by brand</p>
-            <h2 class="display display--sm">The houses <em>we decant.</em></h2>
-          </div>
-          <a class="link-arrow" href="shop.html">View all 26 fragrances <span>→</span></a>
-        </div>
-        <div class="brandcarousel" aria-label="Brands we decant">
-          <div class="brandgrid" data-brandgrid></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- How it works                                                  -->
-    <!-- ============================================================ -->
-    <section class="section section--surface" id="how">
-      <div class="wrap how">
-        <figure class="how__media" data-reveal>
-          <img class="how__bottle" src="/images/products/lattafa-khamrah.webp" alt="Lattafa Khamrah Eau de Parfum — the bottle we decant" loading="lazy" decoding="async" width="900" height="900" />
-          <img class="how__atomizer" src="/images/atomizer.webp" alt="A 10 ml glass decant atomizer with a black spray cap" loading="lazy" decoding="async" width="900" height="900" />
-          <div class="how__plate">
-            <span class="how__plate-brand">Lattafa</span>
-            <span class="how__plate-name">Khamrah</span>
-            <span class="how__plate-meta">Eau de Parfum · decanted by hand to 10 ml</span>
-          </div>
-          <figcaption>Hand-decanted in our Dhaka atelier · Batch № 0214</figcaption>
+    <!-- Your decant, beside the original -->
+    <section class="section section--surface" id="decant">
+      <div class="wrap decant">
+        <figure class="decant__media" data-reveal>
+          <img src="/images/atomizers-set.webp" alt="Four Decantbechi glass atomizers — 5, 10, 15 and 30 ml — at the same scale" loading="lazy" decoding="async" />
+          <figcaption>5 · 10 · 15 · 30 ml glass atomizers, shown to scale</figcaption>
         </figure>
         <div data-reveal style="--d:.1s">
-          <p class="eyebrow"><span class="eyebrow__line"></span>From essence to experience</p>
-          <h2 class="display display--sm">The same fragrance.<br /><em>Your perfect size.</em></h2>
-          <p class="lede" style="margin-top:18px">A full bottle is a promise. A decant is an introduction: the exact juice, the exact batch, in the size your life actually needs.</p>
-          <ol class="steps">
-            <li><span class="steps__num">01</span><div><h3>Choose your fragrance</h3><p>Pick from our authenticated collection of Middle-Eastern and designer houses. Every bottle is batch-verified before it enters the atelier.</p></div></li>
-            <li><span class="steps__num">02</span><div><h3>Choose your size</h3><p>5, 10, 15 or 30 ml, drawn by hand into sterile glass atomizers on the day you order. Never pre-filled, never diluted.</p></div></li>
-            <li><span class="steps__num">03</span><div><h3>Pay when it arrives</h3><p>Delivered anywhere in Bangladesh in 2–4 days. Cash on delivery, or bKash and Nagad if you prefer.</p></div></li>
-          </ol>
-          <ul class="assurances">
-            <li><span>✦</span>100% authentic, batch verified</li>
-            <li><span>✦</span>Sterile glassware, fresh fill dates</li>
-            <li><span>✦</span>Cash on delivery nationwide</li>
-          </ul>
-          <div class="actions" style="margin-top:26px"><a class="btn btn--gold" href="shop.html">Start with a 5 ml</a><a class="btn btn--text" href="about.html">Our story <span class="arrow">→</span></a></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- Sizes                                                         -->
-    <!-- ============================================================ -->
-    <section class="section" id="sizes">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow"><span class="eyebrow__line"></span>Choose your experience</p>
-            <h2 class="display display--sm">Four sizes. <em>One signature.</em></h2>
-          </div>
-          <label class="select-label">Fragrance
+          <p class="eyebrow"><span class="eyebrow__line"></span>Your decant, beside the original</p>
+          <h2 class="display display--sm">The same fragrance, <em>in the size you need.</em></h2>
+          <p class="lede" style="margin-top:18px">Every decant is drawn by hand from a batch-verified bottle into a new glass atomizer, labelled with the fragrance, the size and the batch number. The original bottle is shown for reference only — what arrives is the atomizer.</p>
+          <ul class="sizetable" data-sizetable></ul>
+          <label class="select-label">Show prices for
             <select data-size-select aria-label="Choose a fragrance"></select>
           </label>
         </div>
-        <div class="sizes" data-size-grid></div>
       </div>
     </section>
 
-    <!-- ============================================================ -->
-    <!-- Reviews                                                       -->
-    <!-- ============================================================ -->
+    <!-- Browse by scent family -->
+    <section class="section" id="families">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span>Browse by scent family</p>
+            <h2 class="display display--sm">What are you <em>in the mood for?</em></h2>
+          </div>
+          <a class="link-arrow" href="shop.html">Shop all fragrances <span>→</span></a>
+        </div>
+        <div class="families" data-families></div>
+      </div>
+    </section>
+
+    <!-- Verified reviews -->
     <section class="section section--surface">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div class="section-title-wrap">
             <h2 class="display display--sm section-title">What our customers <em>say.</em></h2>
-            <p class="section-sub">2,400+ verified reviews from across Bangladesh.</p>
+            <p class="section-sub">Reviews from customers across Bangladesh.</p>
           </div>
         </div>
         <div class="tcarousel" data-tcarousel>
@@ -182,22 +95,24 @@
           <button type="button" class="tarrow tarrow--next" data-tnext aria-label="Next review">→</button>
           <div class="tdots" data-tdots></div>
         </div>
-        </div>
       </div>
     </section>
 
-    <!-- ============================================================ -->
-    <!-- Banner                                                        -->
-    <!-- ============================================================ -->
-    <section class="banner" data-reveal>
-      <img src="/images/banner-sauvage.webp" alt="Dior Sauvage surrounded by bergamot, pepper and lavender" loading="lazy" decoding="async" />
-      <div class="banner__inner">
-        <p class="eyebrow">The Winter Edit · MMXXVI</p>
-        <h2 class="display">Smell it first.<br /><em>Then decide.</em></h2>
-        <p class="lede">Start with a 5 ml decant of Dior Sauvage — or anything else in the collection. It arrives anywhere in Bangladesh in 2–4 days, and you pay for it in cash when it's in your hands.</p>
-        <div class="actions">
-          <a class="btn btn--gold" href="product.html?p=dior-sauvage">Shop Dior Sauvage</a>
-          <a class="btn btn--text" href="shop.html">Shop the edit <span class="arrow">→</span></a>
+    <!-- Delivery and support -->
+    <section class="section" id="support">
+      <div class="wrap support">
+        <figure class="support__media" data-reveal>
+          <img src="/images/packed-order.webp" alt="A packed Decantbechi order: two labelled atomizers in a green box with tissue and ribbon" loading="lazy" decoding="async" />
+        </figure>
+        <div data-reveal style="--d:.1s">
+          <p class="eyebrow"><span class="eyebrow__line"></span>Delivery and support</p>
+          <h2 class="display display--sm">From our atelier <em>to your door.</em></h2>
+          <ul class="support__list">
+            <li><span>✦</span><div><strong>Delivery in 2–4 days</strong><p>Inside Dhaka in 1–2 days, all other districts in 2–4 days. ৳ 60 inside Dhaka, ৳ 120 outside, free on orders over ৳ 1,500.</p></div></li>
+            <li><span>✦</span><div><strong>Cash on delivery, bKash and Nagad</strong><p>Pay in cash when the order arrives, or by mobile banking if you prefer.</p></div></li>
+            <li><span>✦</span><div><strong>Batch-verified, decanted to order</strong><p>Every atomizer carries the fragrance, size, batch number and fill date. Damaged or leaking decants are replaced free within 48 hours.</p></div></li>
+            <li><span>✦</span><div><strong>Talk to us</strong><p>Questions about a scent or a size? Message us on <a href="https://wa.me/8801700000000" target="_blank" rel="noopener">WhatsApp</a> and we will help you choose.</p></div></li>
+          </ul>
         </div>
       </div>
     </section>

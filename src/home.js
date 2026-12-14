@@ -10,53 +10,46 @@ observeReveals();
 document.querySelectorAll('[data-count-products]').forEach((el) => (el.textContent = products.length));
 
 /* ------------------------------------------------------------------ */
-/*  Hero: full-width banner slider                                    */
+/*  Best sellers: four featured scents                                */
 /* ------------------------------------------------------------------ */
-const banner = document.querySelector('[data-banner]');
-const btrack = document.querySelector('[data-banner-track]');
-const bdots = document.querySelector('[data-banner-dots]');
-const slides = btrack.children.length;
-bdots.innerHTML = Array.from({ length: slides }, (_, i) => `<button type="button" class="bs-dot ${i === 0 ? 'is-on' : ''}" data-bi="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
-let bi = 0;
-function bShow(i) {
-  bi = ((i % slides) + slides) % slides;
-  btrack.style.transform = `translateX(-${bi * 100}%)`;
-  bdots.querySelectorAll('.bs-dot').forEach((d, k) => d.classList.toggle('is-on', k === bi));
+const best = [...products].sort((a, b) => b.reviews - a.reviews).slice(0, 4);
+mountGrid(document.querySelector('[data-featured]'), best);
+observeReveals();
+document.querySelectorAll('[data-count-products]').forEach((el) => (el.textContent = products.length));
+
+/* ------------------------------------------------------------------ */
+/*  Sizes table with price per ml                                      */
+/* ------------------------------------------------------------------ */
+const sizeSelect = document.querySelector('[data-size-select]');
+const sizeTable = document.querySelector('[data-sizetable]');
+sizeSelect.innerHTML = products.map((p) => `<option value="${p.id}">${p.brand} — ${p.name}</option>`).join('');
+sizeSelect.value = 'dior-sauvage';
+function renderSizes() {
+  const p = products.find((x) => x.id === sizeSelect.value);
+  sizeTable.innerHTML = SIZES.map(
+    (s) => `<li><span class="sizetable__vol">${s}<small>ml</small></span><span class="sizetable__note">${SIZE_META[s].note}</span><span class="sizetable__price">${formatBDT(p.prices[s])}<em>${formatBDT(p.prices[s] / s)} per ml</em></span></li>`,
+  ).join('');
 }
-let bTimer = setInterval(() => bShow(bi + 1), 5500);
-const bRestart = () => {
-  clearInterval(bTimer);
-  bTimer = setInterval(() => bShow(bi + 1), 5500);
-};
-document.querySelector('[data-banner-prev]').addEventListener('click', () => { bShow(bi - 1); bRestart(); });
-document.querySelector('[data-banner-next]').addEventListener('click', () => { bShow(bi + 1); bRestart(); });
-bdots.addEventListener('click', (e) => {
-  const d = e.target.closest('[data-bi]');
-  if (d) { bShow(+d.dataset.bi); bRestart(); }
-});
-banner.addEventListener('pointerenter', () => clearInterval(bTimer));
-banner.addEventListener('pointerleave', bRestart);
+sizeSelect.addEventListener('change', renderSizes);
+renderSizes();
 
 /* ------------------------------------------------------------------ */
-/*  Shop by brand: brand logos                                        */
+/*  Scent families                                                    */
 /* ------------------------------------------------------------------ */
-const brandSlugs = { Afnan: 'afnan', Lattafa: 'lattafa', Armaf: 'armaf', Rasasi: 'rasasi', Davidoff: 'davidoff', 'Calvin Klein': 'calvin-klein', Nautica: 'nautica', 'Louis Vuitton': 'louis-vuitton', 'Carolina Herrera': 'carolina-herrera', Dior: 'dior', 'Tom Ford': 'tom-ford', 'Parfums de Marly': 'parfums-de-marly', Creed: 'creed', Chanel: 'chanel', Diptyque: 'diptyque', 'Yves Saint Laurent': 'yves-saint-laurent', Versace: 'versace', Gucci: 'gucci', 'Jean Paul Gaultier': 'jean-paul-gaultier' };
-const BASE = import.meta.env.BASE_URL;
-const byBrand = new Map();
-products.forEach((p) => byBrand.set(p.brand, (byBrand.get(p.brand) || 0) + 1));
-const brandTile = ([brand, n]) => {
-  const slug = brandSlugs[brand] || brand.toLowerCase().replace(/[^a-z]+/g, '-');
-  return `<a class="brandtile" href="shop.html?brand=${encodeURIComponent(brand)}" aria-label="Shop ${brand} — ${n} fragrance${n === 1 ? '' : 's'}"><span class="brandtile__logo" style="--logo:url('${BASE}images/brands/${slug}.png')" aria-hidden="true"></span></a>`;
+const FAMILY_COPY = {
+  'Amber & Vanilla': 'Sweet, warm and glowing — the winter classics.',
+  'Woody & Spicy': 'Smoke, birch and leather. Fragrances that enter the room first.',
+  'Fresh & Aquatic': 'Sea air, mint and green apple. Made for Dhaka heat.',
+  'Floral': 'Rose, peach and jasmine. Soft, never shy.',
+  'Aromatic': 'Clean, green and unisex. The quiet ones.',
 };
-/* two copies of the list make the marquee loop seamlessly */
-const tiles = [...byBrand].map(brandTile).join('');
-document.querySelector('[data-brandgrid]').innerHTML = tiles + tiles;
-
-/* ------------------------------------------------------------------ */
-/*  Best sellers                                                      */
-/* ------------------------------------------------------------------ */
-const best = [...products].sort((a, b) => b.reviews - a.reviews).slice(0, 8);
-mountGrid(document.querySelector('[data-best-sellers]'), best);
+const byFamily = new Map();
+products.forEach((p) => byFamily.set(p.category, (byFamily.get(p.category) || 0) + 1));
+document.querySelector('[data-families]').innerHTML = [...byFamily]
+  .map(
+    ([fam, n], i) => `<a class="family" href="shop.html?category=${encodeURIComponent(fam)}" data-reveal style="--d:${i * 0.06}s"><h3>${fam}</h3><p>${FAMILY_COPY[fam] || ''}</p><span class="family__foot"><span>${n} fragrance${n === 1 ? '' : 's'}</span><span>→</span></span></a>`,
+  )
+  .join('');
 observeReveals();
 
 /* ------------------------------------------------------------------ */
@@ -133,27 +126,3 @@ tcar.addEventListener('pointerleave', () => {
 });
 tShow(0);
 
-/* ------------------------------------------------------------------ */
-/*  Size guide                                                        */
-/* ------------------------------------------------------------------ */
-const sizeSelect = document.querySelector('[data-size-select]');
-const sizeGrid = document.querySelector('[data-size-grid]');
-sizeSelect.innerHTML = products.map((p) => `<option value="${p.id}">${p.brand} — ${p.name}</option>`).join('');
-sizeSelect.value = 'afnan-9pm';
-const BARS = [46, 70, 90, 130];
-function renderSizes() {
-  const p = products.find((x) => x.id === sizeSelect.value);
-  sizeGrid.innerHTML = SIZES.map(
-    (s, i) => `<article class="size" style="--h:${BARS[i]}px;--d:${i * 0.08}s" data-reveal>
-      <div class="size__visual"><span class="size__bottle" style="height:calc(64px + var(--h))"><i class="size__liquid"></i><i class="size__cap"></i></span></div>
-      <h3 class="size__vol">${s}<span>ml</span></h3>
-      <p class="size__label">${SIZE_META[s].label}</p>
-      <p class="size__note">${SIZE_META[s].note}</p>
-      <p class="size__price">${formatBDT(p.prices[s])}<em>${formatBDT(p.prices[s] / s)} / ml</em></p>
-      <button class="btn btn--ghost btn--sm" type="button" data-add="${p.id}" data-size="${s}">Add ${s} ml to bag</button>
-    </article>`,
-  ).join('');
-  observeReveals(sizeGrid);
-}
-sizeSelect.addEventListener('change', renderSizes);
-renderSizes();

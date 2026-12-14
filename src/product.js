@@ -11,7 +11,7 @@ const p = getProduct(id) || products[0];
 const $ = (s) => document.querySelector(s);
 
 document.title = `${p.brand} ${p.name} ${p.concentration} Decant · 5 / 10 / 15 / 30 ml | Decantbechi`;
-document.querySelector('meta[name="description"]').content = `${p.tagline} ${p.family} fragrance by ${p.brand}, decanted by hand in Dhaka from ৳ ${Math.min(...SIZES.map((x) => p.prices[x])).toLocaleString('en-IN')}. Cash on delivery across Bangladesh.`;
+document.querySelector('meta[name="description"]').content = `${p.tagline} Decanted by hand in Dhaka into 5, 10, 15 or 30 ml glass atomizers from ${formatBDT(p.prices[5])}. Cash on delivery across Bangladesh.`;
 
 $('[data-crumb-brand]').textContent = p.brand;
 $('[data-crumb-name]').textContent = p.name;
@@ -19,48 +19,29 @@ $('[data-badge]').textContent = p.badge || p.family;
 $('[data-badge]').style.display = p.badge ? '' : 'none';
 $('[data-bottle]').innerHTML = productVisual(p, { eager: true });
 $('[data-brand]').textContent = p.brand;
-$('[data-name]').textContent = p.title;
+$('[data-name]').textContent = `${p.name} ${p.concentration}`;
 $('[data-sub]').innerHTML = `<span>${p.gender}</span><span>${p.family}</span><span>Launched ${p.launched}</span><span>${stars(p.rating)}</span>`;
 $('[data-tagline]').textContent = p.tagline;
 $('[data-desc]').textContent = p.desc;
-const HOURS = { 3: '4–6 hours', 4: '6–8 hours', 5: '8+ hours' };
-const REACH = { 2: 'Close to the skin', 3: 'Arm’s reach', 4: 'Fills the room', 5: 'Commands the room' };
-const meter = (n) => `<i class="meter">${[1, 2, 3, 4, 5].map((i) => `<b class="${i <= n ? 'on' : ''}"></b>`).join('')}</i>`;
-$('[data-wears]').innerHTML = `
-  <h3 class="wears__title">How it wears</h3>
-  <p class="wears__story">${p.story}</p>
-  <div class="wears__meters">
-    <div><span>Longevity</span>${meter(p.longevity)}<em>${HOURS[p.longevity]}</em></div>
-    <div><span>Projection</span>${meter(p.sillage)}<em>${REACH[p.sillage]}</em></div>
-  </div>
-  <div class="wears__grid">
-    <div><h4>When to wear it</h4><p>${p.when}</p></div>
-    <div><h4>Who it's for</h4><p>${p.who}</p></div>
-  </div>
-  <ul class="wears__vibes">${p.vibes.map((v) => `<li>${v}</li>`).join('')}</ul>`;
-$('[data-from]').textContent = formatBDT(minPrice(p));
-$('[data-full]').textContent = `Full bottle ${p.bottle.ml} ml · ${formatBDT(p.bottle.price)}`;
-
-const pyramid = $('[data-pyramid]');
-pyramid.innerHTML = [
+$('[data-story]').textContent = p.story;
+$('[data-pyramid]').innerHTML = [
   ['Top', p.notes.top],
   ['Middle', p.notes.middle],
   ['Base', p.notes.base],
 ]
   .map(([label, notes]) => `<div><h4><i></i>${label}</h4><ul>${notes.map((n) => `<li>${n}</li>`).join('')}</ul></div>`)
   .join('');
+const HOURS = { 3: 'About 4–6 hours', 4: 'About 6–8 hours', 5: '8 hours or more' };
+const REACH = { 2: 'Close to the skin', 3: 'Arm’s reach', 4: 'Fills the room', 5: 'Commands the room' };
+const meter = (n) => `<i class="meter">${[1, 2, 3, 4, 5].map((i) => `<b class="${i <= n ? 'on' : ''}"></b>`).join('')}</i>`;
+$('[data-meters]').innerHTML = `<div><span>Longevity</span>${meter(p.longevity)}<em>${HOURS[p.longevity]}</em></div><div><span>Projection</span>${meter(p.sillage)}<em>${REACH[p.sillage]}</em></div>`;
+$('[data-wears-grid]').innerHTML = `<div><h4>When to wear it</h4><p>${p.when}</p></div><div><h4>Who it's for</h4><p>${p.who}</p></div>`;
 
-$('[data-acc-desc]').innerHTML = `<p>${p.desc}</p><p>${p.story}</p><p>Main accords: ${p.accords}. Best worn ${p.seasons.toLowerCase()}. Our decants are drawn from the current batch stocked in our Dhaka atelier; the batch number appears on your label.</p>`;
-$('[data-acc-notes]').innerHTML = `<p><strong style="color:var(--ivory);font-weight:500">Top.</strong> ${p.notes.top.join(', ')}<br/><strong style="color:var(--ivory);font-weight:500">Middle.</strong> ${p.notes.middle.join(', ')}<br/><strong style="color:var(--ivory);font-weight:500">Base.</strong> ${p.notes.base.join(', ')}</p><p>Alcohol denat., parfum, aqua — exactly as in the original flacon. Decantbechi never dilutes, rebottles or alters a fragrance.</p>`;
-
-/* sizes */
+/* sizes: default 5 ml, every switch updates vial, total, unit price and button */
 const sizesEl = $('[data-sizes]');
-const WEARS = { 5: '≈ 60 sprays', 10: '≈ 120 sprays', 15: '≈ 180 sprays', 30: '≈ 360 sprays' };
-let size = 10;
+let size = 5;
 let qty = 1;
-const addBtn = $('[data-add]');
-addBtn.dataset.add = p.id;
-
+const addBtns = document.querySelectorAll('[data-add]');
 function renderSizes() {
   sizesEl.innerHTML = SIZES.map(
     (s) => `<label class="size-opt ${s === size ? 'is-on' : ''}">
@@ -70,11 +51,19 @@ function renderSizes() {
       <span class="size-opt__tag">${SIZE_META[s].label}</span>
     </label>`,
   ).join('');
-  $('[data-sprays]').textContent = `${WEARS[size]} · ${formatBDT(p.prices[size] / size)} per ml`;
-  addBtn.dataset.size = size;
-  addBtn.dataset.qty = qty;
+  $('[data-sel-title]').textContent = `${size} ml glass atomizer`;
+  $('[data-sel-meta]').textContent = `${p.brand} ${p.name} ${p.concentration} · labelled with batch number`;
+  $('[data-sel-unit]').textContent = `${formatBDT(p.prices[size] / size)} per ml`;
+  $('[data-add-label]').textContent = `${size} ml`;
   $('[data-add-price]').textContent = formatBDT(p.prices[size] * qty);
-  $('[data-compare]').innerHTML = `A ${size} ml decant costs <strong>${Math.round((p.prices[size] / p.bottle.price) * 100)}%</strong> of the ${p.bottle.ml} ml bottle — the same fragrance, decanted by hand.`;
+  $('[data-add-price2]').textContent = formatBDT(p.prices[size] * qty);
+  $('[data-sticky-title]').textContent = `${p.brand} ${p.name} · ${size} ml`;
+  $('[data-sticky-meta]').textContent = `${p.concentration} · ${formatBDT(p.prices[size] * qty)}`;
+  addBtns.forEach((b) => {
+    b.dataset.add = p.id;
+    b.dataset.size = size;
+    b.dataset.qty = qty;
+  });
 }
 sizesEl.addEventListener('change', (e) => {
   size = +e.target.value;
@@ -88,6 +77,13 @@ document.querySelectorAll('[data-qty]').forEach((b) =>
   }),
 );
 renderSizes();
+
+/* mobile: sticky add bar once the main button leaves view */
+const sticky = $('[data-sticky]');
+const mainAdd = document.querySelector('.pd__buy [data-add]');
+if ('IntersectionObserver' in window && matchMedia('(max-width: 720px)').matches) {
+  new IntersectionObserver(([en]) => sticky.classList.toggle('is-on', !en.isIntersecting), { threshold: 0 }).observe(mainAdd);
+}
 
 /* related */
 const related = products.filter((x) => x.id !== p.id && (x.category === p.category || x.brand === p.brand)).slice(0, 4);

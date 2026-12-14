@@ -1,6 +1,6 @@
 import { cart } from './cart.js';
 import { getProduct, formatBDT, FREE_SHIPPING_THRESHOLD, SHIPPING, products, categories, brands, minPrice } from './data.js';
-import { productVisual } from './components.js';
+const vialImage = `${import.meta.env.BASE_URL}images/atomizer-clean.webp`;
 
 /* ------------------------------------------------------------------ */
 /*  Header, navigation and search                                      */
@@ -20,53 +20,37 @@ export function mountHeader() {
   const brandList = brands.filter((b) => b !== 'All brands');
   const link = (base, key, value) => `${base}?${key}=${encodeURIComponent(value)}`;
   mount.innerHTML = `
-    <div class="topbar">
-      <p>Welcome to Decantbechi — authentic designer and Middle-Eastern fragrances, decanted by hand in Dhaka. <em>Luxury, one drop at a time.</em></p>
-      <div class="topbar__social">
-        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.6H7.5V14h2.8v8h3.2z"/></svg></a>
-        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-        <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.5 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.5 12 31 31 0 0 0 22 8.2zM10 15V9l5.2 3L10 15z"/></svg></a>
-      </div>
-    </div>
+    <div class="topbar">Free delivery over ${formatBDT(FREE_SHIPPING_THRESHOLD)} · Cash on delivery in all 64 districts</div>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="Decantbechi home"><img class="brand__mark" src="${import.meta.env.BASE_URL}images/brand/logo-mark.png" alt="" width="300" height="170" decoding="async" /><span>Decantbechi</span></a>
-      <form class="header-search" role="search" data-header-search>
-        <input type="search" placeholder="Search for fragrances, brands or notes…" aria-label="Search products" data-header-search-input />
-        <button type="submit" aria-label="Search">${ICON.search}</button>
-      </form>
+      <nav class="nav" aria-label="Primary">
+        <div class="nav__item"><a href="shop.html">Shop</a>
+          <div class="dropdown">
+            <a class="dropdown__all" href="shop.html">All fragrances</a>
+            ${cats.map((c) => `<a href="${link('shop.html', 'category', c)}">${c}</a>`).join('')}
+          </div>
+        </div>
+        <div class="nav__item"><a href="${link('shop.html', 'brand', brandList[0])}">Brands</a>
+          <div class="dropdown dropdown--wide">
+            <a class="dropdown__all" href="shop.html">All brands — full directory</a>
+            ${brandList.map((b) => `<a href="${link('shop.html', 'brand', b)}">${b}</a>`).join('')}
+          </div>
+        </div>
+        <a href="index.html#decant">How it works</a>
+      </nav>
       <div class="header-tools">
-        <a class="wa-btn wa-btn--icon" href="https://wa.me/8801700000000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63zM12.05 2.02A11.75 11.75 0 0 0 1.66 19.9L.4 24.3l4.52-1.34a11.74 11.74 0 0 0 5.63 1.43h.01a11.75 11.75 0 0 0 11.75-11.74c0-3.14-1.22-6.09-3.44-8.31a11.66 11.66 0 0 0-8.32-3.32z"/></svg></a>
         <button class="icon-btn" type="button" data-search-open aria-label="Search">${ICON.search}</button>
         <button class="bag-btn" type="button" data-cart-open aria-label="Open bag">${ICON.bag}<span class="bag-count" data-cart-count>0</span></button>
         <button class="menu-btn" type="button" aria-label="Open menu"><span></span><span></span></button>
       </div>
     </header>
-    <nav class="catnav" aria-label="Categories">
-      <div class="nav__item has-menu"><a href="shop.html">Shop</a>
-        <div class="dropdown">
-          <a href="shop.html">All fragrances</a>
-          ${cats.map((c) => `<a href="${link('shop.html', 'category', c)}">${c}</a>`).join('')}
-        </div>
-      </div>
-      <a href="${link('shop.html', 'gender', 'Men')}">Men</a>
-      <a href="${link('shop.html', 'gender', 'Women')}">Women</a>
-      <a href="${link('shop.html', 'gender', 'Unisex')}">Unisex</a>
-      <div class="nav__item has-menu"><a href="${link('shop.html', 'brand', brandList[0])}">Brands</a>
-        <div class="dropdown dropdown--wide">
-          ${brandList.map((b) => `<a href="${link('shop.html', 'brand', b)}">${b}</a>`).join('')}
-        </div>
-      </div>
-      <a href="${link('shop.html', 'category', 'Amber & Vanilla')}">Winter Edit</a>
-      <a href="index.html#how">How it works</a>
-      <a href="about.html">Our Story</a>
-    </nav>
     <div class="mobile-menu" aria-hidden="true">
       <nav>
         <a href="shop.html"><em>01</em>Shop</a>
         <a href="${link('shop.html', 'gender', 'Men')}"><em>02</em>Men</a>
         <a href="${link('shop.html', 'gender', 'Women')}"><em>03</em>Women</a>
         <a href="${link('shop.html', 'gender', 'Unisex')}"><em>04</em>Unisex</a>
-        <a href="index.html#how"><em>05</em>How it works</a>
+        <a href="index.html#decant"><em>05</em>How it works</a>
         <a href="about.html"><em>06</em>Our Story</a>
       </nav>
       <div class="mobile-menu__brands">${brandList.map((b) => `<a href="${link('shop.html', 'brand', b)}">${b}</a>`).join('')}</div>
@@ -108,15 +92,6 @@ export function mountHeader() {
       : `<div class="search__empty">Nothing matches “${q.trim()}”. Try a brand like Afnan, or a note like vanilla.</div>`;
   }
   input.addEventListener('input', () => renderSearch(input.value));
-  document.querySelectorAll('[data-header-search]').forEach((f) =>
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      openSearch();
-      const q = f.querySelector('input').value;
-      input.value = q;
-      renderSearch(q);
-    }),
-  );
   document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', openSearch));
   search.addEventListener('click', (e) => {
     if (e.target.closest('[data-search-close]') || e.target === search) closeSearch();
@@ -234,11 +209,11 @@ export function mountCart() {
       .map((it) => {
         const p = getProduct(it.id);
         return `<li class="citem" data-id="${p.id}" data-size="${it.size}">
-          <a class="citem__thumb" href="product.html?p=${p.id}">${productVisual(p)}</a>
+          <a class="citem__thumb" href="product.html?p=${p.id}" aria-label="${p.name} decant atomizer"><img src="${vialImage}" alt="Decantbechi ${it.size} ml glass atomizer" width="56" height="80" loading="lazy" decoding="async" /></a>
           <div class="citem__body">
             <span class="citem__brand">${p.brand}</span>
-            <a class="citem__name" href="product.html?p=${p.id}">${p.name}</a>
-            <span class="citem__size">${it.size} ml decant</span>
+            <a class="citem__name" href="product.html?p=${p.id}">${p.name} <small style="font-weight:400;color:var(--faint)">${p.concentration}</small></a>
+            <span class="citem__size">${it.size} ml glass atomizer</span>
             <div class="citem__row">
               <div class="stepper">
                 <button type="button" data-qty="-1" aria-label="Decrease">−</button>

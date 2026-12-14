@@ -160,15 +160,13 @@ export function sizeChips(p, { from = true } = {}) {
   return `<span class="chips">${SIZES.map((s) => `<span class="chip">${s} ml</span>`).join('')}</span>${from ? '' : ''}`;
 }
 
-/* ---------- product card ---------- */
-export function productCard(p, { quickSize = 10, index = 0 } = {}) {
+/* ---------- product card: decant-first, one starting price ---------- */
+export function productCard(p, { index = 0 } = {}) {
   return `
 <article class="pcard" data-reveal style="--d:${(index % 4) * 0.08}s">
-  <a class="pcard__stage" href="product.html?p=${p.id}" style="--stage:${p.accent}" aria-label="${p.fullName}">
+  <a class="pcard__stage" href="product.html?p=${p.id}" aria-label="${p.title} decant">
     ${productVisual(p)}
     ${p.badge ? `<span class="pcard__badge">${p.badge}</span>` : ''}
-    <span class="pcard__gender">${p.gender}</span>
-    <button class="pcard__quick" type="button" data-add="${p.id}" data-size="${quickSize}">Quick add · ${quickSize} ml · ${formatBDT(p.prices[quickSize])}</button>
   </a>
   <div class="pcard__meta">
     <div class="pcard__top">
@@ -176,16 +174,15 @@ export function productCard(p, { quickSize = 10, index = 0 } = {}) {
       ${stars(p.rating)}
     </div>
     <h3 class="pcard__name"><a href="product.html?p=${p.id}">${p.name}</a></h3>
-    <p class="pcard__family">${p.family} · ${p.concentration}</p>
+    <p class="pcard__family">Decant · ${p.concentration} · ${p.family}</p>
     <p class="pcard__notes">${p.scentLine}</p>
     <div class="pcard__row">
-      <span class="pcard__price">From <strong>${formatBDT(minPrice(p))}</strong></span>
-      <span class="pcard__sizes">${SIZES.join(' / ')} ml</span>
+      <span class="pcard__price">5 ml · ${formatBDT(p.prices[5])}<small>also 10, 15, 30 ml</small></span>
     </div>
   </div>
+  <a class="btn btn--ghost btn--sm pcard__choose" href="product.html?p=${p.id}">Choose size</a>
 </article>`;
 }
-
 export function mountGrid(el, list) {
   el.innerHTML = list.map((p, i) => productCard(p, { index: i })).join('');
 }
