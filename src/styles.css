@@ -36,7 +36,7 @@
   --editorial: 'Poppins', 'Noto Sans Bengali', system-ui, sans-serif;
   --sans: 'Poppins', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --gutter: clamp(18px, 4vw, 56px);
-  --max: 1200px;
+  --max: 1720px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
   --header-h: 68px;
