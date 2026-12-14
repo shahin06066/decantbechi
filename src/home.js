@@ -104,17 +104,26 @@ const tdots = document.querySelector('[data-tdots]');
 ttrack.innerHTML = REVIEWS.map(
   (r) => `<figure class="tslide"><div class="stars">${[1, 2, 3, 4, 5].map((i) => `<span class="star ${i <= r.stars ? 'is-on' : ''}">★</span>`).join('')}</div><blockquote>${r.text}</blockquote><figcaption><strong>${r.name}</strong><span>${r.city}</span></figcaption></figure>`,
 ).join('');
-tdots.innerHTML = REVIEWS.map((_, i) => `<button type="button" class="tdot ${i === 0 ? 'is-on' : ''}" data-ti="${i}" aria-label="Review ${i + 1}"></button>`).join('');
+/* three cards are visible at once (one on phones); the track moves a single card per step */
+const visibleCount = () => (window.innerWidth <= 720 ? 1 : window.innerWidth <= 1024 ? 2 : 3);
+const positions = () => Math.max(1, REVIEWS.length - visibleCount() + 1);
+function renderDots() {
+  tdots.innerHTML = Array.from({ length: positions() }, (_, i) => `<button type="button" class="tdot ${i === 0 ? 'is-on' : ''}" data-ti="${i}" aria-label="Go to review ${i + 1}"></button>`).join('');
+}
 let ti = 0;
 function tShow(i) {
-  ti = (i + REVIEWS.length) % REVIEWS.length;
-  ttrack.style.transform = `translateX(-${ti * 100}%)`;
+  const n = positions();
+  ti = ((i % n) + n) % n;
+  const card = ttrack.querySelector('.tslide');
+  const gap = parseFloat(getComputedStyle(ttrack).gap) || 0;
+  ttrack.style.transform = `translateX(-${ti * (card.offsetWidth + gap)}px)`;
   tdots.querySelectorAll('.tdot').forEach((d, k) => d.classList.toggle('is-on', k === ti));
 }
-let tTimer = setInterval(() => tShow(ti + 1), 6000);
+renderDots();
+let tTimer = setInterval(() => tShow(ti + 1), 5000);
 const tRestart = () => {
   clearInterval(tTimer);
-  tTimer = setInterval(() => tShow(ti + 1), 6000);
+  tTimer = setInterval(() => tShow(ti + 1), 5000);
 };
 document.querySelector('[data-tprev]').addEventListener('click', () => { tShow(ti - 1); tRestart(); });
 document.querySelector('[data-tnext]').addEventListener('click', () => { tShow(ti + 1); tRestart(); });
@@ -122,6 +131,7 @@ tdots.addEventListener('click', (e) => {
   const d = e.target.closest('[data-ti]');
   if (d) { tShow(+d.dataset.ti); tRestart(); }
 });
+window.addEventListener('resize', () => { renderDots(); tShow(Math.min(ti, positions() - 1)); });
 const tcar = document.querySelector('[data-tcarousel]');
 tcar.addEventListener('pointerenter', () => clearInterval(tTimer));
 tcar.addEventListener('pointerleave', tRestart);

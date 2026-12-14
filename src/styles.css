@@ -368,28 +368,27 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .select-label select:focus, .select select:focus { outline: none; border-color: var(--gold); }
 .select-label option, .select option { background: #0e0e0f; color: var(--ivory); }
 
-/* ---------- testimonial carousel ---------- */
-.tcarousel { position: relative; max-width: 860px; margin: 0 auto; overflow: hidden; perspective: 1000px; }
-.tcarousel::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; background: radial-gradient(320px circle at var(--px, 50%) var(--py, 50%), rgba(212, 175, 55, 0.14), transparent 65%); }
+/* ---------- testimonial carousel (3-up, one card per step) ---------- */
+.tcarousel { position: relative; max-width: 1200px; margin: 0 auto; overflow: hidden; padding: 6px 60px; }
+.tcarousel::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; background: radial-gradient(360px circle at var(--px, 50%) var(--py, 50%), rgba(212, 175, 55, 0.13), transparent 65%); }
 .tcarousel.is-hover::before { opacity: 1; }
-.ttrack { position: relative; z-index: 1; display: flex; transition: transform 0.7s var(--ease); transform-style: preserve-3d; }
-.is-hover .ttrack { transition: transform 0.25s ease-out; }
-.tslide { transform: rotateY(calc(var(--tx, 0) * 4deg)) rotateX(calc(var(--ty, 0) * -3deg)) translate(calc(var(--tx, 0) * 8px), calc(var(--ty, 0) * 6px)); transition: transform 0.5s var(--ease); }
-.tslide { flex: 0 0 100%; margin: 0; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; text-align: center; will-change: transform; }
-.tslide .stars { font-size: 13px; gap: 4px; }
-.tslide blockquote { font-family: var(--editorial); font-weight: 300; font-style: italic; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.5; margin: 22px 0 26px; color: var(--ivory); }
-.tslide figcaption { display: flex; gap: 14px; align-items: baseline; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }
-.tslide figcaption strong { font-weight: 600; color: var(--gold-bright); }
+.ttrack { position: relative; z-index: 1; display: flex; gap: 20px; transition: transform 0.7s var(--ease); }
+.tslide { flex: 0 0 calc((100% - 40px) / 3); margin: 0; padding: 28px 26px; border: 1px solid var(--hair-ivory); background: #0d0d0e; display: flex; flex-direction: column; text-align: left; transform: rotateY(calc(var(--tx, 0) * 3deg)) rotateX(calc(var(--ty, 0) * -2deg)); transition: transform 0.5s var(--ease), border-color 0.4s; will-change: transform; }
+.tslide:hover { border-color: var(--hair); }
+.tslide .stars { font-size: 12px; gap: 3px; }
+.tslide blockquote { font-family: var(--editorial); font-weight: 300; font-style: italic; font-size: 1.08rem; line-height: 1.55; margin: 18px 0 22px; color: var(--ivory); }
+.tslide figcaption { margin-top: auto; display: flex; justify-content: space-between; gap: 12px; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; }
+.tslide figcaption strong { font-weight: 600; }
 .tslide figcaption span { color: var(--faint); }
-.tslide figcaption span::before { content: '·'; margin-right: 14px; color: var(--gold); }
-.tarrow { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--hair); background: rgba(7, 7, 7, 0.6); color: var(--ivory); font-size: 15px; display: grid; place-items: center; transition: background 0.3s, color 0.3s; }
+.tarrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--hair); background: rgba(7, 7, 7, 0.75); color: var(--ivory); font-size: 15px; display: grid; place-items: center; transition: background 0.3s, color 0.3s; }
 .tarrow:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
-.tarrow--prev { left: -6px; }
-.tarrow--next { right: -6px; }
+.tarrow--prev { left: 0; }
+.tarrow--next { right: 0; }
 .tdots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
 .tdot { width: 7px; height: 7px; border-radius: 50%; background: rgba(247, 242, 233, 0.3); padding: 0; transition: background 0.3s, width 0.3s; }
 .tdot.is-on { background: var(--gold); width: 20px; border-radius: 4px; }
-@media (max-width: 720px) { .tarrow--prev { left: 4px; } .tarrow--next { right: 4px; } }
+@media (max-width: 1024px) { .tslide { flex-basis: calc((100% - 20px) / 2); } }
+@media (max-width: 720px) { .tcarousel { padding: 6px 44px; } .tslide { flex-basis: 100%; } }
 
 /* ---------- editorial banner ---------- */
 .banner { position: relative; min-height: 64vh; display: grid; align-items: center; overflow: hidden; max-width: var(--max); margin: 0 auto; border: 1px solid var(--hair-ivory); }
