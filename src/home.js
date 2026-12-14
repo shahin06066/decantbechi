@@ -120,10 +120,10 @@ function tShow(i) {
   tdots.querySelectorAll('.tdot').forEach((d, k) => d.classList.toggle('is-on', k === ti));
 }
 renderDots();
-let tTimer = setInterval(() => tShow(ti + 1), 5000);
+let tTimer = setInterval(() => tShow(ti + 1), 1500);
 const tRestart = () => {
   clearInterval(tTimer);
-  tTimer = setInterval(() => tShow(ti + 1), 5000);
+  tTimer = setInterval(() => tShow(ti + 1), 1500);
 };
 document.querySelector('[data-tprev]').addEventListener('click', () => { tShow(ti - 1); tRestart(); });
 document.querySelector('[data-tnext]').addEventListener('click', () => { tShow(ti + 1); tRestart(); });
