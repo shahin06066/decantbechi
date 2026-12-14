@@ -22,8 +22,47 @@ tablist.innerHTML = SHOWCASE.map((id, i) => {
   return `<button type="button" class="hero__tab ${i === 0 ? 'is-on' : ''}" role="tab" aria-selected="${i === 0}" data-hero-i="${i}">${pr.brand} ${pr.name}</button>`;
 }).join('');
 
+const dots = document.querySelector('[data-hero-dots]');
+dots.innerHTML = SHOWCASE.map((id, i) => `<button type="button" class="hero__dot ${i === 0 ? 'is-on' : ''}" data-hero-i="${i}" aria-label="Show ${getProduct(id).name}"></button>`).join('');
+dots.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-hero-i]');
+  if (b) {
+    show(+b.dataset.heroI);
+    restart();
+  }
+});
+document.querySelector('[data-hero-prev]').addEventListener('click', () => { show((current - 1 + SHOWCASE.length) % SHOWCASE.length); restart(); });
+document.querySelector('[data-hero-next]').addEventListener('click', () => { show((current + 1) % SHOWCASE.length); restart(); });
+
+/* the image slides automatically every few seconds; hovering or dragging pauses it */
+let current = 0;
+let slideTimer = setInterval(() => show((current + 1) % SHOWCASE.length), 4500);
+function restart() {
+  clearInterval(slideTimer);
+  slideTimer = setInterval(() => show((current + 1) % SHOWCASE.length), 4500);
+}
+const media = document.querySelector('[data-hero-media]');
+media.addEventListener('pointerenter', () => clearInterval(slideTimer));
+media.addEventListener('pointerleave', restart);
+
+/* mouse-move parallax: the photo drifts and tilts slightly toward the cursor */
+const photo = document.querySelector('[data-hero-photo]');
+media.addEventListener('pointermove', (e) => {
+  const r = media.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  const y = (e.clientY - r.top) / r.height - 0.5;
+  photo.style.setProperty('--mx', x.toFixed(3));
+  photo.style.setProperty('--my', y.toFixed(3));
+});
+media.addEventListener('pointerleave', () => {
+  photo.style.setProperty('--mx', 0);
+  photo.style.setProperty('--my', 0);
+});
+
 function show(i) {
+  current = i;
   const pr = getProduct(SHOWCASE[i]);
+  dots.querySelectorAll('.hero__dot').forEach((d, k) => d.classList.toggle('is-on', k === i));
   tablist.querySelectorAll('.hero__tab').forEach((b, k) => {
     b.classList.toggle('is-on', k === i);
     b.setAttribute('aria-selected', k === i ? 'true' : 'false');
@@ -39,7 +78,10 @@ function show(i) {
 show(0);
 tablist.addEventListener('click', (e) => {
   const b = e.target.closest('[data-hero-i]');
-  if (b) show(+b.dataset.heroI);
+  if (b) {
+    show(+b.dataset.heroI);
+    restart();
+  }
 });
 
 /* ------------------------------------------------------------------ */
