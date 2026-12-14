@@ -259,7 +259,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .wrap { max-width: var(--max); margin: 0 auto; }
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: clamp(30px, 4vw, 54px); flex-wrap: wrap; }
 .section-head__text { font-family: var(--editorial); font-size: 1rem; font-weight: 300; color: var(--muted); max-width: 48ch; line-height: 1.65; }
-.section--surface { background: var(--surface); border-block: 1px solid var(--hair-ivory); }
+.section--surface { background: #111111; border-block: 1px solid rgba(212, 175, 55, 0.16); }
 .link-arrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-bright); display: inline-flex; gap: 10px; align-items: center; }
 .link-arrow:hover { color: var(--ivory); }
 
