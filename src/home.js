@@ -14,13 +14,7 @@ document.querySelectorAll('[data-count-products]').forEach((el) => (el.textConte
 /* ------------------------------------------------------------------ */
 const SHOWCASE = ['afnan-9pm', 'louis-vuitton-imagination', 'lattafa-khamrah', 'carolina-herrera-212-men', 'armaf-club-de-nuit-intense-man'];
 const heroImgs = [document.querySelector('[data-hero-img]'), document.querySelector('[data-hero-img2]')];
-const tablist = document.querySelector('[data-hero-switch]');
-const tabline = document.querySelector('[data-hero-caption]');
 let flip = 0;
-tablist.innerHTML = SHOWCASE.map((id, i) => {
-  const pr = getProduct(id);
-  return `<button type="button" class="hero__tab ${i === 0 ? 'is-on' : ''}" role="tab" aria-selected="${i === 0}" data-hero-i="${i}">${pr.brand} ${pr.name}</button>`;
-}).join('');
 
 const dots = document.querySelector('[data-hero-dots]');
 dots.innerHTML = SHOWCASE.map((id, i) => `<button type="button" class="hero__dot ${i === 0 ? 'is-on' : ''}" data-hero-i="${i}" aria-label="Show ${getProduct(id).name}"></button>`).join('');
@@ -63,26 +57,14 @@ function show(i) {
   current = i;
   const pr = getProduct(SHOWCASE[i]);
   dots.querySelectorAll('.hero__dot').forEach((d, k) => d.classList.toggle('is-on', k === i));
-  tablist.querySelectorAll('.hero__tab').forEach((b, k) => {
-    b.classList.toggle('is-on', k === i);
-    b.setAttribute('aria-selected', k === i ? 'true' : 'false');
-  });
   const showEl = heroImgs[(flip = (flip + 1) % 2)];
   const hideEl = heroImgs[(flip + 1) % 2];
   showEl.src = `${import.meta.env.BASE_URL}images/hero/${pr.id}.webp`;
   showEl.alt = pr.title;
   showEl.classList.add('is-on');
   hideEl.classList.remove('is-on');
-  tabline.innerHTML = `<span class="hero__tabline-name">${pr.title}</span><span class="hero__tabline-meta">${pr.family} · ${pr.concentration} · decants from <strong>${formatBDT(minPrice(pr))}</strong></span><a href="product.html?p=${pr.id}">View ${pr.name} <span class="arrow">→</span></a>`;
 }
 show(0);
-tablist.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-hero-i]');
-  if (b) {
-    show(+b.dataset.heroI);
-    restart();
-  }
-});
 
 /* ------------------------------------------------------------------ */
 /*  Shop by brand: brand logos                                        */
