@@ -98,6 +98,15 @@ const REVIEWS = [
   { stars: 5, text: '“The 5 ml of Sauvage arrived in two days with the batch code on the label. Smells exactly like my friend\u2019s full bottle.”', name: 'Mehedi Hasan', city: 'Chattogram' },
   { stars: 5, text: '“Four decants so far and every single one was filled the same day I ordered. That kind of care is rare in Bangladesh.”', name: 'Sadia Akter', city: 'Dhaka' },
   { stars: 5, text: '“Yara Moi lasted through an entire wedding night. I\u2019ve already ordered the 30 ml.”', name: 'Farhana Rahman', city: 'Khulna' },
+  { stars: 5, text: '“Club de Nuit fills the room the moment I walk in. Two sprays is genuinely enough — the decant will last me months.”', name: 'Arif Chowdhury', city: 'Dhaka' },
+  { stars: 4, text: '“Hawas in this heat is a lifesaver. Fresh in the morning, still noticeable by evening. COD made it easy to try.”', name: 'Tanisha Sultana', city: 'Narayanganj' },
+  { stars: 5, text: '“Imagination was the one I could never justify buying. The 10 ml decant smells identical to a friend\u2019s full bottle. Zero regrets.”', name: 'Rashed Karim', city: 'Gulshan, Dhaka' },
+  { stars: 5, text: '“Cool Water arrived in Rajshahi in three days, packed carefully with the batch number printed on the label. Very professional.”', name: 'Sabbir Hossain', city: 'Rajshahi' },
+  { stars: 4, text: '“Asad is my everyday winter scent now. Smooth, not too loud, and the atomizer sprays a fine, even mist.”', name: 'Nabila Afrin', city: 'Cumilla' },
+  { stars: 5, text: '“Shuhrah for my brother\u2019s wedding — the oud and leather lasted until the reception ended. Everyone asked what it was.”', name: 'Imran Malik', city: 'Sylhet' },
+  { stars: 5, text: '“Tried Voyage as a 5 ml before committing. Loved it, came back for the 15 ml a week later. This is how I\u2019ll buy perfume from now on.”', name: 'Priyanka Das', city: 'Chattogram' },
+  { stars: 4, text: '“CK Be is my office scent — clean and unisex. The decant arrived half the price of a bottle elsewhere.”', name: 'Shakib Reza', city: 'Barishal' },
+  { stars: 5, text: '“Club de Nuit Woman smells like a much more expensive rose. My mother took my 10 ml, so I\u2019m ordering two this time.”', name: 'Mim Akter', city: 'Uttara, Dhaka' },
 ];
 const ttrack = document.querySelector('[data-ttrack]');
 const tdots = document.querySelector('[data-tdots]');
