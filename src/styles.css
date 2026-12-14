@@ -395,7 +395,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .tcarousel::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; background: radial-gradient(360px circle at var(--px, 50%) var(--py, 50%), rgba(212, 175, 55, 0.13), transparent 65%); }
 .tcarousel.is-hover::before { opacity: 1; }
 .ttrack { position: relative; z-index: 1; display: flex; gap: 20px; transition: transform 0.6s var(--ease); }
-.tslide { flex: 0 0 calc((100% - 40px) / 3); margin: 0; padding: 28px 26px; border: 1px solid var(--hair-ivory); background: #ffffff; display: flex; flex-direction: column; text-align: left; transform: rotateY(calc(var(--tx, 0) * 3deg)) rotateX(calc(var(--ty, 0) * -2deg)); transition: transform 0.5s var(--ease), border-color 0.4s; will-change: transform; }
+.tslide { flex: 0 0 calc((100% - 60px) / 4); margin: 0; padding: 28px 26px; border: 1px solid var(--hair-ivory); background: #ffffff; display: flex; flex-direction: column; text-align: left; transform: rotateY(calc(var(--tx, 0) * 3deg)) rotateX(calc(var(--ty, 0) * -2deg)); transition: transform 0.5s var(--ease), border-color 0.4s; will-change: transform; }
 .tslide:hover { border-color: var(--hair); }
 .tslide .stars { font-size: 12px; gap: 3px; }
 .tslide blockquote { font-family: var(--editorial); font-weight: 300; font-style: italic; font-size: 1.08rem; line-height: 1.55; margin: 18px 0 22px; color: var(--ivory); }

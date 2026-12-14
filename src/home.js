@@ -85,7 +85,7 @@ ttrack.innerHTML = REVIEWS.map(
   (r) => `<figure class="tslide"><div class="stars">${[1, 2, 3, 4, 5].map((i) => `<span class="star ${i <= r.stars ? 'is-on' : ''}">★</span>`).join('')}</div><blockquote>${r.text}</blockquote><figcaption><strong>${r.name}</strong><span>${r.city}</span></figcaption></figure>`,
 ).join('');
 /* three cards are visible at once (one on phones); the track moves a single card per step */
-const visibleCount = () => (window.innerWidth <= 720 ? 1 : window.innerWidth <= 1024 ? 2 : 3);
+const visibleCount = () => (window.innerWidth <= 720 ? 1 : window.innerWidth <= 1024 ? 2 : 4);
 const positions = () => Math.max(1, REVIEWS.length - visibleCount() + 1);
 function renderDots() {
   tdots.innerHTML = Array.from({ length: positions() }, (_, i) => `<button type="button" class="tdot ${i === 0 ? 'is-on' : ''}" data-ti="${i}" aria-label="Go to review ${i + 1}"></button>`).join('');
@@ -100,10 +100,10 @@ function tShow(i) {
   tdots.querySelectorAll('.tdot').forEach((d, k) => d.classList.toggle('is-on', k === ti));
 }
 renderDots();
-let tTimer = setInterval(() => tShow(ti + 1), 1500);
+let tTimer = setInterval(() => tShow(ti + 1), 2000);
 const tRestart = () => {
   clearInterval(tTimer);
-  tTimer = setInterval(() => tShow(ti + 1), 1500);
+  tTimer = setInterval(() => tShow(ti + 1), 2000);
 };
 document.querySelector('[data-tprev]').addEventListener('click', () => { tShow(ti - 1); tRestart(); });
 document.querySelector('[data-tnext]').addEventListener('click', () => { tShow(ti + 1); tRestart(); });
