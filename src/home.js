@@ -26,15 +26,21 @@ function hShow(i) {
 hShow(0);
 /* mouse parallax: nearer sprites drift more */
 const heroInner = document.querySelector('.hero__inner');
+/* the parallax eases toward the pointer instead of jumping to it */
+const par = { tx: 0, ty: 0, x: 0, y: 0 };
 heroInner.addEventListener('pointermove', (e) => {
   const r = heroInner.getBoundingClientRect();
-  heroInner.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-  heroInner.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+  par.tx = (e.clientX - r.left) / r.width - 0.5;
+  par.ty = (e.clientY - r.top) / r.height - 0.5;
 });
-heroInner.addEventListener('pointerleave', () => {
-  heroInner.style.setProperty('--mx', 0);
-  heroInner.style.setProperty('--my', 0);
-});
+heroInner.addEventListener('pointerleave', () => { par.tx = 0; par.ty = 0; });
+(function parallaxLoop() {
+  par.x += (par.tx - par.x) * 0.06;
+  par.y += (par.ty - par.y) * 0.06;
+  heroInner.style.setProperty('--mx', par.x.toFixed(4));
+  heroInner.style.setProperty('--my', par.y.toFixed(4));
+  requestAnimationFrame(parallaxLoop);
+})();
 let hTimer = setInterval(() => hShow(hi + 1), 2000);
 const hRestart = () => { clearInterval(hTimer); hTimer = setInterval(() => hShow(hi + 1), 2000); };
 document.querySelector('[data-hero-prev]').addEventListener('click', () => { hShow(hi - 1); hRestart(); });
