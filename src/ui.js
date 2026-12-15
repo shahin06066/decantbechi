@@ -20,10 +20,26 @@ export function mountHeader() {
   const brandList = brands.filter((b) => b !== 'All brands');
   const link = (base, key, value) => `${base}?${key}=${encodeURIComponent(value)}`;
   mount.innerHTML = `
-    <div class="topbar">Free delivery over ${formatBDT(FREE_SHIPPING_THRESHOLD)} · Cash on delivery in all 64 districts</div>
+    <div class="topbar">
+      <div class="topbar__inner">
+        <div class="topbar__info">
+          <a href="tel:+8801700000000"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+880 1700-000000</a>
+          <a href="mailto:hello@decantbechi.com"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>hello@decantbechi.com</a>
+          <span class="topbar__addr"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Banani, Dhaka 1213</span>
+        </div>
+        <div class="topbar__links">
+          <a href="contact.html">Track order</a>
+          <a href="contact.html">Help</a>
+          <a href="about.html">Our story</a>
+          <span class="topbar__sep"></span>
+          <span class="topbar__free">Free delivery over ${formatBDT(FREE_SHIPPING_THRESHOLD)}</span>
+        </div>
+      </div>
+    </div>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="Decantbechi home"><img class="brand__mark" src="${import.meta.env.BASE_URL}images/brand/logo-mark.png" alt="" width="300" height="170" decoding="async" /><span>Decantbechi</span></a>
       <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
         <div class="nav__item"><a href="shop.html">Shop</a>
           <div class="dropdown">
             <a class="dropdown__all" href="shop.html">All fragrances</a>
@@ -36,7 +52,8 @@ export function mountHeader() {
             ${brandList.map((b) => `<a href="${link('shop.html', 'brand', b)}">${b}</a>`).join('')}
           </div>
         </div>
-        <a href="index.html#decant">How it works</a>
+        <a href="${link('shop.html', 'gender', 'Men')}">Men</a>
+        <a href="${link('shop.html', 'gender', 'Women')}">Women</a>
         <a href="contact.html">Contact us</a>
       </nav>
       <div class="header-tools">
@@ -47,13 +64,12 @@ export function mountHeader() {
     </header>
     <div class="mobile-menu" aria-hidden="true">
       <nav>
-        <a href="shop.html"><em>01</em>Shop</a>
-        <a href="${link('shop.html', 'gender', 'Men')}"><em>02</em>Men</a>
-        <a href="${link('shop.html', 'gender', 'Women')}"><em>03</em>Women</a>
-        <a href="${link('shop.html', 'gender', 'Unisex')}"><em>04</em>Unisex</a>
-        <a href="index.html#decant"><em>05</em>How it works</a>
+        <a href="index.html"><em>01</em>Home</a>
+        <a href="shop.html"><em>02</em>Shop</a>
+        <a href="${link('shop.html', 'brand', brandList[0])}"><em>03</em>Brands</a>
+        <a href="${link('shop.html', 'gender', 'Men')}"><em>04</em>Men</a>
+        <a href="${link('shop.html', 'gender', 'Women')}"><em>05</em>Women</a>
         <a href="contact.html"><em>06</em>Contact us</a>
-        <a href="about.html"><em>07</em>Our Story</a>
       </nav>
       <div class="mobile-menu__brands">${brandList.map((b) => `<a href="${link('shop.html', 'brand', b)}">${b}</a>`).join('')}</div>
       <p class="mobile-menu__foot">Dhaka, Bangladesh · Cash on delivery nationwide</p>
