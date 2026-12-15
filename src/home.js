@@ -53,8 +53,8 @@ heroFloats.forEach((f, i) => {
   });
 });
 (function parallaxLoop() {
-  par.x += (par.tx - par.x) * 0.06;
-  par.y += (par.ty - par.y) * 0.06;
+  par.x += (par.tx - par.x) * 0.09;
+  par.y += (par.ty - par.y) * 0.09;
   heroInner.style.setProperty('--mx', par.x.toFixed(4));
   heroInner.style.setProperty('--my', par.y.toFixed(4));
   for (const st of floatState) {
