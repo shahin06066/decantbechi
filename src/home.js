@@ -76,7 +76,8 @@ heroDots.addEventListener('click', (e) => { const d = e.target.closest('[data-hi
 /* ------------------------------------------------------------------ */
 /*  Best sellers: four featured scents                                */
 /* ------------------------------------------------------------------ */
-const best = [...products].sort((a, b) => b.reviews - a.reviews).slice(0, 4);
+const FEATURED = ['dior-sauvage', 'armaf-club-de-nuit-intense-man', 'lattafa-khamrah', 'creed-aventus', 'armani-stronger-with-you-intensely', 'hugo-boss-bottled-absolute', 'junaid-perfumes-sanaya', 'rasasi-hawas'];
+const best = FEATURED.map((id) => getProduct(id)).filter(Boolean);
 mountGrid(document.querySelector('[data-featured]'), best);
 observeReveals();
 document.querySelectorAll('[data-count-products]').forEach((el) => (el.textContent = products.length));

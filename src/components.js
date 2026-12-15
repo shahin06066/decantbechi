@@ -167,6 +167,7 @@ export function productCard(p, { index = 0 } = {}) {
   <a class="pcard__stage" href="product.html?p=${p.id}" aria-label="${p.title} decant">
     ${productVisual(p)}
     ${p.badge ? `<span class="pcard__badge">${p.badge}</span>` : ''}
+    <span class="pcard__view">View decant <i>→</i></span>
   </a>
   <div class="pcard__meta">
     <div class="pcard__top">
@@ -180,7 +181,7 @@ export function productCard(p, { index = 0 } = {}) {
       <span class="pcard__price">5 ml · ${formatBDT(p.prices[5])}<small>also 10, 15, 30 ml</small></span>
     </div>
   </div>
-  <a class="btn btn--ghost btn--sm pcard__choose" href="product.html?p=${p.id}">Choose size</a>
+  <a class="pcard__choose" href="product.html?p=${p.id}"><span>Choose size</span><i class="pcard__choose-arrow">→</i></a>
 </article>`;
 }
 export function mountGrid(el, list) {
