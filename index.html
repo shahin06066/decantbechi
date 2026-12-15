@@ -9,10 +9,10 @@
   <link rel="icon" type="image/png" href="/decantbechi/images/brand/logo-mark.png" />
   <link rel="preload" href="/decantbechi/fonts/manrope-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/decantbechi/fonts/cormorant-garamond-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <script type="module" crossorigin src="/decantbechi/assets/index-CYx8WblV.js"></script>
-  <link rel="modulepreload" crossorigin href="/decantbechi/assets/ui-C6APkt4c.js">
-  <link rel="modulepreload" crossorigin href="/decantbechi/assets/components-DgpaEdFu.js">
-  <link rel="stylesheet" crossorigin href="/decantbechi/assets/ui-BbwdfFRC.css">
+  <script type="module" crossorigin src="/decantbechi/assets/index-BdjGtin5.js"></script>
+  <link rel="modulepreload" crossorigin href="/decantbechi/assets/ui-CEkIRdYZ.js">
+  <link rel="modulepreload" crossorigin href="/decantbechi/assets/components-muVxFPAr.js">
+  <link rel="stylesheet" crossorigin href="/decantbechi/assets/ui-Bk2l62kL.css">
 </head>
 <body class="home">
 
@@ -22,8 +22,15 @@
     <!-- Opening scene: the decant in front, the original bottle behind -->
     <section class="hero" aria-label="Decantbechi — decants of authentic fragrances">
       <div class="hero__inner">
-        <img class="hero__img" src="/decantbechi/images/hero-decant.webp" alt="A labelled Decantbechi 10 ml atomizer in front of the original Dior Sauvage bottle" fetchpriority="high" decoding="async" />
-        <span class="hero__sweep" aria-hidden="true"></span>
+        <div class="hero__slides" data-hero-slides>
+          <img class="hero__slide is-on" src="/decantbechi/images/banner-sauvage.webp" alt="Bergamot, pepper and lavender — the notes of Dior Sauvage" fetchpriority="high" decoding="async" />
+          <img class="hero__slide" src="/decantbechi/images/banner-9pm.webp" alt="Apple, cinnamon and vanilla — the notes of Afnan 9 PM" loading="eager" decoding="async" />
+          <img class="hero__slide" src="/decantbechi/images/banner-khamrah.webp" alt="Cinnamon, dates and praline — the notes of Lattafa Khamrah" loading="eager" decoding="async" />
+          <img class="hero__slide" src="/decantbechi/images/hero/louis-vuitton-imagination.webp" alt="Orange, ginger and black tea — the notes of Louis Vuitton Imagination" loading="eager" decoding="async" />
+        </div>
+        <button type="button" class="hero__arrow hero__arrow--prev" data-hero-prev aria-label="Previous picture">←</button>
+        <button type="button" class="hero__arrow hero__arrow--next" data-hero-next aria-label="Next picture">→</button>
+        <div class="hero__dots" data-hero-dots></div>
         <div class="hero__copy">
           <p class="eyebrow"><span class="eyebrow__line"></span>Designer and Middle Eastern fragrances</p>
           <h1 class="display hero__title">Find your scent, <em>one decant at a time.</em></h1>
