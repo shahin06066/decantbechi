@@ -779,3 +779,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .compare > div { border-radius: 25px; }
 @media (max-width: 1024px) { .abhero { grid-template-columns: 1fr; } .abhero__media { order: -1; } .process { grid-template-columns: 1fr 1fr; } .stats { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 720px) { .process { grid-template-columns: 1fr; } }
+
+.split--story { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+.split--story .split__media { aspect-ratio: 4 / 3; border-radius: 25px; align-self: center; max-width: 520px; justify-self: end; }
+@media (max-width: 1024px) { .split--story { grid-template-columns: 1fr; } .split--story .split__media { max-width: none; width: 100%; justify-self: stretch; } }
