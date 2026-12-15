@@ -321,27 +321,47 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .pcard__choose:hover .pcard__choose-arrow { transform: translateX(4px); }
 .pcard:has(.pcard__choose:hover) { transform: translateY(-6px); }
 
-/* ---------- shelf: the most-wanted bottles standing on a stone slab ---------- */
-/* the packshots are multiplied onto the ivory, so their white backgrounds vanish; keep transforms and opacity off the blended elements' ancestors */
-.section--shelf { max-width: none; padding-left: 0; padding-right: 0; }
-.shelf-head { padding: 0 var(--gutter); }
-.shelf { --slab: clamp(112px, 14vw, 200px); --lip: clamp(26px, 2.8vw, 40px); position: relative; margin-top: clamp(6px, 1.6vw, 22px); overflow: hidden; --px: 0; }
-.shelf__track { display: flex; align-items: flex-end; gap: clamp(4px, 1.4vw, 22px); height: calc(clamp(220px, 24vw, 340px) + var(--slab) - var(--lip)); padding: 30px var(--gutter) calc(var(--slab) - var(--lip)); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none; }
-.shelf__track::-webkit-scrollbar { display: none; }
-.shelf__item { position: relative; flex: none; height: 100%; display: flex; align-items: flex-end; justify-content: center; scroll-snap-align: center; }
-.shelf__item:first-child { margin-left: auto; }
-.shelf__item:last-child { margin-right: auto; }
-.shelf__bottle { display: block; height: 100%; width: auto; max-width: min(260px, 62vw); object-fit: contain; mix-blend-mode: multiply; opacity: 0; transform: translateY(calc(var(--b, 5.4%) + 10%)) translateX(calc(var(--px) * 10px)); transition: transform 0.7s var(--ease); }
-.shelf.in .shelf__bottle { animation: shelfRise 0.9s var(--ease) forwards; animation-delay: calc(var(--i) * 80ms); }
-.shelf__item:hover .shelf__bottle, .shelf__item:focus-visible .shelf__bottle { transform: translateY(calc(var(--b, 5.4%) - 2.5%)) translateX(calc(var(--px) * 10px)) scale(1.04); }
-@keyframes shelfRise { from { opacity: 0; transform: translateY(calc(var(--b, 5.4%) + 10%)) translateX(calc(var(--px) * 10px)); } to { opacity: 1; transform: translateY(var(--b, 5.4%)) translateX(calc(var(--px) * 10px)); } }
-.shelf__stone { position: absolute; left: 0; right: 0; bottom: 0; height: var(--slab); background: url(/images/shelf-stone.webp) center bottom / 100% 100% no-repeat; mix-blend-mode: multiply; pointer-events: none; transform: translateX(calc(var(--px) * -6px)); transition: transform 0.9s var(--ease); }
-.shelf__arrow { position: absolute; top: calc(50% - var(--slab) / 2); translate: 0 -50%; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--hair); background: var(--surface); color: var(--ink); font-size: 16px; display: grid; place-items: center; cursor: pointer; z-index: 3; box-shadow: 0 10px 24px -14px rgba(7, 30, 25, 0.4); transition: background 0.3s, color 0.3s, opacity 0.3s; }
-.shelf__arrow:hover { background: var(--wine); color: var(--cream); }
-.shelf__arrow--prev { left: calc(var(--gutter) - 12px); }
-.shelf__arrow--next { right: calc(var(--gutter) - 12px); }
-.shelf__arrow[disabled] { opacity: 0; pointer-events: none; }
-@media (max-width: 720px) { .shelf__arrow { display: none; } }
+/* ---------- showcase: the most-wanted bottles in focus, coverflow style ---------- */
+/* uses transparent cut-outs of the packshots (images/showcase), so neighbours can blur and layer freely behind the focused bottle */
+.section--showcase { max-width: none; padding-left: 0; padding-right: 0; }
+.showcase-head { padding: 0 var(--gutter); }
+.showcase { --step: clamp(160px, 22vw, 330px); position: relative; margin-top: clamp(8px, 1.6vw, 24px); --mx: 0; }
+.showcase__stage { position: relative; height: clamp(400px, 46vw, 660px); }
+/* the floor: a hairline with a soft sheen beneath it */
+.showcase__stage::before { content: ''; position: absolute; left: 10%; right: 10%; bottom: 15%; height: 1px; background: linear-gradient(90deg, transparent, rgba(11, 46, 40, 0.22) 25%, rgba(11, 46, 40, 0.22) 75%, transparent); }
+.showcase__stage::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: 0; height: 15%; background: radial-gradient(ellipse at 50% 0%, rgba(11, 46, 40, 0.1), transparent 70%); pointer-events: none; }
+.showcase__item { position: absolute; bottom: 15%; left: calc(50% + var(--p) * var(--step) + var(--mx, 0) * 18px - var(--step) / 2); width: var(--step); height: 85%; z-index: var(--z, 1); pointer-events: none; }
+.showcase__item[data-state="active"] { --s: 1; --o: 1; --blur: 0px; --z: 5; pointer-events: auto; cursor: pointer; }
+.showcase__item[data-state="near"] { --s: 0.6; --o: 0.92; --blur: 5px; --z: 3; pointer-events: auto; cursor: pointer; }
+.showcase__item[data-state="far"] { --s: 0.46; --o: 0.55; --blur: 10px; --z: 2; }
+.showcase__item[data-state="off"] { --s: 0.4; --o: 0; --blur: 14px; --z: 1; }
+/* the contact shadow under each bottle, on the same floor line as its base */
+.showcase__item::before { content: ''; position: absolute; left: 50%; bottom: calc(var(--b, 5%) * -1); width: 62%; height: 4.5%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(11, 46, 40, 0.32), rgba(11, 46, 40, 0) 70%); translate: -50% 50%; scale: var(--s, 1); opacity: calc(var(--o, 1) * 0.9); filter: blur(var(--blur, 0px)); transition: translate 0.8s var(--ease), scale 0.8s var(--ease), opacity 0.6s ease, filter 0.8s var(--ease); pointer-events: none; }
+.showcase__item img { position: absolute; left: 50%; bottom: 0; display: block; height: 100%; width: auto; max-width: none; pointer-events: none; transform-origin: 50% 100%; transform: translateX(calc(-50% + var(--mx, 0) * 10px)) translateY(var(--b, 5%)) scale(var(--s, 1)); opacity: var(--o, 1); filter: blur(var(--blur, 0px)) drop-shadow(0 18px 18px rgba(7, 30, 25, 0.12)); transition: transform 0.8s var(--ease), opacity 0.6s ease, filter 0.8s var(--ease); -webkit-box-reflect: below -6px linear-gradient(transparent 60%, rgba(0, 0, 0, 0.2)); }
+.showcase:not(.in) .showcase__item img { opacity: 0; transform: translateX(-50%) translateY(calc(var(--b, 5%) + 12%)) scale(0.86); }
+.showcase__item[data-state="active"]:hover img { transform: translateX(calc(-50% + var(--mx, 0) * 10px)) translateY(calc(var(--b, 5%) - 1.5%)) scale(1.02); }
+.showcase__caption { min-height: 78px; margin-top: 4px; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; opacity: 0; transition: opacity 0.35s ease; }
+.showcase__caption.is-in { opacity: 1; }
+.showcase__caption strong { font-family: var(--display); font-size: clamp(1.7rem, 2.4vw, 2.5rem); font-weight: 500; line-height: 1; color: var(--ink); }
+.showcase__caption span, .showcase__caption em { font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); font-style: normal; }
+.showcase__caption em::before { content: '· '; }
+.showcase__dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.showcase__dot { width: 18px; height: 2px; padding: 0; border: 0; background: rgba(11, 46, 40, 0.2); cursor: pointer; transition: background 0.3s, width 0.3s; }
+.showcase__dot.is-on { background: var(--wine); width: 34px; }
+.showcase__arrow { position: absolute; top: 40%; translate: 0 -50%; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--hair); background: var(--surface); color: var(--ink); font-size: 16px; display: grid; place-items: center; cursor: pointer; z-index: 6; box-shadow: 0 10px 24px -14px rgba(7, 30, 25, 0.4); transition: background 0.3s, color 0.3s; }
+.showcase__arrow:hover { background: var(--wine); color: var(--cream); }
+.showcase__arrow--prev { left: calc(var(--gutter) - 12px); }
+.showcase__arrow--next { right: calc(var(--gutter) - 12px); }
+@media (max-width: 720px) {
+  .showcase { --step: 38vw; }
+  .showcase__stage { height: 400px; }
+  .showcase__arrow { top: auto; bottom: 130px; translate: none; width: 40px; height: 40px; }
+  .showcase__arrow--prev { left: 6px; }
+  .showcase__arrow--next { right: 6px; }
+  .showcase__caption { min-height: 66px; }
+  .showcase__caption em { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .showcase__item img, .showcase__item::before { transition: none; } }
 
 /* ---------- decant beside the original ---------- */
 .decant { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 4vw, 64px); align-items: center; }

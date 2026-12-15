@@ -103,45 +103,63 @@ sizeSelect.addEventListener('change', renderSizes);
 renderSizes();
 
 /* ------------------------------------------------------------------ */
-/*  The shelf — most-wanted bottles standing on stone                  */
+/*  Showcase — the most-wanted bottles in focus, coverflow style        */
 /* ------------------------------------------------------------------ */
-/* the named best-sellers lead; every fragrance in the catalogue then takes its place on the shelf */
-const SHELF_LEAD = ['armani-stronger-with-you-intensely', 'carolina-herrera-212-men', 'armaf-club-de-nuit-intense-man', 'azzaro-the-most-wanted', 'afnan-9pm', 'lattafa-khamrah', 'creed-aventus', 'dior-sauvage'];
-const SHELF = [...new Set([...SHELF_LEAD, ...products.map((p) => p.id)])];
-/* white space below the bottle in each 900px packshot, in % of its height — box-and-bottle shots sit higher, so each is lowered onto the stone by this amount */
+const SHOWCASE = ['armani-stronger-with-you-intensely', 'carolina-herrera-212-men', 'armaf-club-de-nuit-intense-man', 'azzaro-the-most-wanted', 'afnan-9pm', 'lattafa-khamrah', 'creed-aventus', 'dior-sauvage'];
+/* white space below the bottle in each 900px packshot, in % of its height — box-and-bottle shots sit higher, so each is lowered onto the floor by this amount */
 const PACKSHOT_BASE = { 'armaf-club-de-nuit-intense-man': 9, 'azzaro-the-most-wanted': 9.2, 'carolina-herrera-very-good-girl': 7.3, 'chanel-no-5': 9.3, 'creed-aventus': 6.4, 'jean-paul-gaultier-le-male-elixir': 6.7, 'lattafa-asad': 7.2, 'lattafa-yara': 6, 'hugo-boss-bottled-absolute': 6.7, 'versace-eros-edp': 20.5, 'ysl-myslf-labsolu': 4.9 };
-const shelf = document.querySelector('[data-shelf]');
-const shelfTrack = document.querySelector('[data-shelf-track]');
-shelfTrack.innerHTML = SHELF
-  .map((id) => getProduct(id))
-  .filter(Boolean)
-  .map(
-    (p, i) => `<a class="shelf__item" href="product.html?p=${p.id}" style="--i:${i}; --b:${(PACKSHOT_BASE[p.id] || 4.4) + 1}%" aria-label="${p.title} decant, from ${formatBDT(minPrice(p))}">
-      <img class="shelf__bottle" src="${p.image}" alt="" loading="lazy" decoding="async" />
-    </a>`,
-  )
+const showcase = document.querySelector('[data-showcase]');
+const stage = document.querySelector('[data-stage]');
+const caption = document.querySelector('[data-caption]');
+const dots = document.querySelector('[data-dots]');
+const scItems = SHOWCASE.map((id) => getProduct(id)).filter(Boolean);
+const scN = scItems.length;
+let scActive = 0;
+let scTimer = null;
+
+stage.innerHTML = scItems
+  .map((p, i) => `<a class="showcase__item" href="product.html?p=${p.id}" data-i="${i}" style="--b:${(PACKSHOT_BASE[p.id] || 4.4) + 1}%" aria-label="${p.title} decant, from ${formatBDT(minPrice(p))}"><img src="${import.meta.env.BASE_URL}images/showcase/${p.id}.webp" alt="" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async" /></a>`)
   .join('');
+dots.innerHTML = scItems.map((p, i) => `<button type="button" class="showcase__dot" data-go="${i}" aria-label="Show ${p.brand} ${p.name}"></button>`).join('');
+const scEls = [...stage.querySelectorAll('.showcase__item')];
+const scDotEls = [...dots.querySelectorAll('.showcase__dot')];
 
-/* bottles rise into place when the shelf scrolls into view */
-new IntersectionObserver((entries, obs) => entries.forEach((e) => { if (e.isIntersecting) { shelf.classList.add('in'); obs.disconnect(); } }), { threshold: 0.25 }).observe(shelf);
-
-/* a little depth on hover: the bottles follow the cursor, the stone lags behind */
-if (matchMedia('(hover: hover)').matches) {
-  shelf.addEventListener('pointermove', (e) => { const r = shelf.getBoundingClientRect(); shelf.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5) * 2); });
-  shelf.addEventListener('pointerleave', () => shelf.style.setProperty('--px', 0));
+function scLayout() {
+  scEls.forEach((el) => {
+    let d = (+el.dataset.i - scActive) % scN;
+    if (d > scN / 2) d -= scN;
+    if (d < -scN / 2) d += scN;
+    el.style.setProperty('--p', d);
+    el.dataset.state = Math.abs(d) === 0 ? 'active' : Math.abs(d) === 1 ? 'near' : Math.abs(d) === 2 ? 'far' : 'off';
+    el.tabIndex = Math.abs(d) === 0 ? 0 : -1;
+  });
+  scDotEls.forEach((d, i) => d.classList.toggle('is-on', i === scActive));
+  const p = scItems[scActive];
+  caption.classList.remove('is-in');
+  setTimeout(() => { caption.innerHTML = `<strong>${p.brand} ${p.name}</strong><span>${p.concentration === 'EDP' ? 'Eau de Parfum' : p.concentration === 'EDT' ? 'Eau de Toilette' : p.concentration} · ${p.category}</span><em>from ${formatBDT(minPrice(p))}</em>`; caption.classList.add('is-in'); }, 180);
 }
+function scGo(delta) { scActive = (scActive + delta + scN) % scN; scLayout(); scRestart(); }
+function scRestart() { clearInterval(scTimer); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; scTimer = setInterval(() => { scActive = (scActive + 1) % scN; scLayout(); }, 4500); }
 
-const shelfPrev = document.querySelector('[data-shelf-prev]');
-const shelfNext = document.querySelector('[data-shelf-next]');
-const shelfStep = () => shelfTrack.clientWidth * 0.7;
-shelfPrev.addEventListener('click', () => shelfTrack.scrollBy({ left: -shelfStep(), behavior: 'smooth' }));
-shelfNext.addEventListener('click', () => shelfTrack.scrollBy({ left: shelfStep(), behavior: 'smooth' }));
-const shelfSync = () => { shelfPrev.disabled = shelfTrack.scrollLeft < 10; shelfNext.disabled = shelfTrack.scrollLeft > shelfTrack.scrollWidth - shelfTrack.clientWidth - 10; };
-shelfTrack.addEventListener('scroll', shelfSync, { passive: true });
-window.addEventListener('resize', shelfSync);
-/* the track only becomes scrollable once the bottles have loaded and taken up width */
-shelfTrack.querySelectorAll('img').forEach((im) => im.addEventListener('load', shelfSync));
-requestAnimationFrame(shelfSync);
+document.querySelector('[data-sc-prev]').addEventListener('click', () => scGo(-1));
+document.querySelector('[data-sc-next]').addEventListener('click', () => scGo(1));
+dots.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { scActive = +b.dataset.go; scLayout(); scRestart(); } });
+/* a side bottle comes into focus; the focused one opens its page */
+stage.addEventListener('click', (e) => { const a = e.target.closest('.showcase__item'); if (a && a.dataset.state !== 'active') { e.preventDefault(); scActive = +a.dataset.i; scLayout(); scRestart(); } });
+showcase.addEventListener('pointerenter', () => clearInterval(scTimer));
+showcase.addEventListener('pointerleave', scRestart);
+showcase.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); scGo(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); scGo(1); } });
+/* swipe */
+let scX = null;
+stage.addEventListener('pointerdown', (e) => { scX = e.clientX; });
+stage.addEventListener('pointerup', (e) => { if (scX === null) return; const dx = e.clientX - scX; scX = null; if (Math.abs(dx) > 40) scGo(dx < 0 ? 1 : -1); });
+/* a whisper of depth: the stage follows the cursor, the focused bottle a touch more than the rest */
+if (matchMedia('(hover: hover)').matches) {
+  showcase.addEventListener('pointermove', (e) => { const r = showcase.getBoundingClientRect(); stage.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); });
+  showcase.addEventListener('pointerleave', () => stage.style.setProperty('--mx', 0));
+}
+scLayout();
+new IntersectionObserver((entries, obs) => entries.forEach((en) => { if (en.isIntersecting) { showcase.classList.add('in'); scRestart(); obs.disconnect(); } }), { threshold: 0.3 }).observe(showcase);
 
 /* ------------------------------------------------------------------ */
 /*  Testimonial carousel                                              */
