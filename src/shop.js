@@ -3,8 +3,8 @@ import { initHeader, initChrome, observeReveals } from './ui.js';
 import { productCard, emptyState } from './components.js';
 import { products, categories, genders, brands, minPrice } from './data.js';
 
-initChrome();
 initHeader();
+initChrome();
 observeReveals();
 
 const params = new URLSearchParams(location.search);

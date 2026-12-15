@@ -3,8 +3,8 @@ import { initHeader, initChrome, observeReveals } from './ui.js';
 import { mountGrid } from './components.js';
 import { products, SIZES, SIZE_META, formatBDT, getProduct, minPrice } from './data.js';
 
-initChrome();
 initHeader();
+initChrome();
 observeReveals();
 /* live counts so the hero never goes stale when the catalogue changes */
 document.querySelectorAll('[data-count-products]').forEach((el) => (el.textContent = products.length));

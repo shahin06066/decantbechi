@@ -117,8 +117,18 @@ export function mountHeader() {
   });
   window.addEventListener('keydown', (e) => e.key === 'Escape' && closeSearch());
 
-  mount.querySelector('.menu-btn').addEventListener('click', () => document.body.classList.toggle('menu-open'));
-  mount.querySelectorAll('.mobile-menu a').forEach((a) => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+  const menuBtn = mount.querySelector('.menu-btn');
+  const mobileMenu = mount.querySelector('.mobile-menu');
+  const setMenu = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    mobileMenu.setAttribute('aria-hidden', String(!open));
+  };
+  menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  mobileMenu.addEventListener('click', (e) => { if (e.target === e.currentTarget) setMenu(false); });
+  window.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+  mount.querySelectorAll('.mobile-menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 }
 
 export function initHeader() {
@@ -280,7 +290,8 @@ export function mountCart() {
     if (e.target.closest('[data-remove]')) cart.remove(id, size);
   });
 
-  document.querySelectorAll('[data-cart-open]').forEach((b) => b.addEventListener('click', open));
+  /* delegated, so the bag button works even though the header mounts after this */
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-cart-open]')) open(); });
   window.addEventListener('keydown', (e) => e.key === 'Escape' && close());
   return { open, close };
 }

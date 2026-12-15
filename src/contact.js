@@ -1,8 +1,8 @@
 import './styles.css';
 import { initHeader, initChrome, observeReveals } from './ui.js';
 
-initChrome();
 initHeader();
+initChrome();
 observeReveals();
 
 const form = document.querySelector('[data-contact]');
