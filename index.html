@@ -9,10 +9,10 @@
   <link rel="icon" type="image/png" href="/decantbechi/images/brand/favicon.png" />
   <link rel="preload" href="/decantbechi/fonts/manrope-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/decantbechi/fonts/cormorant-garamond-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <script type="module" crossorigin src="/decantbechi/assets/index-BDBiAtys.js"></script>
-  <link rel="modulepreload" crossorigin href="/decantbechi/assets/ui-BP_50up7.js">
-  <link rel="modulepreload" crossorigin href="/decantbechi/assets/components-Kr5nBg3t.js">
-  <link rel="stylesheet" crossorigin href="/decantbechi/assets/ui-DzV49FNC.css">
+  <script type="module" crossorigin src="/decantbechi/assets/index-B0_An2xS.js"></script>
+  <link rel="modulepreload" crossorigin href="/decantbechi/assets/ui-DWLF7DxN.js">
+  <link rel="modulepreload" crossorigin href="/decantbechi/assets/components-Cb3Z18kI.js">
+  <link rel="stylesheet" crossorigin href="/decantbechi/assets/ui-F8aXS4Ix.css">
 </head>
 <body class="home">
 
@@ -67,7 +67,7 @@
             <p class="eyebrow"><span class="eyebrow__line"></span>Best sellers</p>
             <h2 class="display display--sm">What Dhaka <em>is wearing.</em></h2>
           </div>
-          <a class="link-arrow" href="shop.html">View all <span data-count-products>29</span> fragrances <span>→</span></a>
+          <a class="link-arrow" href="shop.html">View all <span data-count-products>30</span> fragrances <span>→</span></a>
         </div>
         <div class="grid grid--4" data-featured></div>
       </div>
@@ -93,16 +93,21 @@
     </section>
 
     <!-- Browse by scent family -->
-    <section class="section" id="families">
-      <div class="wrap">
+    <section class="section section--shelf" id="families">
+      <div class="wrap shelf-head">
         <div class="section-head" data-reveal>
           <div>
-            <p class="eyebrow"><span class="eyebrow__line"></span>Browse by scent family</p>
+            <p class="eyebrow"><span class="eyebrow__line"></span>Most wanted · from the shelf</p>
             <h2 class="display display--sm">What are you <em>in the mood for?</em></h2>
           </div>
           <a class="link-arrow" href="shop.html">Shop all fragrances <span>→</span></a>
         </div>
-        <div class="families" data-families></div>
+      </div>
+      <div class="shelf" data-shelf>
+        <div class="shelf__stone" aria-hidden="true"></div>
+        <div class="shelf__track" data-shelf-track></div>
+        <button type="button" class="shelf__arrow shelf__arrow--prev" data-shelf-prev aria-label="Scroll the shelf left">←</button>
+        <button type="button" class="shelf__arrow shelf__arrow--next" data-shelf-next aria-label="Scroll the shelf right">→</button>
       </div>
     </section>
 
