@@ -26,8 +26,6 @@ const hRestart = () => { clearInterval(hTimer); hTimer = setInterval(() => hShow
 document.querySelector('[data-hero-prev]').addEventListener('click', () => { hShow(hi - 1); hRestart(); });
 document.querySelector('[data-hero-next]').addEventListener('click', () => { hShow(hi + 1); hRestart(); });
 heroDots.addEventListener('click', (e) => { const d = e.target.closest('[data-hi]'); if (d) { hShow(+d.dataset.hi); hRestart(); } });
-document.querySelector('.hero__inner').addEventListener('pointerenter', () => clearInterval(hTimer));
-document.querySelector('.hero__inner').addEventListener('pointerleave', hRestart);
 
 /* ------------------------------------------------------------------ */
 /*  Best sellers: four featured scents                                */
