@@ -134,7 +134,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 /* ================================================================== */
 #site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 60; }
 .topbar { width: 100%; background: var(--wine-deep); border-bottom: 1px solid rgba(251, 243, 234, 0.12); color: rgba(251, 243, 234, 0.85); font-size: 11.5px; letter-spacing: 0.04em; }
-.topbar__inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); height: var(--topbar-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.topbar__inner { max-width: var(--max); margin: 0 auto; padding: 0 calc(var(--gutter) - 5px); height: var(--topbar-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .topbar__info, .topbar__links { display: flex; align-items: center; gap: 18px; }
 .topbar__info a, .topbar__links a { display: inline-flex; align-items: center; gap: 6px; color: rgba(251, 243, 234, 0.85); transition: color 0.3s; }
 .topbar__info a:hover, .topbar__links a:hover { color: var(--tan); }
@@ -147,7 +147,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .site-header {
   width: 100%;
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px;
-  height: var(--header-h); padding: 0 max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  height: var(--header-h); padding: 0 calc(max(var(--gutter), (100% - var(--max)) / 2 + var(--gutter)) - 5px);
   background: var(--wine); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(201, 158, 121, 0.45); color: var(--cream);
 }
