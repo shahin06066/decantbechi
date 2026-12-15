@@ -10,6 +10,26 @@ observeReveals();
 document.querySelectorAll('[data-count-products]').forEach((el) => (el.textContent = products.length));
 
 /* ------------------------------------------------------------------ */
+/*  Hero: four ingredient pictures                                      */
+/* ------------------------------------------------------------------ */
+const heroSlides = [...document.querySelectorAll('.hero__slide')];
+const heroDots = document.querySelector('[data-hero-dots]');
+heroDots.innerHTML = heroSlides.map((_, i) => `<button type="button" class="hero__dot ${i === 0 ? 'is-on' : ''}" data-hi="${i}" aria-label="Picture ${i + 1}"></button>`).join('');
+let hi = 0;
+function hShow(i) {
+  hi = ((i % heroSlides.length) + heroSlides.length) % heroSlides.length;
+  heroSlides.forEach((s, k) => s.classList.toggle('is-on', k === hi));
+  heroDots.querySelectorAll('.hero__dot').forEach((d, k) => d.classList.toggle('is-on', k === hi));
+}
+let hTimer = setInterval(() => hShow(hi + 1), 5000);
+const hRestart = () => { clearInterval(hTimer); hTimer = setInterval(() => hShow(hi + 1), 5000); };
+document.querySelector('[data-hero-prev]').addEventListener('click', () => { hShow(hi - 1); hRestart(); });
+document.querySelector('[data-hero-next]').addEventListener('click', () => { hShow(hi + 1); hRestart(); });
+heroDots.addEventListener('click', (e) => { const d = e.target.closest('[data-hi]'); if (d) { hShow(+d.dataset.hi); hRestart(); } });
+document.querySelector('.hero__inner').addEventListener('pointerenter', () => clearInterval(hTimer));
+document.querySelector('.hero__inner').addEventListener('pointerleave', hRestart);
+
+/* ------------------------------------------------------------------ */
 /*  Best sellers: four featured scents                                */
 /* ------------------------------------------------------------------ */
 const best = [...products].sort((a, b) => b.reviews - a.reviews).slice(0, 4);
