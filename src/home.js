@@ -16,11 +16,25 @@ const heroSlides = [...document.querySelectorAll('.hero__slide')];
 const heroDots = document.querySelector('[data-hero-dots]');
 heroDots.innerHTML = heroSlides.map((_, i) => `<button type="button" class="hero__dot ${i === 0 ? 'is-on' : ''}" data-hi="${i}" aria-label="Picture ${i + 1}"></button>`).join('');
 let hi = 0;
+const heroFloats = [...document.querySelectorAll('.hero__float .float')];
 function hShow(i) {
   hi = ((i % heroSlides.length) + heroSlides.length) % heroSlides.length;
   heroSlides.forEach((s, k) => s.classList.toggle('is-on', k === hi));
   heroDots.querySelectorAll('.hero__dot').forEach((d, k) => d.classList.toggle('is-on', k === hi));
+  heroFloats.forEach((f) => f.classList.toggle('is-on', f.dataset.slides.split(',').map(Number).includes(hi)));
 }
+hShow(0);
+/* mouse parallax: nearer sprites drift more */
+const heroInner = document.querySelector('.hero__inner');
+heroInner.addEventListener('pointermove', (e) => {
+  const r = heroInner.getBoundingClientRect();
+  heroInner.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+  heroInner.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+});
+heroInner.addEventListener('pointerleave', () => {
+  heroInner.style.setProperty('--mx', 0);
+  heroInner.style.setProperty('--my', 0);
+});
 let hTimer = setInterval(() => hShow(hi + 1), 2000);
 const hRestart = () => { clearInterval(hTimer); hTimer = setInterval(() => hShow(hi + 1), 2000); };
 document.querySelector('[data-hero-prev]').addEventListener('click', () => { hShow(hi - 1); hRestart(); });
