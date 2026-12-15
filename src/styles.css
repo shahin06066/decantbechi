@@ -331,20 +331,17 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .shelf__item { position: relative; flex: none; height: 100%; display: flex; align-items: flex-end; justify-content: center; scroll-snap-align: center; }
 .shelf__item:first-child { margin-left: auto; }
 .shelf__item:last-child { margin-right: auto; }
-.shelf__bottle { display: block; height: 100%; width: auto; max-width: min(260px, 62vw); object-fit: contain; mix-blend-mode: multiply; opacity: 0; transform: translateY(14%) translateX(calc(var(--px) * 10px)); transition: transform 0.7s var(--ease); }
+.shelf__bottle { display: block; height: 100%; width: auto; max-width: min(260px, 62vw); object-fit: contain; mix-blend-mode: multiply; opacity: 0; transform: translateY(calc(var(--b, 5.4%) + 10%)) translateX(calc(var(--px) * 10px)); transition: transform 0.7s var(--ease); }
 .shelf.in .shelf__bottle { animation: shelfRise 0.9s var(--ease) forwards; animation-delay: calc(var(--i) * 80ms); }
-.shelf__item:hover .shelf__bottle, .shelf__item:focus-visible .shelf__bottle { transform: translateY(4%) translateX(calc(var(--px) * 10px)) scale(1.04); }
-@keyframes shelfRise { from { opacity: 0; transform: translateY(14%) translateX(calc(var(--px) * 10px)); } to { opacity: 1; transform: translateY(4%) translateX(calc(var(--px) * 10px)); } }
-.shelf__plate { position: absolute; top: 100%; left: 50%; translate: -50% 0; margin-top: 26px; display: flex; flex-direction: column; gap: 3px; align-items: center; text-align: center; white-space: normal; width: max-content; max-width: clamp(140px, 16vw, 280px); line-height: 1.25; }
-.shelf__plate strong { font-family: var(--display); font-size: 15.5px; font-weight: 500; letter-spacing: 0.02em; color: var(--cream); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
-.shelf__plate em { font-style: normal; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tan); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+.shelf__item:hover .shelf__bottle, .shelf__item:focus-visible .shelf__bottle { transform: translateY(calc(var(--b, 5.4%) - 2.5%)) translateX(calc(var(--px) * 10px)) scale(1.04); }
+@keyframes shelfRise { from { opacity: 0; transform: translateY(calc(var(--b, 5.4%) + 10%)) translateX(calc(var(--px) * 10px)); } to { opacity: 1; transform: translateY(var(--b, 5.4%)) translateX(calc(var(--px) * 10px)); } }
 .shelf__stone { position: absolute; left: 0; right: 0; bottom: 0; height: var(--slab); background: url(/images/shelf-stone.webp) center bottom / 100% 100% no-repeat; mix-blend-mode: multiply; pointer-events: none; transform: translateX(calc(var(--px) * -6px)); transition: transform 0.9s var(--ease); }
 .shelf__arrow { position: absolute; top: calc(50% - var(--slab) / 2); translate: 0 -50%; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--hair); background: var(--surface); color: var(--ink); font-size: 16px; display: grid; place-items: center; cursor: pointer; z-index: 3; box-shadow: 0 10px 24px -14px rgba(7, 30, 25, 0.4); transition: background 0.3s, color 0.3s, opacity 0.3s; }
 .shelf__arrow:hover { background: var(--wine); color: var(--cream); }
 .shelf__arrow--prev { left: calc(var(--gutter) - 12px); }
 .shelf__arrow--next { right: calc(var(--gutter) - 12px); }
 .shelf__arrow[disabled] { opacity: 0; pointer-events: none; }
-@media (max-width: 720px) { .shelf__arrow { display: none; } .shelf__plate { margin-top: 16px; } .shelf__plate strong { font-size: 12.5px; line-height: 1.15; } .shelf__plate em { font-size: 9px; } }
+@media (max-width: 720px) { .shelf__arrow { display: none; } }
 
 /* ---------- decant beside the original ---------- */
 .decant { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 4vw, 64px); align-items: center; }

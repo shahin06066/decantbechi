@@ -105,16 +105,19 @@ renderSizes();
 /* ------------------------------------------------------------------ */
 /*  The shelf — most-wanted bottles standing on stone                  */
 /* ------------------------------------------------------------------ */
-const SHELF = ['armani-stronger-with-you-intensely', 'carolina-herrera-212-men', 'armaf-club-de-nuit-intense-man', 'azzaro-the-most-wanted', 'afnan-9pm', 'lattafa-khamrah', 'creed-aventus', 'dior-sauvage', 'rasasi-hawas', 'lattafa-yara', 'hugo-boss-bottled-absolute', 'versace-eros-edp'];
+/* the named best-sellers lead; every fragrance in the catalogue then takes its place on the shelf */
+const SHELF_LEAD = ['armani-stronger-with-you-intensely', 'carolina-herrera-212-men', 'armaf-club-de-nuit-intense-man', 'azzaro-the-most-wanted', 'afnan-9pm', 'lattafa-khamrah', 'creed-aventus', 'dior-sauvage'];
+const SHELF = [...new Set([...SHELF_LEAD, ...products.map((p) => p.id)])];
+/* white space below the bottle in each 900px packshot, in % of its height — box-and-bottle shots sit higher, so each is lowered onto the stone by this amount */
+const PACKSHOT_BASE = { 'armaf-club-de-nuit-intense-man': 9, 'azzaro-the-most-wanted': 9.2, 'carolina-herrera-very-good-girl': 7.3, 'chanel-no-5': 9.3, 'creed-aventus': 6.4, 'jean-paul-gaultier-le-male-elixir': 6.7, 'lattafa-asad': 7.2, 'lattafa-yara': 6, 'hugo-boss-bottled-absolute': 6.7, 'versace-eros-edp': 20.5, 'ysl-myslf-labsolu': 4.9 };
 const shelf = document.querySelector('[data-shelf]');
 const shelfTrack = document.querySelector('[data-shelf-track]');
 shelfTrack.innerHTML = SHELF
   .map((id) => getProduct(id))
   .filter(Boolean)
   .map(
-    (p, i) => `<a class="shelf__item" href="product.html?p=${p.id}" style="--i:${i}" aria-label="${p.title} decant, from ${formatBDT(minPrice(p))}">
+    (p, i) => `<a class="shelf__item" href="product.html?p=${p.id}" style="--i:${i}; --b:${(PACKSHOT_BASE[p.id] || 4.4) + 1}%" aria-label="${p.title} decant, from ${formatBDT(minPrice(p))}">
       <img class="shelf__bottle" src="${p.image}" alt="" loading="lazy" decoding="async" />
-      <span class="shelf__plate"><strong>${p.brand} ${p.name}</strong><em>from ${formatBDT(minPrice(p))}</em></span>
     </a>`,
   )
   .join('');
