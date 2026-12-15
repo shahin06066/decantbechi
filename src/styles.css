@@ -276,9 +276,9 @@ fieldset { border: 0; padding: 0; margin: 0; }
 /* ---------- product cards ---------- */
 .grid { display: grid; gap: 22px; }
 .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.pcard { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid rgba(11, 46, 40, 0.14); border-top: 3px solid var(--wine); border-radius: 18px; overflow: hidden; box-shadow: 0 1px 0 rgba(11, 46, 40, 0.04); transition: border-color 0.45s, transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+.pcard { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid rgba(11, 46, 40, 0.14); border-top: 3px solid var(--wine); border-radius: 25px; overflow: hidden; box-shadow: 0 1px 0 rgba(11, 46, 40, 0.04); transition: border-color 0.45s, transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
 .pcard:hover { border-color: rgba(11, 46, 40, 0.4); border-top-color: var(--tan); transform: translateY(-6px); box-shadow: 0 26px 50px -18px rgba(7, 30, 25, 0.35); }
-.pcard__stage { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 18px 18px 0 0; background: radial-gradient(70% 60% at 50% 38%, #ffffff 0%, #f6f4ee 70%, #ece9e0 100%); }
+.pcard__stage { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 25px 25px 0 0; background: radial-gradient(70% 60% at 50% 38%, #ffffff 0%, #f6f4ee 70%, #ece9e0 100%); }
 .pcard__stage::before { content: ''; position: absolute; inset: 12% 18% 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(201, 174, 124, 0.16), transparent); filter: blur(8px); pointer-events: none; }
 .packshot { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; padding: 0; transition: transform 0.8s var(--ease), filter 0.8s var(--ease); }
 .pcard__stage .packshot { transform: scale(1.14); }
@@ -341,7 +341,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .tcarousel.is-hover::before { opacity: 1; }
 .tviewport { overflow: hidden; }
 .ttrack { position: relative; z-index: 1; display: flex; gap: 20px; transition: transform 0.6s var(--ease); }
-.tslide { position: relative; flex: 0 0 calc((100% - 60px) / 4); margin: 0; padding: 26px 24px 22px; border: 1px solid rgba(11, 46, 40, 0.14); border-top: 3px solid var(--wine); border-radius: 18px; background: linear-gradient(180deg, #fffdf9 0%, #f9f5ee 100%); display: flex; flex-direction: column; text-align: left; overflow: hidden; transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.4s; will-change: transform; }
+.tslide { position: relative; flex: 0 0 calc((100% - 60px) / 4); margin: 0; padding: 26px 24px 22px; border: 1px solid rgba(11, 46, 40, 0.14); border-top: 3px solid var(--wine); border-radius: 25px; background: linear-gradient(180deg, #fffdf9 0%, #f9f5ee 100%); display: flex; flex-direction: column; text-align: left; overflow: hidden; transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.4s; will-change: transform; }
 .tslide:hover { border-top-color: var(--tan); box-shadow: 0 22px 44px -18px rgba(7, 30, 25, 0.3); transform: rotateY(calc(var(--tx, 0) * 3deg)) rotateX(calc(var(--ty, 0) * -2deg)) translateY(-4px); }
 .tslide__quote { position: absolute; right: 12px; bottom: 54px; font-family: var(--display); font-size: 6rem; line-height: 1; color: rgba(201, 174, 124, 0.28); pointer-events: none; z-index: 0; }
 .tslide > *:not(.tslide__quote) { position: relative; z-index: 1; }
@@ -438,7 +438,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .crumbs a:hover { color: var(--ivory); }
 .pd { max-width: var(--max); margin: 0 auto; padding: 26px var(--gutter) 90px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
 .pd__gallery { position: sticky; top: calc(var(--header-h) + 16px); }
-.pd__reference { position: relative; aspect-ratio: 1 / 1; display: grid; place-items: center; overflow: hidden; background: #ffffff; border: 1px solid var(--hair-ivory); border-radius: 18px; }
+.pd__reference { position: relative; aspect-ratio: 1 / 1; display: grid; place-items: center; overflow: hidden; background: #ffffff; border: 1px solid var(--hair-ivory); border-radius: 25px; }
 .pd__reference .packshot { padding: 8%; }
 .pd__reference-tag { position: absolute; left: 14px; top: 14px; font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; padding: 6px 11px; background: var(--wine); color: var(--cream); font-weight: 700; border-radius: 999px; }
 .pd__reference-cap { margin-top: 10px; font-size: 11px; letter-spacing: 0.1em; color: var(--faint); text-transform: uppercase; }
