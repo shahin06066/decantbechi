@@ -196,7 +196,6 @@ export const products = [
     winter: true,
   },
   {
-      {
     id: 'rasasi-hawas', brand: "Rasasi", name: "Hawas Ice", title: "RASASI HAWAS ICE EAU DE PARFUM 100ML", concentration: "EDP", gender: "Men", family: "Aromatic Aquatic", category: "Fresh & Aquatic", launched: 2023,
     accords: "fresh, mint, aquatic, fruity, citrus, sweet, amber, musky", scentLine: "Mint · Green Apple · Amber",
     notes: { top: ["Bergamot", "Green Apple", "Mint", "Lemon"], middle: ["Cardamom", "Cinnamon", "Orange Blossom", "Watery Notes"], base: ["Amber", "Vanilla", "Driftwood", "Musk"] },
