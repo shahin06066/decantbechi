@@ -1,5 +1,6 @@
 import { cart } from './cart.js';
 import { getProduct, formatBDT, FREE_SHIPPING_THRESHOLD, SHIPPING, products, categories, brands, minPrice } from './data.js';
+import { mountChat } from './chat.js';
 const vialImage = `${import.meta.env.BASE_URL}images/atomizer-clean.webp`;
 
 /* ------------------------------------------------------------------ */
@@ -445,4 +446,5 @@ export function initAddToCart() {
 export function initChrome() {
   drawer = mountCart();
   initAddToCart();
+  mountChat();
 }
