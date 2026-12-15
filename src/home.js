@@ -34,14 +34,22 @@ heroInner.addEventListener('pointermove', (e) => {
   par.ty = (e.clientY - r.top) / r.height - 0.5;
 });
 heroInner.addEventListener('pointerleave', () => { par.tx = 0; par.ty = 0; });
-/* the ingredient under the pointer makes a full 360° turn and lifts slightly */
-heroFloats.forEach((f) => {
-  let busy = false;
-  f.addEventListener('pointerenter', () => {
-    if (busy) return;
-    busy = true;
-    f.classList.add('is-spin');
-    setTimeout(() => { f.classList.remove('is-spin'); busy = false; }, 1400);
+/* the ingredient under the pointer follows the cursor's movement (shift + tilt) and settles back on leave */
+const floatState = heroFloats.map((f) => ({ f, tx: 0, ty: 0, tr: 0, x: 0, y: 0, r: 0 }));
+heroFloats.forEach((f, i) => {
+  const st = floatState[i];
+  f.addEventListener('pointermove', (e) => {
+    const r = f.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    st.tx = nx * 2;
+    st.ty = ny * 2;
+    st.tr = nx * 14;
+    f.classList.add('is-touch');
+  });
+  f.addEventListener('pointerleave', () => {
+    st.tx = 0; st.ty = 0; st.tr = 0;
+    f.classList.remove('is-touch');
   });
 });
 (function parallaxLoop() {
@@ -49,6 +57,14 @@ heroFloats.forEach((f) => {
   par.y += (par.ty - par.y) * 0.06;
   heroInner.style.setProperty('--mx', par.x.toFixed(4));
   heroInner.style.setProperty('--my', par.y.toFixed(4));
+  for (const st of floatState) {
+    st.x += (st.tx - st.x) * 0.12;
+    st.y += (st.ty - st.y) * 0.12;
+    st.r += (st.tr - st.r) * 0.12;
+    st.f.style.setProperty('--fx', st.x.toFixed(3));
+    st.f.style.setProperty('--fy', st.y.toFixed(3));
+    st.f.style.setProperty('--fr', `${st.r.toFixed(2)}deg`);
+  }
   requestAnimationFrame(parallaxLoop);
 })();
 let hTimer = setInterval(() => hShow(hi + 1), 2000);

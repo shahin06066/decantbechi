@@ -228,14 +228,11 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .float { pointer-events: auto; cursor: pointer; }
 .float { position: absolute; left: var(--x); top: var(--y); width: var(--s); mix-blend-mode: screen; opacity: 0; transition: opacity 1s ease; will-change: translate, rotate, transform;
   --ease-float: cubic-bezier(0.45, 0.05, 0.55, 0.95);
-  transform: translate3d(calc(var(--mx, 0) * var(--depth) * -26px), calc(var(--my, 0) * var(--depth) * -18px), 0); }
+  transform: translate3d(calc(var(--mx, 0) * var(--depth) * -26px + var(--fx, 0) * 16px), calc(var(--my, 0) * var(--depth) * -18px + var(--fy, 0) * 16px), 0) rotate(var(--fr, 0deg)); }
 .float.is-on { opacity: 1; animation: floatY var(--d) var(--ease-float) var(--p) infinite alternate, floatR var(--d) var(--ease-float) var(--p) infinite alternate; }
 .float img { display: block; width: 100%; height: auto; will-change: transform; }
-/* hovering the hero sends every ingredient through a full turn */
-.float.is-spin img { animation: spin360 1.2s cubic-bezier(0.45, 0.05, 0.35, 1) 1; }
-.float.is-spin { scale: 1.08; transition: scale 0.4s var(--ease), opacity 1s ease; }
+.float.is-touch { scale: 1.06; }
 .float { transition: scale 0.5s var(--ease), opacity 1s ease; }
-@keyframes spin360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes floatY { from { translate: 0 -14px; } to { translate: 0 14px; } }
 @keyframes floatR { from { rotate: calc(var(--r) - 5deg); } to { rotate: calc(var(--r) + 5deg); } }
 .hero__slide.is-on { opacity: 1; }
