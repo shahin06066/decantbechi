@@ -23,9 +23,9 @@ export function mountHeader() {
     <div class="topbar">
       <div class="topbar__inner">
         <div class="topbar__info">
-          <a href="tel:+8801700000000"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+880 1700-000000</a>
-          <a href="mailto:hello@decantbechi.com"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>hello@decantbechi.com</a>
-          <span class="topbar__addr"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Banani, Dhaka 1213</span>
+          <a href="tel:+8801342245040"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+880 1342-245040</a>
+          <a href="mailto:decantbechi@gmail.com"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>decantbechi@gmail.com</a>
+          <span class="topbar__addr"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Mirpur DOHS, Dhaka 1216</span>
         </div>
         <div class="topbar__links">
           <a href="contact.html">Track order</a>
@@ -37,7 +37,7 @@ export function mountHeader() {
       </div>
     </div>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Decantbechi home"><img class="brand__mark" src="${import.meta.env.BASE_URL}images/brand/logo-mark.png" alt="" width="300" height="170" decoding="async" /><span>Decantbechi</span></a>
+      <a class="brand" href="index.html" aria-label="Decant Bechi home"><img class="brand__logo" src="${import.meta.env.BASE_URL}images/brand/logo-art.png" alt="Decant Bechi" width="480" height="480" decoding="async" /></a>
       <nav class="nav" aria-label="Primary">
         <a href="index.html">Home</a>
         <div class="nav__item"><a href="shop.html">Shop</a>
