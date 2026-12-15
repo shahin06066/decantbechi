@@ -34,13 +34,15 @@ heroInner.addEventListener('pointermove', (e) => {
   par.ty = (e.clientY - r.top) / r.height - 0.5;
 });
 heroInner.addEventListener('pointerleave', () => { par.tx = 0; par.ty = 0; });
-/* one full 360° turn of every ingredient each time the pointer enters the hero */
-let spinning = false;
-heroInner.addEventListener('pointerenter', () => {
-  if (spinning) return;
-  spinning = true;
-  heroInner.classList.add('is-spin');
-  setTimeout(() => { heroInner.classList.remove('is-spin'); spinning = false; }, 2500);
+/* the ingredient under the pointer makes a full 360° turn and lifts slightly */
+heroFloats.forEach((f) => {
+  let busy = false;
+  f.addEventListener('pointerenter', () => {
+    if (busy) return;
+    busy = true;
+    f.classList.add('is-spin');
+    setTimeout(() => { f.classList.remove('is-spin'); busy = false; }, 1400);
+  });
 });
 (function parallaxLoop() {
   par.x += (par.tx - par.x) * 0.06;

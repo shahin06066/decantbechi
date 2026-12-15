@@ -225,18 +225,21 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .hero__slides { position: absolute; inset: 0; }
 .hero__slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; opacity: 0; transition: opacity 0.8s ease, filter 0.8s ease; filter: brightness(0.62) saturate(0.95); }
 .hero__float { position: absolute; inset: 0; pointer-events: none; }
+.float { pointer-events: auto; cursor: pointer; }
 .float { position: absolute; left: var(--x); top: var(--y); width: var(--s); mix-blend-mode: screen; opacity: 0; transition: opacity 1s ease; will-change: translate, rotate, transform;
   --ease-float: cubic-bezier(0.45, 0.05, 0.55, 0.95);
   transform: translate3d(calc(var(--mx, 0) * var(--depth) * -26px), calc(var(--my, 0) * var(--depth) * -18px), 0); }
 .float.is-on { opacity: 1; animation: floatY var(--d) var(--ease-float) var(--p) infinite alternate, floatR var(--d) var(--ease-float) var(--p) infinite alternate; }
 .float img { display: block; width: 100%; height: auto; will-change: transform; }
 /* hovering the hero sends every ingredient through a full turn */
-.hero__inner.is-spin .float.is-on img { animation: spin360 2.4s cubic-bezier(0.45, 0.05, 0.35, 1) 1; }
+.float.is-spin img { animation: spin360 1.2s cubic-bezier(0.45, 0.05, 0.35, 1) 1; }
+.float.is-spin { scale: 1.08; transition: scale 0.4s var(--ease), opacity 1s ease; }
+.float { transition: scale 0.5s var(--ease), opacity 1s ease; }
 @keyframes spin360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes floatY { from { translate: 0 -14px; } to { translate: 0 14px; } }
 @keyframes floatR { from { rotate: calc(var(--r) - 5deg); } to { rotate: calc(var(--r) + 5deg); } }
 .hero__slide.is-on { opacity: 1; }
-.hero__inner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 30, 25, 0.88) 0%, rgba(7, 30, 25, 0.55) 36%, rgba(7, 30, 25, 0) 66%); }
+.hero__inner::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(7, 30, 25, 0.88) 0%, rgba(7, 30, 25, 0.55) 36%, rgba(7, 30, 25, 0) 66%); }
 .hero__arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(251, 243, 234, 0.4); background: rgba(7, 30, 25, 0.45); color: var(--cream); font-size: 16px; display: grid; place-items: center; transition: background 0.3s; }
 .hero__arrow:hover { background: var(--wine); }
 .hero__arrow--prev { left: 16px; }
