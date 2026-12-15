@@ -149,7 +149,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px;
   height: var(--header-h); padding: 0 calc(max(var(--gutter), (100% - var(--max)) / 2 + var(--gutter)) - 5px);
   background: var(--wine); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  border-bottom: 2px solid #c9ae7c; color: var(--cream);
+  border-bottom: 2px solid; border-image: linear-gradient(90deg, rgba(224, 194, 140, 0) 0%, #e0c28c 18%, #f0dcb4 50%, #e0c28c 82%, rgba(224, 194, 140, 0) 100%) 1; color: var(--cream);
 }
 .brand { display: inline-flex; align-items: center; }
 .brand__logo { height: 68px; width: auto; display: block; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25)); }
@@ -229,6 +229,10 @@ fieldset { border: 0; padding: 0; margin: 0; }
   --ease-float: cubic-bezier(0.45, 0.05, 0.55, 0.95);
   transform: translate3d(calc(var(--mx, 0) * var(--depth) * -26px), calc(var(--my, 0) * var(--depth) * -18px), 0); }
 .float.is-on { opacity: 1; animation: floatY var(--d) var(--ease-float) var(--p) infinite alternate, floatR var(--d) var(--ease-float) var(--p) infinite alternate; }
+.float img { display: block; width: 100%; height: auto; will-change: transform; }
+/* hovering the hero sends every ingredient through a full turn */
+.hero__inner.is-spin .float.is-on img { animation: spin360 2.4s cubic-bezier(0.45, 0.05, 0.35, 1) 1; }
+@keyframes spin360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes floatY { from { translate: 0 -14px; } to { translate: 0 14px; } }
 @keyframes floatR { from { rotate: calc(var(--r) - 5deg); } to { rotate: calc(var(--r) + 5deg); } }
 .hero__slide.is-on { opacity: 1; }
