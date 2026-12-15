@@ -139,8 +139,14 @@ const REVIEWS = [
 ];
 const ttrack = document.querySelector('[data-ttrack]');
 const tdots = document.querySelector('[data-tdots]');
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
 ttrack.innerHTML = REVIEWS.map(
-  (r) => `<figure class="tslide"><div class="stars">${[1, 2, 3, 4, 5].map((i) => `<span class="star ${i <= r.stars ? 'is-on' : ''}">★</span>`).join('')}</div><blockquote>${r.text}</blockquote><figcaption><strong>${r.name}</strong><span>${r.city}</span></figcaption></figure>`,
+  (r) => `<figure class="tslide">
+    <span class="tslide__quote" aria-hidden="true">“</span>
+    <div class="tslide__top"><div class="stars">${[1, 2, 3, 4, 5].map((i) => `<span class="star ${i <= r.stars ? 'is-on' : ''}">★</span>`).join('')}<em>${r.stars}.0</em></div><span class="tslide__verified">✓ Verified buyer</span></div>
+    <blockquote>${r.text}</blockquote>
+    <figcaption><span class="tslide__avatar">${initials(r.name)}</span><span class="tslide__who"><strong>${r.name}</strong><span>${r.city}</span></span></figcaption>
+  </figure>`,
 ).join('');
 /* three cards are visible at once (one on phones); the track moves a single card per step */
 const visibleCount = () => (window.innerWidth <= 720 ? 1 : window.innerWidth <= 1024 ? 2 : 4);
