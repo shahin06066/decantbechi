@@ -75,8 +75,6 @@ let lastT = performance.now();
 })();
 let hTimer = setInterval(() => hShow(hi + 1), 5000);
 const hRestart = () => { clearInterval(hTimer); hTimer = setInterval(() => hShow(hi + 1), 5000); };
-document.querySelector('[data-hero-prev]').addEventListener('click', () => { hShow(hi - 1); hRestart(); });
-document.querySelector('[data-hero-next]').addEventListener('click', () => { hShow(hi + 1); hRestart(); });
 heroDots.addEventListener('click', (e) => { const d = e.target.closest('[data-hi]'); if (d) { hShow(+d.dataset.hi); hRestart(); } });
 
 /* ------------------------------------------------------------------ */
