@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us — Decantbechi</title>
+  <meta name="description" content="Contact Decantbechi — questions about a scent, a size or an order. Message us on WhatsApp, email or send a message; we reply within one working day." />
+  <meta name="theme-color" content="#080808" />
+  <link rel="icon" type="image/png" href="/images/brand/logo-mark.png" />
+  <link rel="preload" href="/fonts/manrope-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/poppins-300-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="module" src="/src/contact.js"></script>
+</head>
+<body class="about">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="contact">
+      <div class="contact__intro">
+        <p class="eyebrow"><span class="eyebrow__line"></span>Contact us</p>
+        <h1 class="display display--sm">Talk to <em>the atelier.</em></h1>
+        <p class="lede">Questions about a scent, a size or an order already on its way? Write to us or message us on WhatsApp — we reply within one working day.</p>
+        <ul class="contact__channels">
+          <li><span>✦</span><div><strong>WhatsApp</strong><p>Quickest for order questions: <a href="https://wa.me/8801700000000" target="_blank" rel="noopener">message us</a> · 10 am – 8 pm, every day.</p></div></li>
+          <li><span>✦</span><div><strong>Email</strong><p><a href="mailto:hello@decantbechi.com">hello@decantbechi.com</a> · answered within one working day.</p></div></li>
+          <li><span>✦</span><div><strong>The atelier</strong><p>Banani, Dhaka, Bangladesh. Order collection is available by appointment.</p></div></li>
+          <li><span>✦</span><div><strong>Delivery and returns</strong><p>Delivery in 2–4 days, cash on delivery nationwide. Damaged decants are replaced free within 48 hours — see <a href="about.html#delivery">shipping and delivery</a>.</p></div></li>
+        </ul>
+      </div>
+      <form class="contact__form" data-contact novalidate>
+        <h2>Send a message</h2>
+        <p>We will reply to the email or mobile number you give us.</p>
+        <div class="form__grid">
+          <label class="field"><span>Your name</span><input name="name" autocomplete="name" required /></label>
+          <label class="field"><span>Email or mobile</span><input name="contact" autocomplete="email" required /></label>
+        </div>
+        <label class="field"><span>Subject</span>
+          <select name="subject">
+            <option>Help choosing a fragrance</option>
+            <option>Order or delivery</option>
+            <option>Returns or a damaged decant</option>
+            <option>Wholesale or corporate gifting</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label class="field"><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+        <button class="btn btn--gold btn--block" type="submit">Send message</button>
+        <div class="contact__ok" data-ok>
+          <span class="success__mark">✦</span>
+          <strong>Message received.</strong>
+          <p>Thank you — we will reply within one working day. For anything urgent, WhatsApp is fastest.</p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="brand brand--footer" href="index.html"><img class="brand__mark" src="/images/brand/logo-mark.png" alt="" width="300" height="170" loading="lazy" decoding="async" /><span>Decantbechi</span></a>
+        <p>Discover Luxury, One Drop at a Time. Authentic fragrances, hand-decanted in Dhaka into the size your life needs.</p>
+        <div class="site-footer__pays"><span>bKash</span><span>Nagad</span><span>Cash on delivery</span><span>Visa · Mastercard</span></div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html">All fragrances</a></li>
+          <li><a href="shop.html?category=Amber+%26+Vanilla">Amber &amp; Vanilla</a></li>
+          <li><a href="shop.html?category=Woody+%26+Spicy">Woody &amp; Spicy</a></li>
+          <li><a href="shop.html?category=Floral">Floral</a></li>
+          <li><a href="shop.html?category=Fresh+%26+Aquatic">Fresh &amp; Aquatic</a></li>
+          <li><a href="shop.html?category=Aromatic">Aromatic</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>House</h4>
+        <ul>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="index.html#craft">How decanting works</a></li>
+          <li><a href="about.html#delivery">Shipping &amp; delivery</a></li>
+          <li><a href="about.html#guarantee">Authenticity guarantee</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+          <li><a href="https://wa.me/8801700000000" target="_blank" rel="noopener">WhatsApp us</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__news">
+        <h4>The Winter Letter</h4>
+        <p>One editorial a month. New decants, batch notes, and what the city is wearing.</p>
+        <form class="news-form" data-news>
+          <input type="email" placeholder="Your email address" required aria-label="Email address" />
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="news-form__ok" hidden>Subscribed. Welcome to the house.</p>
+      </div>
+    </div>
+    <div class="wrap site-footer__bottom">
+      <span>© 2026 Decantbechi · Dhaka, Bangladesh</span>
+      <span>Winter Has a Signature Scent.</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    document.querySelectorAll('[data-news]').forEach((f) =>
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        f.querySelector('input').value = '';
+        f.querySelector('.news-form__ok').hidden = false;
+      }),
+    );
+  </script>
+</body>
+</html>

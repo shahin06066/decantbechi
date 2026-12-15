@@ -13,6 +13,7 @@ export default defineConfig({
         shop: resolve(root, 'shop.html'),
         product: resolve(root, 'product.html'),
         about: resolve(root, 'about.html'),
+        contact: resolve(root, 'contact.html'),
       },
     },
   },

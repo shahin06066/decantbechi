@@ -37,6 +37,7 @@ export function mountHeader() {
           </div>
         </div>
         <a href="index.html#decant">How it works</a>
+        <a href="contact.html">Contact us</a>
       </nav>
       <div class="header-tools">
         <button class="icon-btn" type="button" data-search-open aria-label="Search">${ICON.search}</button>
@@ -51,7 +52,8 @@ export function mountHeader() {
         <a href="${link('shop.html', 'gender', 'Women')}"><em>03</em>Women</a>
         <a href="${link('shop.html', 'gender', 'Unisex')}"><em>04</em>Unisex</a>
         <a href="index.html#decant"><em>05</em>How it works</a>
-        <a href="about.html"><em>06</em>Our Story</a>
+        <a href="contact.html"><em>06</em>Contact us</a>
+        <a href="about.html"><em>07</em>Our Story</a>
       </nav>
       <div class="mobile-menu__brands">${brandList.map((b) => `<a href="${link('shop.html', 'brand', b)}">${b}</a>`).join('')}</div>
       <p class="mobile-menu__foot">Dhaka, Bangladesh · Cash on delivery nationwide</p>
