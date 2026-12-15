@@ -52,15 +52,21 @@ heroFloats.forEach((f, i) => {
     f.classList.remove('is-touch');
   });
 });
-(function parallaxLoop() {
-  par.x += (par.tx - par.x) * 0.09;
-  par.y += (par.ty - par.y) * 0.09;
+/* the group follows the cursor with a deliberate ~2.5 second lag (time-based, frame-rate independent) */
+let lastT = performance.now();
+(function parallaxLoop(now = performance.now()) {
+  const dt = Math.min(0.1, (now - lastT) / 1000);
+  lastT = now;
+  const k = 1 - Math.exp(-dt / 2.5);
+  par.x += (par.tx - par.x) * k;
+  par.y += (par.ty - par.y) * k;
   heroInner.style.setProperty('--mx', par.x.toFixed(4));
   heroInner.style.setProperty('--my', par.y.toFixed(4));
+  const kf = 1 - Math.exp(-dt / 0.5);
   for (const st of floatState) {
-    st.x += (st.tx - st.x) * 0.12;
-    st.y += (st.ty - st.y) * 0.12;
-    st.r += (st.tr - st.r) * 0.12;
+    st.x += (st.tx - st.x) * kf;
+    st.y += (st.ty - st.y) * kf;
+    st.r += (st.tr - st.r) * kf;
     st.f.style.setProperty('--fx', st.x.toFixed(3));
     st.f.style.setProperty('--fy', st.y.toFixed(3));
     st.f.style.setProperty('--fr', `${st.r.toFixed(2)}deg`);
