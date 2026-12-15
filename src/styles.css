@@ -152,6 +152,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
   border-bottom: 1px solid rgba(201, 158, 121, 0.45); color: var(--cream);
 }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--display); font-size: 1.25rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; line-height: 1; color: var(--cream); }
+.site-header .brand { margin-left: -28px; }
 .brand__mark { height: 36px; width: auto; }
 .brand--footer .brand__mark { height: 44px; }
 .nav { display: flex; justify-content: flex-end; gap: 30px; }
