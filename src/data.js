@@ -640,6 +640,18 @@ export const products = [
     rating: 4.7, reviews: 167, badge: "Icon", image: img('hugo-boss-bottled-absolute'), featured: true, winter: true,
   },
   {
+    id: 'azzaro-the-most-wanted', brand: "Azzaro", name: "The Most Wanted", title: "AZZARO THE MOST WANTED EAU DE PARFUM INTENSE 100ML", concentration: "EDP", gender: "Men", family: "Amber Fougere", category: "Amber & Vanilla", launched: 2021,
+    accords: "vanilla, toffee, sweet, warm spicy, cardamom, amber", scentLine: "Cardamom · Toffee · Bourbon Vanilla",
+    notes: { top: ["Cardamom"], middle: ["Toffee"], base: ["Bourbon Vanilla"] },
+    desc: "The Most Wanted Eau de Parfum Intense by Azzaro is an Amber Fougere fragrance for men, launched in 2021. The nose behind this fragrance is Pascal Gaurin, Quentin Bisch and Amandine Clerc-Marie. The top note is Cardamom; the middle note is Toffee; the base note is Bourbon Vanilla.",
+    tagline: "Cardamom and toffee over bourbon vanilla — the most wanted bottle in Dhaka for a reason.",
+    story: "Azzaro's revolver-cylinder bottle holds one of the most complimented sweet scents of recent years: a bright cardamom opening that turns into a warm, salty toffee and a long bourbon-vanilla drydown. It is rich without being heavy, projects well for hours and suits evenings, weddings and cooler months.",
+    when: "Evenings, autumn and winter, weddings and date nights", who: "For men who want a sweet, seductive evening scent with serious projection.", seasons: "Fall, Winter · Night",
+    longevity: 5, sillage: 4, vibes: ["Sweet", "Warm", "Bold"],
+    bottle: { ml: 100, price: 8500 }, prices: { 5: 900, 10: 1550, 15: 2100, 30: 3600 },
+    rating: 4.7, reviews: 118, badge: "Trending", image: img('azzaro-the-most-wanted'), featured: true, winter: true,
+  },
+  {
     id: 'junaid-perfumes-sanaya', brand: "Junaid Perfumes", name: "Sanaya", title: "JUNAID PERFUMES SANAYA EAU DE PARFUM 100ML", concentration: "EDP", gender: "Unisex", family: "Floral Woody Musk", category: "Floral", launched: 2023,
     accords: "rose, musk, saffron, warm spicy, woody, amber, soft floral", scentLine: "Saffron · Rose · Musk",
     notes: { top: ["Saffron", "Bergamot"], middle: ["Rose", "Jasmine"], base: ["Musk", "Amber", "Sandalwood"] },

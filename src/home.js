@@ -103,23 +103,42 @@ sizeSelect.addEventListener('change', renderSizes);
 renderSizes();
 
 /* ------------------------------------------------------------------ */
-/*  Scent families                                                    */
+/*  The shelf — most-wanted bottles standing on stone                  */
 /* ------------------------------------------------------------------ */
-const FAMILY_COPY = {
-  'Amber & Vanilla': 'Sweet, warm and glowing — the winter classics.',
-  'Woody & Spicy': 'Smoke, birch and leather. Fragrances that enter the room first.',
-  'Fresh & Aquatic': 'Sea air, mint and green apple. Made for Dhaka heat.',
-  'Floral': 'Rose, peach and jasmine. Soft, never shy.',
-  'Aromatic': 'Clean, green and unisex. The quiet ones.',
-};
-const byFamily = new Map();
-products.forEach((p) => byFamily.set(p.category, (byFamily.get(p.category) || 0) + 1));
-document.querySelector('[data-families]').innerHTML = [...byFamily]
+const SHELF = ['armani-stronger-with-you-intensely', 'carolina-herrera-212-men', 'armaf-club-de-nuit-intense-man', 'azzaro-the-most-wanted', 'afnan-9pm', 'lattafa-khamrah', 'creed-aventus', 'dior-sauvage', 'rasasi-hawas', 'lattafa-yara', 'hugo-boss-bottled-absolute', 'versace-eros-edp'];
+const shelf = document.querySelector('[data-shelf]');
+const shelfTrack = document.querySelector('[data-shelf-track]');
+shelfTrack.innerHTML = SHELF
+  .map((id) => getProduct(id))
+  .filter(Boolean)
   .map(
-    ([fam, n], i) => `<a class="family" href="shop.html?category=${encodeURIComponent(fam)}" data-reveal style="--d:${i * 0.06}s"><h3>${fam}</h3><p>${FAMILY_COPY[fam] || ''}</p><span class="family__foot"><span>${n} fragrance${n === 1 ? '' : 's'}</span><span>→</span></span></a>`,
+    (p, i) => `<a class="shelf__item" href="product.html?p=${p.id}" style="--i:${i}" aria-label="${p.title} decant, from ${formatBDT(minPrice(p))}">
+      <img class="shelf__bottle" src="${p.image}" alt="" loading="lazy" decoding="async" />
+      <span class="shelf__plate"><strong>${p.brand} ${p.name}</strong><em>from ${formatBDT(minPrice(p))}</em></span>
+    </a>`,
   )
   .join('');
-observeReveals();
+
+/* bottles rise into place when the shelf scrolls into view */
+new IntersectionObserver((entries, obs) => entries.forEach((e) => { if (e.isIntersecting) { shelf.classList.add('in'); obs.disconnect(); } }), { threshold: 0.25 }).observe(shelf);
+
+/* a little depth on hover: the bottles follow the cursor, the stone lags behind */
+if (matchMedia('(hover: hover)').matches) {
+  shelf.addEventListener('pointermove', (e) => { const r = shelf.getBoundingClientRect(); shelf.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5) * 2); });
+  shelf.addEventListener('pointerleave', () => shelf.style.setProperty('--px', 0));
+}
+
+const shelfPrev = document.querySelector('[data-shelf-prev]');
+const shelfNext = document.querySelector('[data-shelf-next]');
+const shelfStep = () => shelfTrack.clientWidth * 0.7;
+shelfPrev.addEventListener('click', () => shelfTrack.scrollBy({ left: -shelfStep(), behavior: 'smooth' }));
+shelfNext.addEventListener('click', () => shelfTrack.scrollBy({ left: shelfStep(), behavior: 'smooth' }));
+const shelfSync = () => { shelfPrev.disabled = shelfTrack.scrollLeft < 10; shelfNext.disabled = shelfTrack.scrollLeft > shelfTrack.scrollWidth - shelfTrack.clientWidth - 10; };
+shelfTrack.addEventListener('scroll', shelfSync, { passive: true });
+window.addEventListener('resize', shelfSync);
+/* the track only becomes scrollable once the bottles have loaded and taken up width */
+shelfTrack.querySelectorAll('img').forEach((im) => im.addEventListener('load', shelfSync));
+requestAnimationFrame(shelfSync);
 
 /* ------------------------------------------------------------------ */
 /*  Testimonial carousel                                              */

@@ -64,7 +64,7 @@
             <p class="eyebrow"><span class="eyebrow__line"></span>Best sellers</p>
             <h2 class="display display--sm">What Dhaka <em>is wearing.</em></h2>
           </div>
-          <a class="link-arrow" href="shop.html">View all <span data-count-products>29</span> fragrances <span>→</span></a>
+          <a class="link-arrow" href="shop.html">View all <span data-count-products>30</span> fragrances <span>→</span></a>
         </div>
         <div class="grid grid--4" data-featured></div>
       </div>
@@ -90,16 +90,21 @@
     </section>
 
     <!-- Browse by scent family -->
-    <section class="section" id="families">
-      <div class="wrap">
+    <section class="section section--shelf" id="families">
+      <div class="wrap shelf-head">
         <div class="section-head" data-reveal>
           <div>
-            <p class="eyebrow"><span class="eyebrow__line"></span>Browse by scent family</p>
+            <p class="eyebrow"><span class="eyebrow__line"></span>Most wanted · from the shelf</p>
             <h2 class="display display--sm">What are you <em>in the mood for?</em></h2>
           </div>
           <a class="link-arrow" href="shop.html">Shop all fragrances <span>→</span></a>
         </div>
-        <div class="families" data-families></div>
+      </div>
+      <div class="shelf" data-shelf>
+        <div class="shelf__stone" aria-hidden="true"></div>
+        <div class="shelf__track" data-shelf-track></div>
+        <button type="button" class="shelf__arrow shelf__arrow--prev" data-shelf-prev aria-label="Scroll the shelf left">←</button>
+        <button type="button" class="shelf__arrow shelf__arrow--next" data-shelf-next aria-label="Scroll the shelf right">→</button>
       </div>
     </section>
 

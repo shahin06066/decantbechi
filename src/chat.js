@@ -60,6 +60,7 @@ const ALIASES = {
   'jean-paul-gaultier-le-male-elixir': ['le male'],
   'armani-stronger-with-you-intensely': ['stronger with you', 'swy'],
   'hugo-boss-bottled-absolute': ['boss', 'boss bottled'],
+  'azzaro-the-most-wanted': ['most wanted', 'azzaro'],
   'junaid-perfumes-sanaya': ['sanaya'],
 };
 
