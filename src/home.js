@@ -21,8 +21,8 @@ function hShow(i) {
   heroSlides.forEach((s, k) => s.classList.toggle('is-on', k === hi));
   heroDots.querySelectorAll('.hero__dot').forEach((d, k) => d.classList.toggle('is-on', k === hi));
 }
-let hTimer = setInterval(() => hShow(hi + 1), 5000);
-const hRestart = () => { clearInterval(hTimer); hTimer = setInterval(() => hShow(hi + 1), 5000); };
+let hTimer = setInterval(() => hShow(hi + 1), 2000);
+const hRestart = () => { clearInterval(hTimer); hTimer = setInterval(() => hShow(hi + 1), 2000); };
 document.querySelector('[data-hero-prev]').addEventListener('click', () => { hShow(hi - 1); hRestart(); });
 document.querySelector('[data-hero-next]').addEventListener('click', () => { hShow(hi + 1); hRestart(); });
 heroDots.addEventListener('click', (e) => { const d = e.target.closest('[data-hi]'); if (d) { hShow(+d.dataset.hi); hRestart(); } });
