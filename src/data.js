@@ -675,3 +675,12 @@ export const winterEdit = products.filter((p) => p.winter);
 
 export const formatBDT = (n) => `৳ ${Math.round(n).toLocaleString('en-IN')}`;
 export const minPrice = (p) => Math.min(...SIZES.map((s) => p.prices[s]));
+
+/* spells out small counts (catalogue size, review totals) so copy never drifts out of sync with the data */
+const ONES = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+const TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+export const spellNumber = (n) => {
+  if (n < 20) return ONES[n];
+  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10].toLowerCase() : '');
+  return String(n);
+};

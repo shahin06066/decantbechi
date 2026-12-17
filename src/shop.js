@@ -1,11 +1,13 @@
 import './styles.css';
 import { initHeader, initChrome, observeReveals } from './ui.js';
 import { productCard, emptyState } from './components.js';
-import { products, categories, genders, brands, minPrice } from './data.js';
+import { products, categories, genders, brands, minPrice, spellNumber } from './data.js';
 
 initHeader();
 initChrome();
 observeReveals();
+
+document.querySelectorAll('[data-count-words]').forEach((el) => (el.textContent = spellNumber(products.length)));
 
 const params = new URLSearchParams(location.search);
 const state = {

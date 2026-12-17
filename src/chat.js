@@ -202,7 +202,7 @@ export function mountChat() {
     <section class="chat__panel" id="chat-panel" role="dialog" aria-label="Chat with Decantbechi" aria-live="polite">
       <header class="chat__head">
         <span class="chat__avatar" aria-hidden="true">DB</span>
-        <div class="chat__title"><strong>Decantbechi Assistant</strong><span>Online · replies instantly</span></div>
+        <div class="chat__title"><strong>Decantbechi Assistant</strong><span><i>Online · replies instantly</i></span></div>
         <a href="${waLink(handoffText(''))}" target="_blank" rel="noopener" aria-label="Chat with a person on WhatsApp" title="Chat with a person on WhatsApp">${ICON.wa}</a>
         <button type="button" class="chat__close" aria-label="Close chat">${ICON.close}</button>
       </header>

@@ -1,11 +1,16 @@
 import { SIZES, formatBDT, minPrice } from './data.js';
 
-/* Packshot with the illustrated bottle as a fallback if the photo cannot load */
-export function productImage(p, { eager = false, className = '' } = {}) {
-  return `<img class="packshot ${className}" src="${p.image}" alt="${p.title}" width="900" height="900" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="this.hidden=true;this.nextElementSibling&&(this.nextElementSibling.hidden=false)">`;
+/* Packshot with the illustrated bottle as a fallback if the photo cannot load.
+   `eager` just drops loading="lazy" for cards near the top of the page; `priority`
+   additionally marks the single true LCP image (the product gallery hero) so it
+   doesn't compete with other eager images for bandwidth. */
+export function productImage(p, { eager = false, priority = false, className = '' } = {}) {
+  const loading = priority || eager ? '' : 'loading="lazy"';
+  const fetchpriority = priority ? 'fetchpriority="high"' : '';
+  return `<img class="packshot ${className}" src="${p.image}" alt="${p.title}" width="900" height="900" decoding="async" ${loading} ${fetchpriority} onerror="this.hidden=true;this.nextElementSibling&&(this.nextElementSibling.hidden=false)">`;
 }
-export function productVisual(p, { eager = false, className = '' } = {}) {
-  return `${productImage(p, { eager, className })}${bottleSVG(p, { className: 'bottle-fallback' }).replace('<svg ', '<svg hidden ')}`;
+export function productVisual(p, { eager = false, priority = false, className = '' } = {}) {
+  return `${productImage(p, { eager, priority, className })}${bottleSVG(p, { className: 'bottle-fallback' }).replace('<svg ', '<svg hidden ')}`;
 }
 
 /* ---------- colour helpers ---------- */
@@ -162,10 +167,11 @@ export function sizeChips(p, { from = true } = {}) {
 
 /* ---------- product card: decant-first, one starting price ---------- */
 export function productCard(p, { index = 0 } = {}) {
+  const eager = index < 4; /* first row loads immediately; the rest waits until scrolled near */
   return `
 <article class="pcard" data-reveal style="--d:${(index % 4) * 0.08}s">
   <a class="pcard__stage" href="product.html?p=${p.id}" aria-label="${p.title} decant">
-    ${productVisual(p)}
+    ${productVisual(p, { eager })}
     ${p.badge ? `<span class="pcard__badge">${p.badge}</span>` : ''}
     <span class="pcard__view">View decant <i>→</i></span>
   </a>

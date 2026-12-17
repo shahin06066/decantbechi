@@ -38,7 +38,7 @@ export function mountHeader() {
       </div>
     </div>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Decant Bechi home"><img class="brand__logo" src="${import.meta.env.BASE_URL}images/brand/logo-art.png" alt="Decant Bechi" width="480" height="480" decoding="async" /></a>
+      <a class="brand" href="index.html" aria-label="Decant Bechi home"><img class="brand__logo" src="${import.meta.env.BASE_URL}images/brand/logo-art.webp" alt="Decant Bechi" width="320" height="320" decoding="async" /></a>
       <nav class="nav" aria-label="Primary">
         <a href="index.html">Home</a>
         <div class="nav__item"><a href="shop.html">Shop</a>
