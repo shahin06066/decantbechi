@@ -194,7 +194,7 @@ dots.addEventListener('click', (e) => { const b = e.target.closest('[data-go]');
 const scItemWidth = () => (2 * Math.PI * scRadius()) / scN;
 stage.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return;
-  scDrag = { x: e.clientX, rot: scRot, moved: 0, lastX: e.clientX, lastT: performance.now() };
+  scDrag = { x: e.clientX, rot: scRot, moved: 0, samples: [{ t: performance.now(), x: e.clientX }] };
   scVel = 0;
   clearInterval(scTimer);
   stage.classList.add('is-dragging');
@@ -203,23 +203,31 @@ stage.addEventListener('pointerdown', (e) => {
 stage.addEventListener('pointermove', (e) => {
   if (!scDrag) return;
   const now = performance.now();
-  const dx = e.clientX - scDrag.lastX;
-  const dt = Math.max(8, now - scDrag.lastT) / 1000;
-  scVel = (dx / scItemWidth()) / dt;
-  scDrag.lastX = e.clientX;
-  scDrag.lastT = now;
-  scDrag.moved += Math.abs(dx);
+  scDrag.moved += Math.abs(e.clientX - scDrag.samples[scDrag.samples.length - 1].x);
+  scDrag.samples.push({ t: now, x: e.clientX });
+  while (scDrag.samples.length > 2 && now - scDrag.samples[0].t > 120) scDrag.samples.shift();
   scRot = scDrag.rot - (e.clientX - scDrag.x) / scItemWidth();
   scTarget = scRot;
 });
 const scRelease = () => {
   if (!scDrag) return;
   const moved = scDrag.moved;
+  const startRot = scDrag.rot;
+  const samples = scDrag.samples;
   scDrag = null;
   stage.classList.remove('is-dragging');
+  /* velocity from the last ~120 ms of the drag, in items per second */
+  const first = samples[0];
+  const last = samples[samples.length - 1];
+  const span = (last.t - first.t) / 1000;
+  /* too few samples to call it a flick: treat as a plain release */
+  scVel = samples.length >= 3 && span >= 0.06 ? ((last.x - first.x) / scItemWidth()) / span : 0;
   if (scReduce) scVel = 0;
   const glide = Math.max(-6, Math.min(6, -scVel * 0.3));
   scTarget = Math.round(scRot + glide);
+  /* a deliberate pull of more than a fifth of a step always lands at least one bottle along */
+  if (scRot - startRot > 0.2) scTarget = Math.max(scTarget, Math.floor(startRot + 1e-6) + 1);
+  else if (scRot - startRot < -0.2) scTarget = Math.min(scTarget, Math.ceil(startRot - 1e-6) - 1);
   scRestart();
   stage.dataset.moved = moved > 6 ? '1' : '';
 };
