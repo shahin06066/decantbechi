@@ -155,7 +155,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px;
   height: var(--header-h); padding: 0 calc(max(var(--gutter), (100% - var(--max)) / 2 + var(--gutter)) - 5px); padding-left: max(var(--gutter), (100% - var(--max)) / 2 + var(--gutter));
   background: var(--wine); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  border-bottom: 2px solid; border-image: linear-gradient(90deg, rgba(224, 194, 140, 0) 0%, #e0c28c 18%, #f0dcb4 50%, #e0c28c 82%, rgba(224, 194, 140, 0) 100%) 1; color: var(--cream);
+  border-bottom: 1px solid rgba(243, 241, 234, 0.14); color: var(--cream); /* soft ivory hairline, #f3f1ea */
 }
 .brand { display: inline-flex; align-items: center; }
 .brand__logo { height: 84px; width: auto; display: block; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25)); }
