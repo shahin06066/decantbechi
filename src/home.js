@@ -103,7 +103,8 @@ sizeSelect.addEventListener('change', renderSizes);
 renderSizes();
 
 /* ------------------------------------------------------------------ */
-/*  Showcase — the most-wanted bottles in focus, coverflow style        */
+/*  Showcase — the most-wanted bottles on a ring                        */
+/*  Drag to spin the ring; it also steps forward on its own.            */
 /* ------------------------------------------------------------------ */
 const SHOWCASE = ['armani-stronger-with-you-intensely', 'carolina-herrera-212-men', 'armaf-club-de-nuit-intense-man', 'azzaro-the-most-wanted', 'afnan-9pm', 'lattafa-khamrah', 'creed-aventus', 'dior-sauvage'];
 /* white space below the bottle in each 900px packshot, in % of its height — box-and-bottle shots sit higher, so each is lowered onto the floor by this amount */
@@ -114,8 +115,6 @@ const caption = document.querySelector('[data-caption]');
 const dots = document.querySelector('[data-dots]');
 const scItems = SHOWCASE.map((id) => getProduct(id)).filter(Boolean);
 const scN = scItems.length;
-let scActive = 0;
-let scTimer = null;
 
 stage.innerHTML = scItems
   .map((p, i) => `<a class="showcase__item" href="product.html?p=${p.id}" data-i="${i}" style="--b:${(PACKSHOT_BASE[p.id] || 4.4) + 1}%" aria-label="${p.title} decant, from ${formatBDT(minPrice(p))}"><img src="${import.meta.env.BASE_URL}images/showcase/${p.id}.webp" alt="" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async" /></a>`)
@@ -124,41 +123,122 @@ dots.innerHTML = scItems.map((p, i) => `<button type="button" class="showcase__d
 const scEls = [...stage.querySelectorAll('.showcase__item')];
 const scDotEls = [...dots.querySelectorAll('.showcase__dot')];
 
-function scLayout() {
+/* rot = ring position in items: the bottle at index round(rot) sits at the front */
+let scRot = 0;
+let scTarget = 0;
+let scShown = -1;
+let scTimer = null;
+let scDrag = null;
+let scVel = 0;
+let scLastT = 0;
+const scReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function scRadius() {
+  const w = stage.clientWidth;
+  return Math.min(520, Math.max(150, w * (w < 600 ? 0.42 : 0.3)));
+}
+function scDraw() {
+  const R = scRadius();
+  const tau = 2 * Math.PI / scN;
   scEls.forEach((el) => {
-    let d = (+el.dataset.i - scActive) % scN;
+    let d = (+el.dataset.i - scRot) % scN;
     if (d > scN / 2) d -= scN;
     if (d < -scN / 2) d += scN;
-    el.style.setProperty('--p', d);
-    el.dataset.state = Math.abs(d) === 0 ? 'active' : Math.abs(d) === 1 ? 'near' : Math.abs(d) === 2 ? 'far' : 'off';
-    el.tabIndex = Math.abs(d) === 0 ? 0 : -1;
+    const th = d * tau;
+    const z = Math.cos(th);
+    const depth = (z + 1) / 2;                 /* 1 at the front, 0 at the back */
+    const x = Math.sin(th) * R;
+    const s = 0.4 + 0.6 * z * z;
+    const blur = Math.min(12, (1 - z) ** 1.5 * 20);
+    const o = z < -0.1 ? 0 : Math.min(1, (z + 0.1) / 0.35);
+    const y = -(1 - z) * 26;                   /* the back of the ring sits a little higher, as seen from above */
+    el.style.setProperty('--x', `${x.toFixed(1)}px`);
+    el.style.setProperty('--y', `${y.toFixed(1)}px`);
+    el.style.setProperty('--s', s.toFixed(3));
+    el.style.setProperty('--o', o.toFixed(3));
+    el.style.setProperty('--blur', `${blur.toFixed(2)}px`);
+    el.style.setProperty('--z', String(Math.round(depth * 10) + 1));
+    el.dataset.state = Math.abs(d) < 0.5 ? 'front' : o > 0.05 ? 'side' : 'back';
+    el.tabIndex = el.dataset.state === 'front' ? 0 : -1;
   });
-  scDotEls.forEach((d, i) => d.classList.toggle('is-on', i === scActive));
-  const p = scItems[scActive];
-  caption.classList.remove('is-in');
-  setTimeout(() => { caption.innerHTML = `<strong>${p.brand} ${p.name}</strong><span>${p.concentration === 'EDP' ? 'Eau de Parfum' : p.concentration === 'EDT' ? 'Eau de Toilette' : p.concentration} · ${p.category}</span><em>from ${formatBDT(minPrice(p))}</em>`; caption.classList.add('is-in'); }, 180);
+  const front = ((Math.round(scRot) % scN) + scN) % scN;
+  if (front !== scShown) {
+    scShown = front;
+    scDotEls.forEach((dt, i) => dt.classList.toggle('is-on', i === front));
+    const p = scItems[front];
+    caption.classList.remove('is-in');
+    setTimeout(() => { caption.innerHTML = `<strong>${p.brand} ${p.name}</strong><span>${p.concentration === 'EDP' ? 'Eau de Parfum' : p.concentration === 'EDT' ? 'Eau de Toilette' : p.concentration} · ${p.category}</span><em>from ${formatBDT(minPrice(p))}</em>`; caption.classList.add('is-in'); }, 160);
+  }
 }
-function scGo(delta) { scActive = (scActive + delta + scN) % scN; scLayout(); scRestart(); }
-function scRestart() { clearInterval(scTimer); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; scTimer = setInterval(() => { scActive = (scActive + 1) % scN; scLayout(); }, 4500); }
+/* a damped spring toward the target keeps every motion smooth, drag included */
+function scTick(t) {
+  const dt = Math.min(0.05, (t - scLastT) / 1000 || 0.016);
+  scLastT = t;
+  if (scDrag === null && Math.abs(scTarget - scRot) > 0.0005) {
+    scRot = scReduce ? scTarget : scRot + (scTarget - scRot) * (1 - Math.exp(-dt / 0.14));
+    if (Math.abs(scTarget - scRot) < 0.0005) scRot = scTarget;
+  }
+  scDraw();
+  requestAnimationFrame(scTick);
+}
+requestAnimationFrame(scTick);
+
+function scGo(delta) { scTarget = Math.round(scTarget) + delta; scRestart(); }
+function scRestart() { clearInterval(scTimer); if (scReduce) return; scTimer = setInterval(() => { scTarget = Math.round(scTarget) + 1; }, 4500); }
 
 document.querySelector('[data-sc-prev]').addEventListener('click', () => scGo(-1));
 document.querySelector('[data-sc-next]').addEventListener('click', () => scGo(1));
-dots.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { scActive = +b.dataset.go; scLayout(); scRestart(); } });
-/* a side bottle comes into focus; the focused one opens its page */
-stage.addEventListener('click', (e) => { const a = e.target.closest('.showcase__item'); if (a && a.dataset.state !== 'active') { e.preventDefault(); scActive = +a.dataset.i; scLayout(); scRestart(); } });
+dots.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; const to = +b.dataset.go; let d = (to - scTarget) % scN; if (d > scN / 2) d -= scN; if (d < -scN / 2) d += scN; scTarget += d; scRestart(); });
+
+/* drag anywhere on the ring: horizontal movement spins it; on release it glides and settles on the nearest bottle */
+const scItemWidth = () => (2 * Math.PI * scRadius()) / scN;
+stage.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0) return;
+  scDrag = { x: e.clientX, rot: scRot, moved: 0, lastX: e.clientX, lastT: performance.now() };
+  scVel = 0;
+  clearInterval(scTimer);
+  stage.classList.add('is-dragging');
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', (e) => {
+  if (!scDrag) return;
+  const now = performance.now();
+  const dx = e.clientX - scDrag.lastX;
+  const dt = Math.max(8, now - scDrag.lastT) / 1000;
+  scVel = (dx / scItemWidth()) / dt;
+  scDrag.lastX = e.clientX;
+  scDrag.lastT = now;
+  scDrag.moved += Math.abs(dx);
+  scRot = scDrag.rot - (e.clientX - scDrag.x) / scItemWidth();
+  scTarget = scRot;
+});
+const scRelease = () => {
+  if (!scDrag) return;
+  const moved = scDrag.moved;
+  scDrag = null;
+  stage.classList.remove('is-dragging');
+  if (scReduce) scVel = 0;
+  const glide = Math.max(-6, Math.min(6, -scVel * 0.3));
+  scTarget = Math.round(scRot + glide);
+  scRestart();
+  stage.dataset.moved = moved > 6 ? '1' : '';
+};
+stage.addEventListener('pointerup', scRelease);
+stage.addEventListener('pointercancel', scRelease);
+/* a side bottle comes to the front; the front one opens its page — unless the ring was just dragged */
+stage.addEventListener('click', (e) => {
+  const a = e.target.closest('.showcase__item');
+  if (!a) return;
+  e.preventDefault();
+  if (stage.dataset.moved) { delete stage.dataset.moved; return; }
+  if (a.dataset.state !== 'front') { let d = (+a.dataset.i - scTarget) % scN; if (d > scN / 2) d -= scN; if (d < -scN / 2) d += scN; scTarget += d; scRestart(); return; }
+  location.href = a.getAttribute('href');
+});
 showcase.addEventListener('pointerenter', () => clearInterval(scTimer));
-showcase.addEventListener('pointerleave', scRestart);
+showcase.addEventListener('pointerleave', () => { if (!scDrag) scRestart(); });
 showcase.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); scGo(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); scGo(1); } });
-/* swipe */
-let scX = null;
-stage.addEventListener('pointerdown', (e) => { scX = e.clientX; });
-stage.addEventListener('pointerup', (e) => { if (scX === null) return; const dx = e.clientX - scX; scX = null; if (Math.abs(dx) > 40) scGo(dx < 0 ? 1 : -1); });
-/* a whisper of depth: the stage follows the cursor, the focused bottle a touch more than the rest */
-if (matchMedia('(hover: hover)').matches) {
-  showcase.addEventListener('pointermove', (e) => { const r = showcase.getBoundingClientRect(); stage.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); });
-  showcase.addEventListener('pointerleave', () => stage.style.setProperty('--mx', 0));
-}
-scLayout();
+
+scDraw();
 new IntersectionObserver((entries, obs) => entries.forEach((en) => { if (en.isIntersecting) { showcase.classList.add('in'); scRestart(); obs.disconnect(); } }), { threshold: 0.3 }).observe(showcase);
 
 /* ------------------------------------------------------------------ */
