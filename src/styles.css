@@ -325,6 +325,8 @@ fieldset { border: 0; padding: 0; margin: 0; }
 /* uses transparent cut-outs of the packshots (images/showcase); every frame the script sets --x/--y/--s/--o/--blur/--z per bottle, so no CSS transitions here */
 .section--showcase { max-width: none; padding-left: 0; padding-right: 0; }
 .showcase-head { padding: 0 var(--gutter); }
+.showcase-head__title { margin-left: clamp(0px, 10vw, 190px); }
+@media (max-width: 1024px) { .showcase-head__title { margin-left: 0; } }
 .showcase-head .section-head { margin-bottom: clamp(8px, 1.6vw, 20px); }
 .showcase { position: relative; margin-top: 0; }
 .showcase__viewport { position: relative; }
