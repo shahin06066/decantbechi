@@ -1,0 +1,1 @@
+import{i as t,a,o}from"./ui-CbSfnYg_.js";t();a();o();document.querySelectorAll("[data-news]").forEach(e=>e.addEventListener("submit",r=>{r.preventDefault(),e.querySelector("input").value="",e.querySelector(".news-form__ok").hidden=!1}));
