@@ -325,14 +325,16 @@ fieldset { border: 0; padding: 0; margin: 0; }
 /* uses transparent cut-outs of the packshots (images/showcase); every frame the script sets --x/--y/--s/--o/--blur/--z per bottle, so no CSS transitions here */
 .section--showcase { max-width: none; padding-left: 0; padding-right: 0; }
 .showcase-head { padding: 0 var(--gutter); }
-.showcase { position: relative; margin-top: clamp(8px, 1.6vw, 24px); }
-.showcase__stage { position: relative; height: clamp(360px, 40vw, 560px); overflow: hidden; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 0.9s ease; user-select: none; -webkit-user-select: none; }
+.showcase-head .section-head { margin-bottom: clamp(8px, 1.6vw, 20px); }
+.showcase { position: relative; margin-top: 0; }
+.showcase__viewport { position: relative; }
+.showcase__stage { position: relative; height: clamp(300px, 34vw, 480px); overflow: hidden; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 0.9s ease; user-select: none; -webkit-user-select: none; }
 .showcase.in .showcase__stage { opacity: 1; }
 .showcase__stage.is-dragging { cursor: grabbing; }
 /* the floor: a hairline with a soft sheen beneath it */
 .showcase__stage::before { content: ''; position: absolute; left: 10%; right: 10%; bottom: 15%; height: 1px; background: linear-gradient(90deg, transparent, rgba(11, 46, 40, 0.22) 25%, rgba(11, 46, 40, 0.22) 75%, transparent); }
 .showcase__stage::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: 0; height: 15%; background: radial-gradient(ellipse at 50% 0%, rgba(11, 46, 40, 0.1), transparent 70%); pointer-events: none; }
-.showcase__item { position: absolute; bottom: 15%; left: 50%; width: 0; height: 68%; z-index: var(--z, 1); pointer-events: none; }
+.showcase__item { position: absolute; bottom: 12%; left: 50%; width: 0; height: 80%; z-index: var(--z, 1); pointer-events: none; }
 .showcase__item[data-state="front"] { pointer-events: auto; cursor: pointer; }
 .showcase__item[data-state="side"] { pointer-events: auto; }
 /* the contact shadow under each bottle, on the same floor line as its base */
@@ -346,19 +348,19 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .showcase__dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
 .showcase__dot { width: 18px; height: 2px; padding: 0; border: 0; background: rgba(11, 46, 40, 0.2); cursor: pointer; transition: background 0.3s, width 0.3s; }
 .showcase__dot.is-on { background: var(--wine); width: 34px; }
-.showcase__arrow { position: absolute; top: 40%; translate: 0 -50%; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--hair); background: var(--surface); color: var(--ink); font-size: 16px; display: grid; place-items: center; cursor: pointer; z-index: 20; box-shadow: 0 10px 24px -14px rgba(7, 30, 25, 0.4); transition: background 0.3s, color 0.3s; }
+.showcase__arrow { position: absolute; top: 44%; translate: 0 -50%; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--hair); background: var(--surface); color: var(--ink); font-size: 16px; display: grid; place-items: center; cursor: pointer; z-index: 20; box-shadow: 0 10px 24px -14px rgba(7, 30, 25, 0.4); transition: background 0.3s, color 0.3s; }
 .showcase__arrow:hover { background: var(--wine); color: var(--cream); }
 .showcase__arrow--prev { left: calc(var(--gutter) - 12px); }
 .showcase__arrow--next { right: calc(var(--gutter) - 12px); }
 @media (max-width: 720px) {
-  .showcase__stage { height: 330px; }
-  .showcase__item { height: 56%; }
+  .showcase__stage { height: 260px; }
   .showcase__item::before { width: 120px; height: 10px; margin-left: -60px; }
-  .showcase__arrow { top: auto; bottom: 120px; translate: none; width: 40px; height: 40px; }
-  .showcase__arrow--prev { left: 6px; }
-  .showcase__arrow--next { right: 6px; }
-  .showcase__caption { min-height: 66px; }
+  .showcase__arrow { width: 38px; height: 38px; }
+  .showcase__arrow--prev { left: 4px; }
+  .showcase__arrow--next { right: 4px; }
+  .showcase__caption { min-height: 66px; margin-top: 0; }
   .showcase__caption em { display: none; }
+  .showcase__dots { margin-top: 10px; }
 }
 
 /* ---------- decant beside the original ---------- */
