@@ -126,8 +126,10 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 
 /* ---------- reveal ---------- */
-[data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s var(--ease); transition-delay: var(--d, 0s); }
+[data-reveal] { opacity: 0; transform: translateY(26px) scale(0.97); transition: opacity 0.8s ease, transform 0.8s var(--ease); transition-delay: var(--d, 0s); will-change: opacity, transform; }
 [data-reveal].in { opacity: 1; transform: none; }
+/* cards animate in a touch faster than full sections, so a grid feels lively rather than slow */
+.grid--4 [data-reveal], [data-grid] [data-reveal] { transition-duration: 0.6s; }
 
 /* ================================================================== */
 /*  Top bar + header (one slim row)                                    */
