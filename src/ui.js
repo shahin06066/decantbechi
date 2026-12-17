@@ -1,6 +1,33 @@
 import { cart } from './cart.js';
 import { getProduct, formatBDT, FREE_SHIPPING_THRESHOLD, SHIPPING, products, categories, brands, minPrice } from './data.js';
 import { mountChat } from './chat.js';
+
+/* Admin order management — set this to the admin panel's URL once it is
+   deployed on Vercel (see admin/README.md). Left blank, checkout still
+   works normally; orders just aren't sent anywhere for you to manage. */
+const ORDERS_API = '';
+
+/* Best-effort, non-blocking: if the admin panel isn't deployed yet, or the
+   request fails for any reason, checkout still completes normally for the
+   customer — this never holds up or breaks the storefront. */
+function submitOrderToAdmin(payload) {
+  if (!ORDERS_API) return;
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6000);
+    fetch(`${ORDERS_API.replace(/\/$/, '')}/api/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+      keepalive: true,
+    })
+      .catch(() => {})
+      .finally(() => clearTimeout(timeout));
+  } catch {
+    /* ignore — the order still shows as placed to the customer */
+  }
+}
 const vialImage = `${import.meta.env.BASE_URL}images/atomizer-clean.webp`;
 
 /* ------------------------------------------------------------------ */
@@ -420,7 +447,27 @@ function renderCheckoutForm() {
     }
     const orderId = 'DB-' + Math.random().toString(36).slice(2, 8).toUpperCase();
     const payment = fd.get('payment');
-    const total = sub + shippingCost(fd.get('region'));
+    const region = fd.get('region');
+    const ship = shippingCost(region);
+    const total = sub + ship;
+    submitOrderToAdmin({
+      localRef: orderId,
+      customer: {
+        name: fd.get('name').trim(),
+        phone: fd.get('phone').trim(),
+        address: fd.get('address').trim(),
+        region,
+        city: fd.get('city'),
+      },
+      items: items.map((it) => {
+        const p = getProduct(it.id);
+        return { id: it.id, brand: p.brand, name: p.name, size: it.size, qty: it.qty, price: p.prices[it.size] };
+      }),
+      subtotal: sub,
+      shipping: ship,
+      total,
+      payment,
+    });
     body.innerHTML = `
       <div class="success">
         <span class="success__mark">✦</span>
