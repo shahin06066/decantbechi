@@ -326,11 +326,11 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .section--showcase { max-width: none; padding-left: 0; padding-right: 0; }
 .showcase-head { padding: 0 var(--gutter); }
 .showcase { --step: clamp(160px, 22vw, 330px); position: relative; margin-top: clamp(8px, 1.6vw, 24px); --mx: 0; }
-.showcase__stage { position: relative; height: clamp(400px, 46vw, 660px); }
+.showcase__stage { position: relative; height: clamp(360px, 40vw, 560px); overflow: hidden; }
 /* the floor: a hairline with a soft sheen beneath it */
 .showcase__stage::before { content: ''; position: absolute; left: 10%; right: 10%; bottom: 15%; height: 1px; background: linear-gradient(90deg, transparent, rgba(11, 46, 40, 0.22) 25%, rgba(11, 46, 40, 0.22) 75%, transparent); }
 .showcase__stage::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: 0; height: 15%; background: radial-gradient(ellipse at 50% 0%, rgba(11, 46, 40, 0.1), transparent 70%); pointer-events: none; }
-.showcase__item { position: absolute; bottom: 15%; left: calc(50% + var(--p) * var(--step) + var(--mx, 0) * 18px - var(--step) / 2); width: var(--step); height: 85%; z-index: var(--z, 1); pointer-events: none; }
+.showcase__item { position: absolute; bottom: 15%; left: calc(50% + var(--p) * var(--step) + var(--mx, 0) * 18px - var(--step) / 2); width: var(--step); height: 68%; z-index: var(--z, 1); pointer-events: none; }
 .showcase__item[data-state="active"] { --s: 1; --o: 1; --blur: 0px; --z: 5; pointer-events: auto; cursor: pointer; }
 .showcase__item[data-state="near"] { --s: 0.6; --o: 0.92; --blur: 5px; --z: 3; pointer-events: auto; cursor: pointer; }
 .showcase__item[data-state="far"] { --s: 0.46; --o: 0.55; --blur: 10px; --z: 2; }
