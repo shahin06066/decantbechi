@@ -733,7 +733,8 @@ fieldset { border: 0; padding: 0; margin: 0; }
   .pcard__notes { font-size: 11.5px; }
   .pcard__meta { padding: 12px; }
   .pcard__choose { margin: 0 12px 14px; }
-  .tcarousel { padding: 6px 44px; }
+  .tcarousel { padding: 6px var(--gutter); }
+  .tarrow { display: none; }
   .tslide { flex-basis: 100%; }
   .site-footer__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .form__grid { grid-template-columns: minmax(0, 1fr); }
