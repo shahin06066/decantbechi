@@ -782,11 +782,11 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .site-footer__bottom { color: rgba(251, 243, 234, 0.6); border-color: rgba(251, 243, 234, 0.16); }
 
 /* ---------- contact page ---------- */
-.contact-hero { background: var(--wine); color: var(--cream); }
+.contact-hero { background: var(--obsidian); color: var(--ink); }
 .contact-hero__inner { max-width: var(--max); margin: 0 auto; padding: 64px var(--gutter) 56px; }
-.contact-hero .eyebrow { color: var(--tan); }
-.contact-hero .display em { color: var(--tan); }
-.contact-hero .lede { color: rgba(251, 243, 234, 0.82); }
+.contact-hero .eyebrow { color: var(--gold); }
+.contact-hero .display em { color: var(--tan-deep); }
+.contact-hero .lede { color: var(--muted); }
 .contact { max-width: var(--max); margin: 0 auto; padding: 56px var(--gutter) 100px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
 .contact__side { display: grid; gap: 18px; }
 /* rounded cards, like the rest of the site, instead of the old flat underlined panels */
